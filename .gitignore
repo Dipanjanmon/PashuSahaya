@@ -53,3 +53,14 @@ Thumbs.db
 # Secrets
 credentials.json
 service-account.json
+
+whatsapp-bot/wa-session/
+
+whatsapp-bot/.wwebjs_cache/
+
+whatsapp-bot/Analysis/*.pth
+whatsapp-bot/Analysis/*.zip
+
+whatsapp-bot/*.json
+!whatsapp-bot/package.json
+!whatsapp-bot/package-lock.json

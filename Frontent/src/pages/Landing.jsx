@@ -4,23 +4,21 @@ import { useTheme } from '../context/ThemeContext'
 import AIHelpDesk from '../components/AIHelpDesk'
 import ModulePanes from './LandingPanes'
 import {
-  Shield, MapPin, Syringe, Truck, Phone, Mail, Moon, Sun, LogIn, Home, ShieldAlert,
-  FlaskConical, BarChart3, User, Search, Megaphone, AlertTriangle, Bug, Radio,
-  PhoneCall, ArrowRight, Zap, Globe, Grid3x3, Sparkles, Radar, Command, Tractor,
-  Workflow, FilePlus2, Microscope, Navigation, ShieldCheck, Users, UserCheck,
-  Activity, ChevronDown, ChevronRight, Building2, Twitter, Facebook, Youtube
+  Shield, MapPin, Syringe, Truck, Phone, Mail, LogIn, Home, ShieldAlert,
+  FlaskConical, BarChart3, User, AlertTriangle, Bug, ArrowRight, 
+  Globe, Workflow, FilePlus2, Microscope, Navigation, ShieldCheck, 
+  UserCheck, Building2, Menu, X, CheckCircle2, ChevronRight, Download, Users, Activity
 } from 'lucide-react'
 
 const navLinks = [
   { id: 'home', label: 'Home', icon: Home },
-  { id: 'gis-map', label: 'PashuSahaya GIS Map', icon: MapPin },
+  { id: 'gis-map', label: 'Live GIS Map', icon: MapPin },
   { id: 'nadcp', label: 'NADCP Drive', icon: Syringe },
-  { id: 'outbreak', label: 'Outbreak Alerts', icon: ShieldAlert },
+  { id: 'outbreak', label: 'Outbreaks', icon: ShieldAlert },
   { id: 'mvu', label: 'MVU Dispatch', icon: Truck },
   { id: 'vet-lab', label: 'Vet Lab', icon: FlaskConical },
   { id: 'reports', label: 'Reports', icon: BarChart3 },
   { id: 'farmers', label: 'For Farmers', icon: User },
-  { id: 'officer', label: 'Field Officer', icon: Shield },
 ]
 
 const modules = [
@@ -28,618 +26,469 @@ const modules = [
     title: 'GIS Disease Map',
     icon: MapPin,
     mod: 'gis-map',
-    desc: 'District / block / village level outbreak heatmaps with real-time cluster status and vector overlays.',
-    grad: 'from-emerald-500 to-teal-600',
-    shadow: 'shadow-emerald-500/30 hover:shadow-emerald-500/10',
+    desc: 'District / block / village level outbreak heatmaps with real-time cluster status.',
+    border: 'border-l-red-600',
   },
   {
     title: 'NADCP Vaccination',
     icon: Syringe,
     mod: 'nadcp',
-    desc: 'Track every dose from cold-chain to cattle tag — coverage cards, milestones and state dashboards.',
-    grad: 'from-blue-500 to-indigo-600',
-    shadow: 'shadow-blue-500/30 hover:shadow-blue-500/10',
+    desc: 'Track every dose from cold-chain to cattle tag — coverage cards and milestones.',
+    border: 'border-l-blue-600',
   },
   {
     title: 'Outbreak Corridor',
     icon: ShieldAlert,
     mod: 'outbreak',
-    desc: 'Outbreak alerts mapped along livestock corridors with RRT escalation, containment zones and SOPs.',
-    grad: 'from-red-500 to-rose-600',
-    shadow: 'shadow-red-500/30 hover:shadow-red-500/10',
+    desc: 'Outbreak alerts mapped along livestock corridors with RRT escalation zones.',
+    border: 'border-l-amber-500',
   },
   {
     title: 'MVU / RRT Dispatch',
     icon: Truck,
     mod: 'mvu',
-    desc: 'Mobile veterinary units and rapid response teams geo-tracked and dispatched to the nearest hotspot.',
-    grad: 'from-amber-500 to-orange-600',
-    shadow: 'shadow-amber-500/30 hover:shadow-amber-500/10',
+    desc: 'Mobile veterinary units geo-tracked and dispatched to the nearest hotspot.',
+    border: 'border-l-emerald-600',
   },
   {
     title: 'Vet Lab Network',
     icon: FlaskConical,
     mod: 'vet-lab',
-    desc: 'Sample intake, chain of custody, RT-PCR and serology results pushed straight to district dashboards.',
-    grad: 'from-purple-500 to-fuchsia-600',
-    shadow: 'shadow-purple-500/30 hover:shadow-purple-500/10',
+    desc: 'Sample intake, chain of custody, RT-PCR and serology results pushed directly.',
+    border: 'border-l-purple-600',
   },
   {
     title: 'Reports & Compliance',
     icon: BarChart3,
     mod: 'reports',
-    desc: 'Auto-generated weekly coverage cards, milestone reports and regulatory export ready for ministries.',
-    grad: 'from-cyan-500 to-sky-600',
-    shadow: 'shadow-cyan-500/30 hover:shadow-cyan-500/10',
-  },
-]
-
-const whyCards = [
-  {
-    title: 'Real-time Intelligence',
-    icon: Radar,
-    desc: 'Field reports, lab results and GPS feeds converge into one national surveillance picture in seconds.',
-  },
-  {
-    title: 'Command-level Coordination',
-    icon: Command,
-    desc: 'State, district and block teams act on the same verified data — no telephonic chaos, no duplicated effort.',
-  },
-  {
-    title: 'Farmer-First Mobility',
-    icon: Tractor,
-    desc: 'Veterinary help and vaccine drives reach the last mile through the nearest MVU and village networks.',
+    desc: 'Auto-generated weekly coverage cards and regulatory export ready for ministries.',
+    border: 'border-l-cyan-600',
   },
 ]
 
 const workflowSteps = [
-  { num: '01', label: 'Report', icon: FilePlus2, color: 'text-emerald-600', desc: 'Farmers & officers file case / symptom reports from any device, online or offline.' },
-  { num: '02', label: 'Analyze', icon: Microscope, color: 'text-blue-600', desc: 'Lab and AI triage pins the pathogen and flags containment risk instantly.' },
-  { num: '03', label: 'Dispatch', icon: Navigation, color: 'text-amber-600', desc: 'Nearest RRT / MVU auto-assigned and directed to the exact GPS coordinate.' },
-  { num: '04', label: 'Resolve', icon: ShieldCheck, color: 'text-emerald-600', desc: 'Vaccination, quarantine and follow-up close the case on record — fully audit-able.' },
+  { num: '1', label: 'Field Report', icon: FilePlus2, desc: 'Farmers & officers instantly file geo-tagged case reports from any mobile device.' },
+  { num: '2', label: 'AI & Lab Triage', icon: Microscope, desc: 'Incoming reports are analyzed; laboratories confirm pathogens and flag regional risk.' },
+  { num: '3', label: 'Rapid Dispatch', icon: Navigation, desc: 'The nearest RRT / Mobile Veterinary Unit is auto-assigned to the exact GPS coordinates.' },
+  { num: '4', label: 'Contain & Resolve', icon: ShieldCheck, desc: 'Vaccination rings are deployed, treatments administered, and the cluster is marked safe.' },
 ]
 
 const roles = [
-  { title: 'District V.O.', icon: Shield, color: 'bg-blue-100 dark:bg-blue-500/15 text-blue-600 dark:text-blue-300', desc: 'Monitor district health, approve action plans, track coverage cards.' },
-  { title: 'Field Officer', icon: UserCheck, color: 'bg-emerald-100 dark:bg-emerald-500/15 text-emerald-600 dark:text-emerald-300', desc: 'Report cases on the spot, receive RRT alerts, submit proof of vaccination.' },
-  { title: 'Laboratory', icon: FlaskConical, color: 'bg-purple-100 dark:bg-purple-500/15 text-purple-600 dark:text-purple-300', desc: 'Log sample status, push diagnostic results, keep audit trails clean.' },
-  { title: 'Farmers', icon: Tractor, color: 'bg-amber-100 dark:bg-amber-500/15 text-amber-600 dark:text-amber-300', desc: 'Report sick animals, get injection reminders and nearest-vet directions.' },
-]
-
-const diseaseTags = [
-  { name: 'FMD', dot: 'bg-red-500' },
-  { name: 'LSD', dot: 'bg-purple-500' },
-  { name: 'PPR', dot: 'bg-amber-500' },
-  { name: 'BQ', dot: 'bg-blue-500' },
-  { name: 'Anthrax', dot: 'bg-orange-500' },
-  { name: 'Brucellosis', dot: 'bg-green-600' },
-  { name: 'Avian Flu', dot: 'bg-teal-500' },
-]
-
-const diseaseGrid = [
-  { code: 'FMD', name: 'Foot & Mouth Disease', cls: 'text-red-600' },
-  { code: 'LSD', name: 'Lumpy Skin Disease', cls: 'text-purple-600' },
-  { code: 'PPR', name: 'Peste des Petits Ruminants', cls: 'text-amber-600' },
-  { code: 'BQ', name: 'Black Quarter', cls: 'text-blue-600' },
-  { code: 'ANTHRAX', name: 'Zoonotic risk', cls: 'text-orange-600' },
-  { code: 'BRUCELLOSIS', name: 'NADCP Targeted', cls: 'text-green-600' },
-  { code: 'AVIAN FLU', name: 'HPAI surveillance', cls: 'text-teal-600' },
-  { code: 'SWINE FEVER', name: 'ASF / CSF watch', cls: 'text-pink-600' },
-  { code: 'MASTITIS', name: 'Milk quality', cls: 'text-indigo-600' },
-  { code: 'RABIES', name: 'Post-bite protocol', cls: 'text-neutral-600' },
+  { title: 'District V.O.', icon: Shield, desc: 'Monitor district health and track coverage cards.' },
+  { title: 'Field Officer', icon: UserCheck, desc: 'Report cases on the spot, receive rapid alerts.' },
+  { title: 'Laboratory', icon: FlaskConical, desc: 'Push diagnostic results, keep audit trails clean.' },
+  { title: 'Farmers', icon: User, desc: 'Report sick animals, get injection reminders.' },
 ]
 
 export default function Landing() {
-  const { dark, toggleTheme } = useTheme()
+  const { dark } = useTheme()
   const navigate = useNavigate()
-  const [showAll, setShowAll] = useState(false)
   const [module, setModule] = useState('home')
   const [slide, setSlide] = useState(0)
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
 
   const heroSlides = [
     '/img/farms/animal1.jpg',
     '/img/farms/animal2.jpg',
     '/img/farms/animal3.jpg',
-    '/img/dashboard/farmer.jpg',
-    '/img/lab/lab.jpg',
-    '/img/lab/lab2.jpg',
   ]
 
   const switchModule = (id) => {
     setModule(id)
-    window.scrollTo(0, 0)
+    setMobileMenuOpen(false)
+    window.scrollTo({ top: 0, behavior: 'auto' })
   }
 
   useEffect(() => {
     if (module !== 'home') return undefined
-    const t = setInterval(() => setSlide((s) => (s + 1) % heroSlides.length), 4000)
+    const t = setInterval(() => setSlide((s) => (s + 1) % heroSlides.length), 6000)
     return () => clearInterval(t)
   }, [module])
 
-  const quickLinks = [
-    { id: 'gis-map', label: 'Live Disease Map', icon: ChevronRight },
-    { id: 'nadcp', label: 'NADCP Vaccination Drives', icon: ChevronRight },
-    { id: 'outbreak', label: 'Outbreak Alerts', icon: ChevronRight },
-    { id: 'mvu', label: 'MVU / RRT Dispatch', icon: ChevronRight },
-    { id: 'vet-lab', label: 'Vet Lab Network', icon: ChevronRight },
-    { id: 'reports', label: 'Reports & Compliance', icon: ChevronRight },
-  ]
-
-  const platformLinks = [
-    { id: 'farmers', label: 'For Farmers', icon: ChevronRight },
-    { id: 'officer', label: 'Field Officer Access', icon: ChevronRight },
-  ]
-
   return (
-    <div className="w-full overflow-x-hidden bg-slate-50 dark:bg-gov-900 text-slate-800 dark:text-slate-200 min-h-screen">
-      <div className="shrink-0 bg-[#0a58a0] text-white text-[11px]">
-        <div className="w-full px-4 py-1.5 flex items-center justify-between gap-3">
-          <div className="flex items-center gap-4 overflow-hidden whitespace-nowrap">
-            <span className="inline-flex items-center gap-1.5 font-bold text-white bg-white/10 px-2 py-0.5 rounded">
-              <Shield className="w-3 h-3 text-emerald-300" /> PashuSahaya<span className="text-emerald-300">&trade;</span> Grid
-            </span>
-            <span className="hidden md:inline text-blue-200">|</span>
-            <a href="#" onClick={() => switchModule('gis-map')} className="hover:underline flex items-center gap-1.5">
-              <MapPin className="w-3 h-3" /> Live GIS Map
-            </a>
-            <span className="hidden md:inline text-blue-200">|</span>
-            <a href="#" onClick={() => switchModule('nadcp')} className="hover:underline hidden md:flex items-center gap-1.5">
-              <Syringe className="w-3 h-3" /> NADCP Vaccination
-            </a>
-            <span className="hidden lg:inline text-blue-200">|</span>
-            <a href="#" onClick={() => switchModule('mvu')} className="hover:underline hidden lg:flex items-center gap-1.5">
-              <Truck className="w-3 h-3" /> MVU / RRT Dispatch
-            </a>
-          </div>
+    <div className={`w-full overflow-x-hidden min-h-screen font-sans ${dark ? 'bg-slate-900 text-slate-200' : 'bg-slate-50 text-slate-800'}`}>
+      
+      {/* --- OFFICIAL TOP BAR (Govt Style) --- */}
+      <div className="bg-[#1e293b] text-white text-[11px] font-medium py-1.5 border-b border-slate-700">
+        <div className="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-1 sm:gap-0">
           <div className="flex items-center gap-3">
-            <span className="hidden sm:inline-flex items-center gap-1.5 text-emerald-200">
-              <span className="relative flex h-1.5 w-1.5">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-300 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-300"></span>
-              </span>
-              Live National Surveillance
-            </span>
-            <span className="hidden sm:inline text-blue-200">|</span>
-            <a href="#" onClick={(e) => e.preventDefault()} className="hover:underline flex items-center gap-1.5">
-              <Phone className="w-3 h-3" /> Farmer Helpline <span className="font-bold">1962</span>
-            </a>
-            <span className="hidden md:inline text-blue-200">|</span>
-            <a href="#" onClick={(e) => e.preventDefault()} className="hover:underline hidden md:flex items-center gap-1.5">
-              <Mail className="w-3 h-3" /> pashusahaya@gmail.com
-            </a>
+            <span className="uppercase tracking-widest text-slate-300">Government of India</span>
+            <span className="hidden sm:inline-block w-px h-3 bg-slate-600"></span>
+            <span className="hidden sm:inline-block text-slate-300">Ministry of Fisheries, Animal Husbandry and Dairying</span>
+          </div>
+          <div className="flex items-center gap-4">
+            <span className="flex items-center gap-1.5"><Phone size={12} className="text-emerald-400"/> Helpline: 1962</span>
+            <a href="#" className="hover:text-emerald-300 flex items-center gap-1"><Mail size={12} className="text-emerald-400"/> Contact Us</a>
           </div>
         </div>
       </div>
 
-      <header className="shrink-0 bg-white dark:bg-gov-800 border-b border-slate-200 dark:border-gov-700">
-        <div className="w-full px-4 py-4 flex items-center gap-4">
-          <div className="hidden sm:flex flex-col items-center text-center shrink-0">
-            <div className="logo-glow p-1 rounded-full overflow-hidden bg-white dark:bg-gov-800 border border-slate-200 dark:border-gov-700 shadow-lg shadow-blue-900/10">
-              <img src="/img/icon/Neural_Knights.jpeg" alt="PashuSahaya Logo" className="w-16 h-16 rounded-full object-cover" />
+      {/* --- MAIN HEADER --- */}
+      <header className={`sticky top-0 z-50 ${dark ? 'bg-slate-900 border-slate-700' : 'bg-white border-slate-300'} border-b shadow-sm`}>
+        <div className="max-w-7xl mx-auto px-4 h-16 md:h-20 flex items-center justify-between">
+          
+          {/* Logo & Branding */}
+          <div className="flex items-center gap-4 cursor-pointer" onClick={() => switchModule('home')}>
+            <img src="/img/icon/Neural_Knights.jpeg" alt="Logo" className="h-10 w-10 md:h-12 md:w-12 border border-slate-300 shadow-sm object-cover bg-white p-0.5 rounded-sm" />
+            <div className="flex flex-col justify-center border-l-2 border-emerald-600 pl-3">
+              <h1 className={`font-bold text-xl md:text-2xl leading-none tracking-tight ${dark ? 'text-white' : 'text-slate-900'}`}>
+                PashuSahaya
+              </h1>
+              <span className="text-[10px] md:text-[11px] font-bold text-emerald-700 dark:text-emerald-500 uppercase tracking-widest mt-1">
+                National Surveillance Grid
+              </span>
             </div>
           </div>
-          <div className="flex-1 min-w-0">
-            <div className="flex items-center gap-2">
-              <span className="bg-emerald-100 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 text-[9px] font-bold px-2 py-0.5 rounded-full uppercase tracking-widest">National Surveillance Grid</span>
-            </div>
-            <h1 className="mt-1 text-blue-900 dark:text-blue-300 font-extrabold text-xl md:text-3xl leading-tight">
-              PashuSahaya <span className="text-slate-400 dark:text-slate-500 font-medium text-sm md:text-lg">&mdash; Livestock Epidemic Response Platform</span>
-            </h1>
-            <p className="text-slate-600 dark:text-slate-300 font-medium text-[11px] md:text-sm">Real-time Disease Surveillance &middot; NADCP Vaccination Tracking &middot; RRT &amp; MVU Dispatch</p>
+
+          {/* Desktop Actions */}
+          <div className="hidden md:flex items-center gap-4">
+            <button onClick={() => navigate('/login')} className="bg-[#1e293b] hover:bg-slate-800 text-white px-5 py-2.5 text-sm font-bold shadow-sm flex items-center gap-2 border border-slate-700 rounded-md transition-colors">
+              <LogIn size={16} /> Official Login
+            </button>
           </div>
-          <div className="flex flex-col items-end gap-2 shrink-0">
-            <div className="flex items-center gap-2">
-              <button onClick={toggleTheme} title="Toggle Light / Dark" className="p-2 text-blue-800 dark:text-blue-300 hover:bg-blue-100 dark:hover:bg-gov-700 rounded-full border border-slate-300 dark:border-gov-600 transition">
-                {dark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
-              </button>
-              <button onClick={() => navigate('/login')} className="text-[11px] font-bold text-white bg-[#0a58a0] hover:bg-[#0a4a85] px-5 py-2.5 rounded shadow transition inline-flex items-center gap-1.5">
-                <LogIn className="w-3.5 h-3.5" /> Sign In / Register
-              </button>
-            </div>
-            <span className="text-[10px] text-slate-400 dark:text-slate-500">Farmer Helpline &middot; <span className="font-bold text-emerald-600 dark:text-emerald-400">1962 (Toll Free)</span></span>
+
+          {/* Mobile Menu Toggle */}
+          <div className="flex md:hidden items-center gap-2">
+            <button onClick={() => setMobileMenuOpen(!mobileMenuOpen)} className={`p-2 rounded border ${dark ? 'text-white bg-slate-800 border-slate-600' : 'text-slate-800 bg-slate-100 border-slate-300'}`}>
+              {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
+            </button>
           </div>
         </div>
+
+        {/* Structural Navigation Tabs (Not rounded pills) */}
+        <div className={`w-full overflow-x-auto no-scrollbar border-t ${dark ? 'border-slate-800 bg-slate-900' : 'border-slate-200 bg-slate-50'}`}>
+          <div className="max-w-7xl mx-auto px-4 flex items-center">
+            {navLinks.map((item) => (
+              <button
+                key={item.id}
+                onClick={() => switchModule(item.id)}
+                className={`whitespace-nowrap flex items-center gap-2 px-4 py-3 text-xs font-bold transition-colors border-b-2 ${
+                  module === item.id 
+                    ? 'border-emerald-600 text-emerald-700 dark:text-emerald-400 bg-white dark:bg-slate-800' 
+                    : 'border-transparent text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/50'
+                }`}
+              >
+                <item.icon size={14} className={module === item.id ? 'text-emerald-600 dark:text-emerald-500' : 'text-slate-400'} />
+                {item.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* Mobile Dropdown Menu */}
+        {mobileMenuOpen && (
+          <div className={`md:hidden absolute w-full left-0 z-50 border-b ${dark ? 'bg-slate-900 border-slate-700' : 'bg-white border-slate-300'} shadow-lg p-4`}>
+            <button onClick={() => navigate('/login')} className="w-full bg-[#1e293b] text-white font-bold py-3 rounded-md border border-slate-700 flex items-center justify-center gap-2 mb-4">
+              <LogIn size={18} /> Official Login
+            </button>
+            <div className="grid grid-cols-2 gap-3">
+              <a href="tel:1962" className={`p-3 rounded border text-center flex flex-col items-center gap-2 transition-colors ${dark ? 'border-slate-700 bg-slate-800' : 'border-slate-200 bg-slate-50'}`}>
+                <Phone size={18} className="text-emerald-600" />
+                <span className={`text-xs font-bold ${dark ? 'text-white' : 'text-slate-800'}`}>Helpline 1962</span>
+              </a>
+              <button onClick={() => switchModule('reports')} className={`p-3 rounded border text-center flex flex-col items-center gap-2 transition-colors ${dark ? 'border-slate-700 bg-slate-800' : 'border-slate-200 bg-slate-50'}`}>
+                <BarChart3 size={18} className="text-emerald-600" />
+                <span className={`text-xs font-bold ${dark ? 'text-white' : 'text-slate-800'}`}>View Reports</span>
+              </button>
+            </div>
+          </div>
+        )}
       </header>
 
-      <nav className="shrink-0 bg-[#0a58a0] text-white shadow sticky top-0 z-30">
-        <div className="w-full px-4 flex items-center text-[12px] font-semibold overflow-x-auto custom-scrollbar">
-          {navLinks.map((item) => (
-            <a
-              key={item.label}
-              href="#"
-              onClick={() => switchModule(item.id)}
-              className={`px-3.5 py-2.5 hover:bg-white/10 whitespace-nowrap inline-flex items-center gap-1.5 ${module === item.id ? 'bg-white/20 nav-active' : ''}`}
-            >
-              <item.icon className="w-3 h-3" /> {item.label}
-            </a>
-          ))}
-          <a href="#" onClick={(e) => e.preventDefault()} className="px-3.5 py-2.5 hover:bg-white/10 whitespace-nowrap ml-auto inline-flex items-center gap-1.5">
-            <Search className="w-3 h-3" /> Search
-          </a>
-        </div>
-      </nav>
-
-      <div className="flex-1 min-h-0 w-full overflow-y-auto custom-scrollbar">
-        <div className="bg-amber-50 dark:bg-gov-800 border-b border-amber-200 dark:border-gov-700">
-          <div className="w-full px-4 py-1.5 flex items-center gap-3 text-[11px]">
-            <span className="shrink-0 inline-flex items-center gap-1.5 font-bold text-red-700 dark:text-red-400 bg-red-100 dark:bg-red-500/15 px-2 py-0.5 rounded">
-              <Megaphone className="w-3.5 h-3.5" /> Advisory
-            </span>
-            <div className="overflow-hidden whitespace-nowrap flex-1 relative">
-              <div className="ticker-track inline-flex items-center gap-8 animate-marquee-40s whitespace-nowrap">
-                <span className="flex items-center gap-1.5"><AlertTriangle className="w-3 h-3 text-red-600 dark:text-red-400" /> Lumpy Skin Disease (LSD) outbreak reported in <b>Deoghar, Jharkhand</b> - 17 active clusters</span>
-                <span className="text-amber-500">&bull;</span>
-                <span className="flex items-center gap-1.5"><Syringe className="w-3 h-3 text-emerald-600 dark:text-emerald-400" /> NADCP Round-VIII vaccination drive active across 26 states - vaccination coverage at <b>46.8%</b></span>
-                <span className="text-amber-500">&bull;</span>
-                <span className="flex items-center gap-1.5"><Truck className="w-3 h-3 text-blue-700 dark:text-blue-300" /> 12 MVUs dispatched to West Bengal flood-affected areas for emergency relief</span>
-                <span className="text-amber-500">&bull;</span>
-                <span className="flex items-center gap-1.5"><Bug className="w-3 h-3 text-purple-600 dark:text-purple-400" /> FMD sero-surveillance round II underway - lab samples tracking on PashuSahaya</span>
-                <span className="text-amber-500">&bull;</span>
-                <span className="flex items-center gap-1.5"><Radio className="w-3 h-3 text-cyan-700 dark:text-cyan-300" /> District veterinary officers asked to upload weekly coverage cards by <b>Friday 17:00 IST</b></span>
-                <span className="text-amber-500">&bull;</span>
-                <span className="flex items-center gap-1.5"><PhoneCall className="w-3 h-3 text-red-600 dark:text-red-400" /> Farmer Helpline 1962 - 24x7 toll free for quarantine &amp; vaccination guidance</span>
-                <span className="text-amber-500">&bull;</span>
-                <span className="flex items-center gap-1.5"><AlertTriangle className="w-3 h-3 text-red-600 dark:text-red-400" /> Lumpy Skin Disease (LSD) outbreak reported in <b>Deoghar, Jharkhand</b> - 17 active clusters</span>
-                <span className="text-amber-500">&bull;</span>
-                <span className="flex items-center gap-1.5"><Syringe className="w-3 h-3 text-emerald-600 dark:text-emerald-400" /> NADCP Round-VIII vaccination drive active across 26 states - vaccination coverage at <b>46.8%</b></span>
-                <span className="text-amber-500">&bull;</span>
-                <span className="flex items-center gap-1.5"><Truck className="w-3 h-3 text-blue-700 dark:text-blue-300" /> 12 MVUs dispatched to West Bengal flood-affected areas for emergency relief</span>
-                <span className="text-amber-500">&bull;</span>
-                <span className="flex items-center gap-1.5"><Bug className="w-3 h-3 text-purple-600 dark:text-purple-400" /> FMD sero-surveillance round II underway - lab samples tracking on PashuSahaya</span>
-                <span className="text-amber-500">&bull;</span>
-                <span className="flex items-center gap-1.5"><Radio className="w-3 h-3 text-cyan-700 dark:text-cyan-300" /> District veterinary officers asked to upload weekly coverage cards by <b>Friday 17:00 IST</b></span>
-                <span className="text-amber-500">&bull;</span>
-                <span className="flex items-center gap-1.5"><PhoneCall className="w-3 h-3 text-red-600 dark:text-red-400" /> Farmer Helpline 1962 - 24x7 toll free for quarantine &amp; vaccination guidance</span>
-                <span className="text-amber-500">&bull;</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
+      {/* --- PAGE CONTENT --- */}
+      <main className="flex-1">
         {module === 'home' ? (
-          <>
-        <section className="flex-1 w-full px-4 py-6 grid lg:grid-cols-3 gap-4">
-          <div className="lg:col-span-2 relative rounded-xl overflow-hidden border border-slate-200 dark:border-gov-700">
-            <img
-              key={heroSlides[slide]}
-              src={heroSlides[slide]}
-              alt="Livestock district surveillance banner"
-              className="w-full h-56 md:h-80 object-cover transition-opacity duration-300"
-              loading="lazy"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-black/10"></div>
-            <div className="absolute top-3 right-3 flex gap-1.5 z-10">
-              {heroSlides.map((s, i) => (
-                <button
-                  key={s}
-                  type="button"
-                  onClick={() => setSlide(i)}
-                  className={`rounded-full shadow transition-all ${i === slide ? 'w-4 bg-white ring-1 ring-black/30' : 'w-2 bg-white/50 hover:bg-white/80'}`}
-                  style={{ height: 8 }}
-                  aria-label={`Slide ${i + 1}`}
-                ></button>
-              ))}
-            </div>
-            <div className="absolute inset-x-0 bottom-0 p-4 md:p-6 z-10">
-              <span className="inline-flex items-center gap-1.5 bg-emerald-600 text-white text-[10px] font-bold px-2.5 py-1 rounded">
-                <span className="relative flex h-1.5 w-1.5">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-white"></span>
+          <div>
+            
+            {/* Live Ticker (Strict & Flat) */}
+            <div className="bg-[#b91c1c] text-white py-2 border-b border-red-800">
+              <div className="max-w-7xl mx-auto px-4 flex items-center">
+                <span className="shrink-0 bg-white text-red-700 px-2 py-0.5 rounded-sm text-[10px] font-bold uppercase tracking-wider flex items-center gap-1 mr-3 border border-red-300">
+                  <AlertTriangle size={12} /> Alert
                 </span>
-                PashuSahaya &middot; LIVE NATIONAL SURVEILLANCE
-              </span>
-              <h2 className="mt-2.5 text-white font-extrabold text-lg md:text-3xl leading-tight">Protect Every Herd &mdash;
-                <span className="text-emerald-300">Detect, Contain, Vaccinate, Respond</span></h2>
-              <p className="mt-1.5 text-white/85 text-[11px] md:text-sm max-w-xl">PashuSahaya unifies outbreak detection, containment command, NADCP vaccination tracking and MVU rapid response &mdash; so district teams and farmers act on verified, real-time intelligence.</p>
-              <div className="mt-3.5 flex flex-wrap gap-3">
-                <button onClick={() => navigate('/login')} className="group inline-flex items-center gap-1.5 text-[11px] font-bold text-white bg-gradient-to-r from-emerald-500 to-emerald-600 px-6 py-2.5 rounded-lg shadow-lg shadow-emerald-900/30 ring-1 ring-white/30 hover:shadow-xl hover:from-emerald-400 hover:to-emerald-500 hover:scale-[1.03] active:scale-[0.98] transition-all duration-200">
-                  <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" /> Get Started
-                </button>
-                <button onClick={() => navigate('/login')} className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-white bg-white/10 border border-white/40 px-6 py-2.5 rounded-lg backdrop-blur-sm hover:bg-white/25 hover:border-white/70 hover:scale-[1.03] active:scale-[0.98] transition-all duration-200">
-                  <ShieldCheck className="w-3.5 h-3.5" /> Field Officer Access
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <div className="space-y-4">
-            <div className="bg-white dark:bg-gov-900 border border-slate-200 dark:border-gov-700 rounded-2xl shadow-lg shadow-slate-200/60 dark:shadow-black/30 overflow-hidden">
-              <div className="bg-gradient-to-r from-[#0a58a0] to-[#0e7bb5] text-white px-4 py-2.5 flex items-center justify-between">
-                <span className="text-[11px] font-extrabold uppercase tracking-widest flex items-center gap-1.5">
-                  <Zap className="w-3.5 h-3.5" /> Quick Access
-                </span>
-                <span className="text-[9px] font-bold bg-white/15 ring-1 ring-white/30 px-2 py-0.5 rounded-full">4 MODULES</span>
-              </div>
-              <div className="p-3 grid grid-cols-2 gap-2.5">
-                <a href="#" onClick={() => switchModule('gis-map')} className="block p-2.5 rounded-lg bg-slate-50 dark:bg-gov-800 hover:bg-blue-50 dark:hover:bg-gov-700 ring-1 ring-slate-200 dark:ring-gov-700 transition">
-                  <div className="flex items-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-red-500"></span>
-                    <span className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wide">GIS Disease Map</span>
-                  </div>
-                  <span className="block text-[13px] font-extrabold text-slate-800 dark:text-white mt-1">12 Active Outbreak Clusters</span>
-                </a>
-                <a href="#" onClick={() => switchModule('nadcp')} className="block p-2.5 rounded-lg bg-slate-50 dark:bg-gov-800 hover:bg-blue-50 dark:hover:bg-gov-700 ring-1 ring-slate-200 dark:ring-gov-700 transition">
-                  <div className="flex items-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-amber-500"></span>
-                    <span className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wide">NADCP</span>
-                  </div>
-                  <span className="block text-[13px] font-extrabold text-slate-800 dark:text-white mt-1">Vaccination @ 46.8%</span>
-                </a>
-                <a href="#" onClick={() => switchModule('mvu')} className="block p-2.5 rounded-lg bg-slate-50 dark:bg-gov-800 hover:bg-blue-50 dark:hover:bg-gov-700 ring-1 ring-slate-200 dark:ring-gov-700 transition">
-                  <div className="flex items-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-blue-500"></span>
-                    <span className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wide">MVU Dispatch</span>
-                  </div>
-                  <span className="block text-[13px] font-extrabold text-slate-800 dark:text-white mt-1">14 Mobile Units Live</span>
-                </a>
-                <a href="#" onClick={() => switchModule('vet-lab')} className="block p-2.5 rounded-lg bg-slate-50 dark:bg-gov-800 hover:bg-blue-50 dark:hover:bg-gov-700 ring-1 ring-slate-200 dark:ring-gov-700 transition">
-                  <div className="flex items-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-purple-500"></span>
-                    <span className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wide">Vet Lab</span>
-                  </div>
-                  <span className="block text-[13px] font-extrabold text-slate-800 dark:text-white mt-1">2,840 Samples Tested</span>
-                </a>
+                <marquee scrollamount="5" className="text-xs font-medium tracking-wide">
+                  Lumpy Skin Disease (LSD) outbreak reported in Deoghar, Jharkhand - 17 active clusters. Immediate MVU dispatch underway. • NADCP Round-VIII active across 26 states.
+                </marquee>
               </div>
             </div>
 
-            <div className="bg-white dark:bg-gov-900 border border-slate-200 dark:border-gov-700 rounded-2xl shadow-lg shadow-slate-200/60 dark:shadow-black/30 p-4 overflow-hidden">
-              <div className="flex items-center justify-between">
-                <span className="text-[11px] font-bold text-slate-400 uppercase tracking-widest flex items-center gap-1.5">
-                  <Globe className="w-3.5 h-3.5 text-[#0a58a0]" /> National Coverage
-                </span>
-                <span className="text-[9px] font-bold bg-emerald-100 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 px-2 py-0.5 rounded-full">LIVE MAP</span>
+            {/* --- HERO SECTION (Structural & Formal) --- */}
+            <section className="bg-slate-900 border-b border-slate-800">
+              <div className="max-w-7xl mx-auto grid lg:grid-cols-2">
+                {/* Text Content */}
+                <div className="p-6 md:p-12 lg:py-20 flex flex-col justify-center relative z-10">
+                  <div className="inline-flex items-center gap-2 mb-6 w-fit border border-slate-700 bg-slate-800/80 px-3 py-1 rounded-sm">
+                    <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                    <span className="text-[10px] font-bold text-slate-300 uppercase tracking-widest">National Grid Online</span>
+                  </div>
+                  <h2 className="text-3xl md:text-5xl font-bold text-white leading-tight mb-4 tracking-tight">
+                    Livestock Disease <br />
+                    <span className="text-emerald-500">Surveillance System</span>
+                  </h2>
+                  <p className="text-slate-400 text-sm md:text-base leading-relaxed max-w-lg font-medium mb-8">
+                    An integrated command and control platform for outbreak detection, rapid mobile veterinary dispatch, and national vaccination tracking.
+                  </p>
+                  
+                  <div className="flex flex-wrap gap-4">
+                    <button onClick={() => switchModule('gis-map')} className="bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold uppercase tracking-wider px-6 py-3 rounded-md flex items-center gap-2 transition-colors border border-emerald-700 shadow-sm">
+                      <Globe size={16} /> Open GIS Map
+                    </button>
+                    <button onClick={() => switchModule('reports')} className="bg-transparent hover:bg-slate-800 text-white text-sm font-bold uppercase tracking-wider px-6 py-3 rounded-md flex items-center gap-2 transition-colors border border-slate-600">
+                      <Download size={16} /> Public Reports
+                    </button>
+                  </div>
+                </div>
+
+                {/* Structured Image block */}
+                <div className="relative h-64 lg:h-auto border-l border-slate-800">
+                  <img
+                    key={slide}
+                    src={heroSlides[slide]}
+                    alt="Livestock Surveillance"
+                    className="absolute inset-0 w-full h-full object-cover"
+                  />
+                  <div className="absolute inset-0 bg-slate-900/40"></div>
+                  {/* Formal Image Caption/Overlay */}
+                  <div className="absolute bottom-0 inset-x-0 bg-slate-900/80 border-t border-slate-700 p-3 flex justify-between items-center">
+                     <span className="text-xs text-slate-300 font-medium">Field Operations Monitoring</span>
+                     <div className="flex gap-1.5">
+                       {heroSlides.map((s, i) => (
+                         <div key={i} className={`w-2 h-2 rounded-none border border-slate-500 ${i === slide ? 'bg-emerald-500 border-emerald-500' : 'bg-transparent'}`}></div>
+                       ))}
+                     </div>
+                  </div>
+                </div>
               </div>
-              <div className="mt-2.5 flex items-end justify-between">
+            </section>
+
+            {/* --- DASHBOARD PANELS (Strict Grid) --- */}
+            <section className={`py-12 ${dark ? 'bg-slate-900' : 'bg-slate-100'}`}>
+              <div className="max-w-7xl mx-auto px-4 grid lg:grid-cols-3 gap-6">
+                
+                {/* National Coverage Panel */}
+                <div className={`lg:col-span-1 border rounded-md shadow-sm overflow-hidden flex flex-col ${dark ? 'bg-slate-800 border-slate-700' : 'bg-white border-slate-300'}`}>
+                  <div className={`px-4 py-3 border-b flex items-center justify-between ${dark ? 'bg-slate-900 border-slate-700' : 'bg-slate-50 border-slate-200'}`}>
+                    <h3 className={`text-xs font-bold uppercase tracking-wider ${dark ? 'text-slate-300' : 'text-slate-700'}`}>National Coverage</h3>
+                    <Globe size={14} className="text-slate-400" />
+                  </div>
+                  <div className="p-5 flex-1 flex flex-col justify-center">
+                    <div className="flex items-end justify-between mb-4">
+                      <div>
+                        <h4 className={`text-4xl font-bold tracking-tight ${dark ? 'text-white' : 'text-slate-900'}`}>
+                          736<span className={`text-xl font-normal ${dark ? 'text-slate-500' : 'text-slate-400'}`}>/766</span>
+                        </h4>
+                        <p className="text-xs font-bold text-emerald-600 mt-1 uppercase tracking-wider">Districts Reporting</p>
+                      </div>
+                      <div className="text-right">
+                        <span className="inline-block bg-emerald-100 text-emerald-800 text-xs font-bold px-2 py-1 rounded border border-emerald-200">
+                          96.1% Active
+                        </span>
+                      </div>
+                    </div>
+                    {/* Strict Progress Bar */}
+                    <div className={`h-2.5 rounded-sm overflow-hidden border ${dark ? 'bg-slate-700 border-slate-600' : 'bg-slate-200 border-slate-300'}`}>
+                      <div className="h-full bg-emerald-600 w-[96.1%] border-r border-emerald-800"></div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Live Operations Panel */}
+                <div className={`lg:col-span-2 border rounded-md shadow-sm overflow-hidden flex flex-col ${dark ? 'bg-slate-800 border-slate-700' : 'bg-white border-slate-300'}`}>
+                  <div className={`px-4 py-3 border-b flex items-center justify-between ${dark ? 'bg-slate-900 border-slate-700' : 'bg-slate-50 border-slate-200'}`}>
+                    <h3 className={`text-xs font-bold uppercase tracking-wider ${dark ? 'text-slate-300' : 'text-slate-700'}`}>Live Operations Status</h3>
+                    <Activity size={14} className="text-slate-400" />
+                  </div>
+                  <div className="p-0 grid grid-cols-2 sm:grid-cols-4 divide-x divide-y sm:divide-y-0 border-t-0 flex-1">
+                    {[
+                      { l: 'Active Clusters', v: '12', i: ShieldAlert, c: 'text-red-600' },
+                      { l: 'Vaccine Doses', v: '1.2M', i: Syringe, c: 'text-emerald-600' },
+                      { l: 'MVUs Deployed', v: '14', i: Truck, c: 'text-blue-600' },
+                      { l: 'Lab Results', v: '2.8k', i: FlaskConical, c: 'text-purple-600' },
+                    ].map((q, idx) => (
+                      <div key={idx} className={`p-4 sm:p-5 flex flex-col items-center justify-center text-center transition-colors ${dark ? 'border-slate-700 hover:bg-slate-750' : 'border-slate-200 hover:bg-slate-50'}`}>
+                        <q.i size={24} className={`${q.c} mb-3`} />
+                        <span className={`text-2xl font-bold leading-none mb-1 ${dark ? 'text-white' : 'text-slate-900'}`}>{q.v}</span>
+                        <span className={`text-[10px] font-bold uppercase tracking-wider ${dark ? 'text-slate-400' : 'text-slate-500'}`}>{q.l}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+              </div>
+            </section>
+
+            {/* --- CORE INFRASTRUCTURE (Strict Govt Left-Border Cards) --- */}
+            <section className={`py-12 border-t ${dark ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-300'}`}>
+              <div className="max-w-7xl mx-auto px-4">
+                <div className="mb-8 border-b-2 border-slate-800 dark:border-white inline-block pb-1">
+                  <h2 className={`text-xl md:text-2xl font-bold uppercase tracking-tight ${dark ? 'text-white' : 'text-slate-900'}`}>
+                    Command, Control & Coverage
+                  </h2>
+                </div>
+                
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                  {modules.map((mod) => (
+                    <a key={mod.title} href="#" onClick={() => switchModule(mod.mod)} className={`group block p-5 border shadow-sm hover:shadow-md transition-shadow rounded-r-md border-l-4 ${mod.border} ${dark ? 'bg-slate-800 border-y-slate-700 border-r-slate-700 hover:bg-slate-700' : 'bg-white border-y-slate-300 border-r-slate-300 hover:bg-slate-50'}`}>
+                      <div className="flex items-start gap-4">
+                        <div className={`p-2 rounded bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300`}>
+                          <mod.icon size={20} />
+                        </div>
+                        <div className="flex-1 min-w-0">
+                          <h3 className={`font-bold text-sm mb-1 uppercase tracking-wide ${dark ? 'text-white' : 'text-slate-900'}`}>{mod.title}</h3>
+                          <p className={`text-xs leading-relaxed ${dark ? 'text-slate-400' : 'text-slate-600'}`}>{mod.desc}</p>
+                        </div>
+                        <ChevronRight size={16} className="text-slate-400 self-center" />
+                      </div>
+                    </a>
+                  ))}
+                </div>
+              </div>
+            </section>
+
+            {/* --- WORKFLOW (Formal List) --- */}
+            <section className={`py-12 border-t ${dark ? 'bg-slate-800 border-slate-700' : 'bg-slate-100 border-slate-300'}`}>
+              <div className="max-w-7xl mx-auto px-4 grid md:grid-cols-2 gap-10 lg:gap-16 items-start">
+                
+                {/* Left Text & Timeline */}
                 <div>
-                  <h3 className="text-2xl font-black text-slate-800 dark:text-white">736 / 766</h3>
-                  <p className="text-[10px] font-semibold text-slate-400">districts reporting on PashuSahaya</p>
+                  <div className="mb-6 border-b-2 border-slate-800 dark:border-white inline-block pb-1">
+                    <h2 className={`text-xl md:text-2xl font-bold uppercase tracking-tight ${dark ? 'text-white' : 'text-slate-900'}`}>
+                      Operational Protocol
+                    </h2>
+                  </div>
+                  <p className={`text-sm mb-8 font-medium ${dark ? 'text-slate-400' : 'text-slate-700'}`}>
+                    Standard Operating Procedure (SOP) for disease outbreak detection, verification, containment, and resolution across all districts.
+                  </p>
+                  
+                  {/* Strict Timeline */}
+                  <div className="relative ml-4">
+                    <div className="absolute left-[15px] top-4 bottom-4 w-px bg-slate-400 dark:bg-slate-600"></div>
+                    
+                    {workflowSteps.map((step, idx) => (
+                      <div key={idx} className="relative pl-10 pb-8 last:pb-0">
+                        <div className={`absolute left-0 top-0 w-8 h-8 flex items-center justify-center text-xs font-bold border-2 z-10 ${dark ? 'bg-slate-900 border-slate-600 text-white' : 'bg-white border-slate-400 text-slate-900'}`}>
+                          {step.num}
+                        </div>
+                        <h4 className={`text-sm font-bold uppercase tracking-wide mb-1 ${dark ? 'text-slate-200' : 'text-slate-900'}`}>
+                           {step.label}
+                        </h4>
+                        <p className={`text-xs leading-relaxed ${dark ? 'text-slate-400' : 'text-slate-600'}`}>{step.desc}</p>
+                      </div>
+                    ))}
+                  </div>
                 </div>
-                <div className="flex items-end gap-1">
-                  <span className="block w-3 h-3 rounded-sm bg-red-500"></span>
-                  <span className="block w-3 h-5 rounded-sm bg-amber-500"></span>
-                  <span className="block w-3 h-7 rounded-sm bg-emerald-500"></span>
-                  <span className="block w-3 h-9 rounded-sm bg-emerald-600"></span>
-                  <span className="block w-3 h-11 rounded-sm bg-blue-600"></span>
+
+                {/* Right Side Roles Grid */}
+                <div>
+                  <div className={`border rounded-md shadow-sm overflow-hidden ${dark ? 'bg-slate-900 border-slate-700' : 'bg-white border-slate-300'}`}>
+                    <div className={`px-5 py-4 border-b flex items-center gap-2 ${dark ? 'bg-slate-800 border-slate-700' : 'bg-slate-100 border-slate-300'}`}>
+                      <Users size={18} className="text-slate-500" />
+                      <h3 className={`text-sm font-bold uppercase tracking-wider ${dark ? 'text-white' : 'text-slate-800'}`}>
+                        Authorized Personnel Roles
+                      </h3>
+                    </div>
+                    <div className="divide-y divide-slate-200 dark:divide-slate-700">
+                      {roles.map(role => (
+                        <div key={role.title} className="flex items-start gap-4 p-4 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+                          <div className={`p-2 rounded bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-600 shrink-0`}>
+                            <role.icon size={18} className="text-slate-700 dark:text-slate-300" />
+                          </div>
+                          <div>
+                            <h4 className={`text-sm font-bold mb-1 ${dark ? 'text-slate-200' : 'text-slate-900'}`}>{role.title}</h4>
+                            <p className={`text-xs ${dark ? 'text-slate-400' : 'text-slate-600'}`}>{role.desc}</p>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
                 </div>
               </div>
-              <div className="mt-2.5 bg-slate-100 dark:bg-gov-800 rounded-full h-1.5 overflow-hidden">
-                <div className="bg-gradient-to-r from-emerald-400 to-emerald-600 h-full w-[96%] rounded-full"></div>
-              </div>
-              <div className="mt-2 grid grid-cols-2 gap-2 text-center">
-                <div className="bg-slate-50 dark:bg-gov-800 rounded-lg p-2">
-                  <span className="block text-lg font-black text-red-600 dark:text-red-400">546</span>
-                  <span className="text-[10px] font-bold text-slate-400">Cases Present</span>
+            </section>
+
+            {/* --- DISEASES WATCHLIST (Formal Table/Grid) --- */}
+            <section className={`py-12 border-t ${dark ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-300'}`}>
+              <div className="max-w-7xl mx-auto px-4">
+                <div className="mb-6 border-b-2 border-slate-800 dark:border-white inline-block pb-1">
+                  <h2 className={`text-xl font-bold uppercase tracking-tight ${dark ? 'text-white' : 'text-slate-900'}`}>
+                    Notifiable Diseases List
+                  </h2>
                 </div>
-                <div className="bg-slate-50 dark:bg-gov-800 rounded-lg p-2">
-                  <span className="block text-lg font-black text-emerald-600 dark:text-emerald-400">220</span>
-                  <span className="text-[10px] font-bold text-slate-400">Zero Cases</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section className="bg-[#0a58a0]">
-          <div className="w-full px-4 py-4 grid grid-cols-2 md:grid-cols-4 gap-3 text-center">
-            <div className="bg-white/10 rounded-lg p-3">
-              <div className="text-xl font-black text-white">736 / 766</div>
-              <div className="text-[10px] font-semibold text-blue-200 mt-1">Districts Reporting</div>
-            </div>
-            <div className="bg-white/10 rounded-lg p-3">
-              <div className="text-xl font-black text-white">1,962</div>
-              <div className="text-[10px] font-semibold text-blue-200 mt-1">Veterinary Units On Grid</div>
-            </div>
-            <div className="bg-white/10 rounded-lg p-3">
-              <div className="text-xl font-black text-white">46.8%</div>
-              <div className="text-[10px] font-semibold text-blue-200 mt-1">NADCP Vaccination Coverage</div>
-            </div>
-            <div className="bg-white/10 rounded-lg p-3">
-              <div className="text-xl font-black text-white">12</div>
-              <div className="text-[10px] font-semibold text-blue-200 mt-1">Active Outbreak Clusters</div>
-            </div>
-          </div>
-        </section>
-
-        <section className="bg-white dark:bg-gov-900 border-b border-slate-200 dark:border-gov-700">
-          <div className="max-w-7xl mx-auto w-full px-4 py-8">
-            <div className="text-center mb-6">
-              <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#0a58a0] dark:text-emerald-400 flex items-center justify-center gap-1.5">
-                <Grid3x3 className="w-3 h-3" /> Core Functional Modules
-              </span>
-              <h2 className="mt-1.5 text-2xl font-black text-slate-800 dark:text-white">Command, Control &amp; Coverage</h2>
-              <p className="text-slate-500 dark:text-slate-400 text-[11px] md:text-xs mt-1">Six integrated modules power the national livestock surveillance grid.</p>
-            </div>
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
-              {modules.map((mod) => (
-                <a key={mod.title} href="#" onClick={() => switchModule(mod.mod)} className={`group block bg-slate-50 dark:bg-gov-800 border border-slate-200 dark:border-gov-700 rounded-2xl p-5 hover:shadow-xl ${mod.shadow} hover:-translate-y-1 transition-all`}>
-                  <div className={`w-11 h-11 rounded-xl bg-gradient-to-br ${mod.grad} text-white flex items-center justify-center shadow-lg`}>
-                    <mod.icon className="w-5 h-5" />
-                  </div>
-                  <h3 className="mt-3 font-extrabold text-slate-800 dark:text-white text-sm">{mod.title}</h3>
-                  <p className="mt-1.5 text-[11px] text-slate-500 dark:text-slate-400">{mod.desc}</p>
-                  <span className="mt-3 inline-flex items-center gap-1 text-[10px] font-bold text-[#0a58a0] dark:text-emerald-400">
-                    Explore Module <ArrowRight className="w-3 h-3 transition-transform group-hover:translate-x-1" />
-                  </span>
-                </a>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="bg-[#0a58a0] text-white">
-          <div className="max-w-7xl mx-auto w-full px-4 py-8">
-            <div className="text-center">
-              <span className="text-[10px] font-extrabold uppercase tracking-widest text-emerald-300 flex items-center justify-center gap-1.5">
-                <Sparkles className="w-3 h-3" /> Why PashuSahaya
-              </span>
-              <h2 className="mt-1.5 text-2xl font-black">National Command. District Action.</h2>
-              <p className="text-blue-100 text-[11px] md:text-xs mt-1">One verdict for every herd &mdash; built for the way India reports, responds and recovers.</p>
-            </div>
-            <div className="grid md:grid-cols-3 gap-4 mt-6">
-              {whyCards.map((card) => (
-                <div key={card.title} className="bg-white/10 border border-white/15 rounded-2xl p-5">
-                  <div className="w-11 h-11 rounded-xl bg-white/15 flex items-center justify-center">
-                    <card.icon className="w-5 h-5" />
-                  </div>
-                  <h3 className="mt-3 font-extrabold text-sm">{card.title}</h3>
-                  <p className="mt-1.5 text-[11px] text-blue-100">{card.desc}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="bg-white dark:bg-gov-900 border-b border-slate-200 dark:border-gov-700">
-          <div className="max-w-7xl mx-auto w-full px-4 py-8">
-            <div className="text-center mb-6">
-              <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#0a58a0] dark:text-emerald-400 flex items-center justify-center gap-1.5">
-                <Workflow className="w-3 h-3" /> Operations Workflow
-              </span>
-              <h2 className="mt-1.5 text-2xl font-black text-slate-800 dark:text-white">Detect &rarr; Contain &rarr; Vaccinate &rarr; Respond</h2>
-              <p className="text-slate-500 dark:text-slate-400 text-[11px] md:text-xs mt-1">The four-step cycle keeps every district ahead of the next outbreak.</p>
-            </div>
-            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              {workflowSteps.map((step) => (
-                <div key={step.num} className="relative bg-slate-50 dark:bg-gov-800 border border-slate-200 dark:border-gov-700 rounded-2xl p-5">
-                  <span className="text-3xl font-black text-slate-200 dark:text-gov-600">{step.num}</span>
-                  <div className="mt-2 flex items-center gap-2">
-                    <step.icon className={`w-4 h-4 ${step.color}`} />
-                    <h3 className="font-extrabold text-slate-800 dark:text-white text-sm">{step.label}</h3>
-                  </div>
-                  <p className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">{step.desc}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="bg-slate-50 dark:bg-gov-800 border-b border-slate-200 dark:border-gov-700">
-          <div className="max-w-7xl mx-auto w-full px-4 py-8">
-            <div className="text-center mb-6">
-              <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#0a58a0] dark:text-emerald-400 flex items-center justify-center gap-1.5">
-                <Users className="w-3 h-3" /> Who It&apos;s For
-              </span>
-              <h2 className="mt-1.5 text-2xl font-black text-slate-800 dark:text-white">Built For Every Role In The Grid</h2>
-              <p className="text-slate-500 dark:text-slate-400 text-[11px] md:text-xs mt-1">From the control room to the cattle-shed &mdash; PashuSahaya keeps everyone connected.</p>
-            </div>
-            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              {roles.map((role) => (
-                <div key={role.title} className="bg-white dark:bg-gov-900 border border-slate-200 dark:border-gov-700 rounded-2xl p-5 text-center">
-                  <div className={`mx-auto w-12 h-12 rounded-full ${role.color} flex items-center justify-center`}>
-                    <role.icon className="w-5 h-5" />
-                  </div>
-                  <h3 className="mt-3 font-extrabold text-slate-800 dark:text-white text-sm">{role.title}</h3>
-                  <p className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">{role.desc}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="bg-white dark:bg-gov-900 border-b border-slate-200 dark:border-gov-700">
-          <div className="max-w-7xl mx-auto w-full px-4 py-8">
-            <div className="text-center mb-6">
-              <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#0a58a0] dark:text-emerald-400 flex items-center justify-center gap-1.5">
-                <Activity className="w-3 h-3" /> Diseases Covered
-              </span>
-              <h2 className="mt-1.5 text-2xl font-black text-slate-800 dark:text-white">National Disease Watch-List</h2>
-              <p className="text-slate-500 dark:text-slate-400 text-[11px] md:text-xs mt-1">Priority diseases under the National Livestock Mission surveillance framework.</p>
-            </div>
-            <div className="flex flex-wrap justify-center gap-2">
-              {diseaseTags.map((d) => (
-                <span key={d.name} className="inline-flex items-center gap-1.5 bg-slate-50 dark:bg-gov-800 border border-slate-200 dark:border-gov-700 text-slate-600 dark:text-slate-300 text-[11px] font-semibold px-3 py-1.5 rounded-full">
-                  <span className={`w-2 h-2 rounded-full ${d.dot}`}></span> {d.name}
-                </span>
-              ))}
-              <button onClick={() => setShowAll((s) => !s)} className="text-[11px] font-bold text-[#0a58a0] dark:text-emerald-400 inline-flex items-center gap-1 cursor-pointer">
-                <ChevronDown className={`w-3.5 h-3.5 shrink-0 transition-transform duration-300 ${showAll ? 'rotate-180' : ''}`} /> View full list
-              </button>
-            </div>
-            {showAll && (
-              <div className="mt-3">
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-                  {diseaseGrid.map((d) => (
-                    <div key={d.code} className="border border-slate-200 dark:border-gov-700 rounded-lg p-3 text-center bg-slate-50 dark:bg-gov-800">
-                      <div className={`text-lg font-extrabold ${d.cls}`}>{d.code}</div>
-                      <div className="text-[9px] text-slate-500 mt-0.5">{d.name}</div>
+                
+                <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
+                  {[
+                    { code: 'FMD', name: 'Foot & Mouth' },
+                    { code: 'LSD', name: 'Lumpy Skin' },
+                    { code: 'PPR', name: 'Peste des Petits' },
+                    { code: 'BQ', name: 'Black Quarter' },
+                    { code: 'ANTHRAX', name: 'Zoonotic Risk' },
+                    { code: 'BRUCELLA', name: 'Brucellosis' },
+                  ].map(d => (
+                    <div key={d.code} className={`p-3 border rounded-sm flex flex-col items-center justify-center text-center ${dark ? 'bg-slate-800 border-slate-700' : 'bg-slate-50 border-slate-300'}`}>
+                      <Bug size={16} className="text-slate-400 mb-2" />
+                      <h4 className={`text-sm font-bold ${dark ? 'text-white' : 'text-slate-900'}`}>{d.code}</h4>
+                      <p className={`text-[10px] mt-0.5 uppercase tracking-wider ${dark ? 'text-slate-400' : 'text-slate-600'}`}>{d.name}</p>
                     </div>
                   ))}
                 </div>
               </div>
-            )}
-          </div>
-        </section>
+            </section>
 
-        <section className="bg-gradient-to-r from-[#0a58a0] to-[#0e7bb5] text-white">
-          <div className="max-w-7xl mx-auto w-full px-4 py-8 flex flex-col md:flex-row items-center justify-between gap-4">
-            <div className="flex items-center gap-3">
-              <div className="w-12 h-12 rounded-xl bg-white/15 flex items-center justify-center"><PhoneCall className="w-6 h-6" /></div>
-              <div>
-                <h2 className="font-black text-lg md:text-xl">Farmer Helpline <span className="text-emerald-300">1962</span></h2>
-                <p className="text-blue-100 text-[11px] md:text-xs">24 &times; 7 toll-free &mdash; quarantine, vaccination and emergency support in every language.</p>
-              </div>
-            </div>
           </div>
-        </section>
-
-        <footer className="bg-[#072142] text-white text-[11px]">
-          <div className="max-w-7xl mx-auto w-full px-4 py-8 grid grid-cols-2 md:grid-cols-4 gap-6">
-            <div>
-              <div className="flex items-center gap-2">
-                <img src="/img/icon/Neural_Knights.jpeg" alt="PashuSahaya Logo" className="w-9 h-9 rounded-full object-cover border border-white/20" />
-                <div>
-                  <p className="font-black text-sm">PashuSahaya</p>
-                  <p className="text-white/50 text-[9px]">National Surveillance Grid</p>
-                </div>
-              </div>
-              <p className="mt-3 text-white/60 text-[10px] leading-relaxed">A National Digital Livestock Mission initiative unifying disease surveillance, vaccination tracking and rapid response across India.</p>
-              <div className="mt-3 flex items-center gap-2">
-                <a href="#" onClick={(e) => e.preventDefault()} className="w-7 h-7 rounded bg-white/10 hover:bg-white/20 flex items-center justify-center"><Twitter className="w-3.5 h-3.5" /></a>
-                <a href="#" onClick={(e) => e.preventDefault()} className="w-7 h-7 rounded bg-white/10 hover:bg-white/20 flex items-center justify-center"><Facebook className="w-3.5 h-3.5" /></a>
-                <a href="#" onClick={(e) => e.preventDefault()} className="w-7 h-7 rounded bg-white/10 hover:bg-white/20 flex items-center justify-center"><Youtube className="w-3.5 h-3.5" /></a>
-              </div>
-            </div>
-            <div>
-              <h5 className="text-white font-bold mb-2.5 border-b border-white/20 pb-1.5 text-xs">Quick Links</h5>
-              <ul className="space-y-1.5">
-                {quickLinks.map((link) => (
-                  <li key={link.label}><a href="#" onClick={() => switchModule(link.id)} className="hover:underline flex items-center gap-1.5"><ChevronRight className="w-3 h-3 text-emerald-300" /> {link.label}</a></li>
-                ))}
-              </ul>
-            </div>
-            <div>
-              <h5 className="text-white font-bold mb-2.5 border-b border-white/20 pb-1.5 text-xs">Emergency Contacts</h5>
-              <ul className="space-y-1.5 text-white/70">
-                <li className="flex items-center gap-1.5"><PhoneCall className="w-3 h-3 text-emerald-300" /> Helicopter Line: <b>1962</b></li>
-                <li className="flex items-center gap-1.5"><Phone className="w-3 h-3 text-emerald-300" /> Animal Helpline: <b>1800-11-1962</b></li>
-                <li className="flex items-center gap-1.5"><Building2 className="w-3 h-3 text-emerald-300" /> Control Room: <b>011-2331-9921</b></li>
-                <li className="flex items-center gap-1.5"><Mail className="w-3 h-3 text-emerald-300" /> pashusahaya@gmail.com</li>
-              </ul>
-            </div>
-            <div>
-              <h5 className="text-white font-bold mb-2.5 border-b border-white/20 pb-1.5 text-xs">Platform</h5>
-              <ul className="space-y-1.5">
-                {platformLinks.map((link) => (
-                  <li key={link.label}><a href="#" onClick={() => switchModule(link.id)} className="hover:underline flex items-center gap-1.5"><ChevronRight className="w-3 h-3 text-emerald-300" /> {link.label}</a></li>
-                ))}
-                <li><a href="#" onClick={() => navigate('/login')} className="hover:underline flex items-center gap-1.5"><ChevronRight className="w-3 h-3 text-emerald-300" /> Command Dashboard</a></li>
-                <li><a href="#" onClick={(e) => e.preventDefault()} className="hover:underline flex items-center gap-1.5"><ChevronRight className="w-3 h-3 text-emerald-300" /> Help &amp; Support</a></li>
-                <li><a href="#" onClick={(e) => e.preventDefault()} className="hover:underline flex items-center gap-1.5"><ChevronRight className="w-3 h-3 text-emerald-300" /> Privacy Policy</a></li>
-              </ul>
-            </div>
-          </div>
-          <div className="border-t border-white/10">
-            <div className="max-w-7xl mx-auto w-full px-4 py-3.5 flex flex-col sm:flex-row items-center justify-between gap-2 text-[10px]">
-              <span>PashuSahaya - National Livestock Surveillance Grid - v1.0</span>
-              <span className="text-white/50">National Livestock Mission 2026 - All Rights Reserved - Best viewed in Chrome / Firefox</span>
-            </div>
-          </div>
-        </footer>
-          </>
         ) : (
-        <ModulePanes module={module} />
+          <ModulePanes module={module} />
         )}
-      </div>
+      </main>
+
+      {/* --- FORMAL GOVT FOOTER --- */}
+      <footer className="bg-[#1e293b] text-slate-300 border-t-4 border-[#e58a00]">
+        <div className="max-w-7xl mx-auto px-4 py-10 grid grid-cols-1 md:grid-cols-4 gap-8">
+          <div className="md:col-span-1">
+            <h4 className="font-bold text-white text-base tracking-tight mb-2 uppercase">PashuSahaya</h4>
+            <p className="text-[10px] text-emerald-400 font-bold uppercase tracking-widest mb-4">Government of India</p>
+            <p className="text-xs leading-relaxed max-w-xs mb-4">
+              National Digital Livestock Mission initiative for disease surveillance, response, and monitoring.
+            </p>
+            <div className="text-[10px] font-medium text-slate-400 flex items-center gap-1.5 border border-slate-700 p-2 rounded-sm w-fit bg-slate-800">
+              <CheckCircle2 size={12} className="text-emerald-500" /> NIC Secured Portal
+            </div>
+          </div>
+
+          <div>
+            <h5 className="font-bold text-white mb-4 text-xs uppercase tracking-wider border-b border-slate-700 pb-2">Quick Links</h5>
+            <ul className="space-y-2 text-xs">
+              <li><a href="#" onClick={() => switchModule('gis-map')} className="hover:text-emerald-400 flex items-center gap-2"><ChevronRight size={12}/> Live Disease Map</a></li>
+              <li><a href="#" onClick={() => switchModule('nadcp')} className="hover:text-emerald-400 flex items-center gap-2"><ChevronRight size={12}/> Vaccination Drives</a></li>
+              <li><a href="#" onClick={() => switchModule('reports')} className="hover:text-emerald-400 flex items-center gap-2"><ChevronRight size={12}/> Public Reports</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h5 className="font-bold text-white mb-4 text-xs uppercase tracking-wider border-b border-slate-700 pb-2">Contact & Help</h5>
+            <ul className="space-y-2 text-xs">
+              <li className="flex items-center gap-2"><Phone size={14} className="text-emerald-400"/> Toll Free: 1962</li>
+              <li className="flex items-center gap-2"><Building2 size={14} className="text-emerald-400"/> Central Control Room</li>
+              <li className="flex items-center gap-2"><Mail size={14} className="text-emerald-400"/> support@pashusahaya.gov.in</li>
+            </ul>
+          </div>
+
+          <div>
+            <h5 className="font-bold text-white mb-4 text-xs uppercase tracking-wider border-b border-slate-700 pb-2">Information</h5>
+            <ul className="space-y-2 text-xs">
+              <li><a href="#" className="hover:text-emerald-400">Website Policies</a></li>
+              <li><a href="#" className="hover:text-emerald-400">Terms and Conditions</a></li>
+              <li><a href="#" className="hover:text-emerald-400">Web Information Manager</a></li>
+            </ul>
+          </div>
+        </div>
+        
+        <div className="bg-slate-900 border-t border-slate-800 py-4">
+          <div className="max-w-7xl mx-auto px-4 text-[10px] flex flex-col sm:flex-row justify-between items-center text-center sm:text-left gap-2 text-slate-400">
+            <p>Content owned and managed by Ministry of Fisheries, Animal Husbandry & Dairying, Govt. of India</p>
+            <p>© 2026. All Rights Reserved.</p>
+          </div>
+        </div>
+      </footer>
+      
       <AIHelpDesk />
     </div>
   )

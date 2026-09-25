@@ -8,10 +8,15 @@ export default {
         gov: {
           50: '#f0f4f8',
           100: '#d9e2ec',
-          500: '#1b4d89',
+          500: '#1b4d89', // Original
           700: '#10335e',
           800: '#0b213f',
           900: '#061224',
+          // New official colors
+          blue: '#002E63',
+          saffron: '#FF9933',
+          green: '#138808',
+          bg: '#F4F6F9',
         },
         risk: {
           low: '#16a34a',
