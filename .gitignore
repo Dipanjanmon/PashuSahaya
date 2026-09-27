@@ -64,3 +64,10 @@ whatsapp-bot/Analysis/*.zip
 whatsapp-bot/*.json
 !whatsapp-bot/package.json
 !whatsapp-bot/package-lock.json
+
+# WhatsApp Bot Media and Session
+whatsapp-bot/img/
+whatsapp-bot/media/
+whatsapp-bot/locations/
+whatsapp-bot/auth_info_baileys/
+
