@@ -4,6 +4,7 @@ import { LogOut, Menu, X, Bell, User, Phone, Mail } from 'lucide-react';
 
 export default function GovtLayout({ children, role, title }) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [showNotifications, setShowNotifications] = useState(false);
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -16,6 +17,19 @@ export default function GovtLayout({ children, role, title }) {
     localStorage.removeItem('token');
     localStorage.removeItem('role');
     navigate('/login');
+  };
+
+  const getNotifications = () => {
+    if (role === 'VET' || role === 'NGO') {
+      return [
+        { id: 1, title: 'Emergency MVU Requested', desc: 'Rajesh Kumar requested an urgent mobile vet unit.', time: 'Just now', unread: true },
+        { id: 2, title: 'Lab Report Generated', desc: 'Sample LAB-7746 analysis is complete.', time: '2h ago', unread: false }
+      ];
+    }
+    return [
+      { id: 1, title: 'System Alert', desc: 'National Grid sync completed successfully.', time: '10m ago', unread: true },
+      { id: 2, title: 'New Scheme Launched', desc: 'FMD Vaccination Phase 4 is now active.', time: '1d ago', unread: false }
+    ];
   };
 
   const getNavItems = () => {
@@ -34,8 +48,8 @@ export default function GovtLayout({ children, role, title }) {
     } else {
       return [
         { name: 'My Dashboard', path: '/farmer' },
-        { name: 'Report Disease', path: '/farmer/report' },
-        { name: 'AI Vet Assistant', path: '/farmer/ai' },
+        { name: 'Report Disease', path: '/farmer' },
+        { name: 'AI Vet Assistant', path: '/farmer' },
       ];
     }
   };
@@ -92,10 +106,45 @@ export default function GovtLayout({ children, role, title }) {
                 <span className="text-sm font-bold text-slate-900">{role}</span>
               </div>
               <div className="flex items-center gap-4 pl-4 border-l border-slate-200">
-                <button className="text-slate-500 hover:text-emerald-600 transition-colors relative">
-                  <Bell size={20} />
-                  <span className="absolute -top-1 -right-1 h-2.5 w-2.5 rounded-full bg-red-600 border-2 border-white"></span>
-                </button>
+                {/* --- NOTIFICATIONS DROPDOWN --- */}
+                <div className="relative">
+                  <button 
+                    onClick={() => setShowNotifications(!showNotifications)}
+                    className="text-slate-500 hover:text-emerald-600 transition-colors relative focus:outline-none p-1"
+                  >
+                    <Bell size={20} />
+                    <span className="absolute top-0 right-0 h-2.5 w-2.5 rounded-full bg-red-600 border-2 border-white"></span>
+                  </button>
+                  
+                  {showNotifications && (
+                    <div className="absolute right-0 mt-3 w-80 bg-white rounded-md shadow-2xl border border-slate-200 z-50 overflow-hidden animate-in fade-in slide-in-from-top-2">
+                      <div className="bg-[#1e293b] px-4 py-3 flex justify-between items-center">
+                        <span className="text-xs font-bold text-white uppercase tracking-widest">Notifications</span>
+                        <span className="text-[10px] font-medium text-emerald-400 bg-emerald-900/30 px-2 py-0.5 rounded">2 New</span>
+                      </div>
+                      <div className="divide-y divide-slate-100 max-h-[300px] overflow-y-auto">
+                        {getNotifications().map(notif => (
+                          <div key={notif.id} className={`p-4 hover:bg-slate-50 cursor-pointer transition-colors ${notif.unread ? 'bg-emerald-50/30' : ''}`}>
+                            <div className="flex justify-between items-start mb-1">
+                              <h4 className={`text-sm ${notif.unread ? 'font-bold text-slate-900' : 'font-medium text-slate-700'}`}>{notif.title}</h4>
+                              <span className="text-[10px] font-bold text-slate-400 shrink-0 ml-2">{notif.time}</span>
+                            </div>
+                            <p className="text-xs text-slate-500 leading-snug">{notif.desc}</p>
+                          </div>
+                        ))}
+                      </div>
+                      <div className="border-t border-slate-200 p-2 bg-slate-50 text-center">
+                        <button 
+                          onClick={() => setShowNotifications(false)}
+                          className="text-[10px] font-bold text-emerald-600 uppercase tracking-widest hover:text-emerald-800"
+                        >
+                          Mark all as read
+                        </button>
+                      </div>
+                    </div>
+                  )}
+                </div>
+
                 <button 
                   onClick={handleLogout}
                   className="hidden md:flex items-center gap-2 bg-[#1e293b] hover:bg-slate-800 text-white px-4 py-2 text-xs font-bold rounded-md transition-colors"
