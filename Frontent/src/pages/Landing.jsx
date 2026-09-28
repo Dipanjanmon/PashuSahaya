@@ -108,7 +108,7 @@ export default function Landing() {
   return (
     <div className={`w-full h-screen overflow-hidden flex flex-col font-sans ${dark ? 'bg-slate-900 text-slate-200' : 'bg-slate-50 text-slate-800'}`}>
       
-            {/* --- ACCESSIBILITY / TOP BAR --- */}
+                  {/* --- ACCESSIBILITY / TOP BAR --- */}
       <div className="bg-[#1e293b] text-white text-[10px] md:text-[11px] font-medium py-1.5 border-b border-slate-700 z-50 relative">
         <div className="w-full max-w-[1720px] mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-2 md:gap-0">
           <div className="flex flex-wrap items-center justify-center md:justify-start gap-2 md:gap-3">
@@ -134,20 +134,19 @@ export default function Landing() {
       </div>
 
       {/* --- IDENTITY BAR (Logo & Emblem) --- */}
-      <div className={+""+
-elative z-40 +"$"+{dark ? 'bg-slate-900 border-slate-700' : 'bg-white border-slate-200'} py-4 px-4+""+}>
+      <div className={`relative z-40 ${dark ? 'bg-slate-900 border-slate-700' : 'bg-white border-slate-200'} py-4 px-4`}>
         <div className="w-full max-w-[1720px] mx-auto flex flex-col md:flex-row items-center justify-between gap-4 md:gap-0">
           
           <div className="flex items-center gap-4 cursor-pointer" onClick={() => switchModule('home')}>
             <img src="/img/icon/Neural_Knights.jpeg" alt="Emblem" className="h-12 w-12 md:h-16 md:w-16 border border-slate-300 shadow-sm object-cover bg-white p-0.5 rounded-sm" />
             <div className="flex flex-col justify-center border-l-2 border-emerald-600 pl-3 md:pl-4">
-              <h1 className={+""+ont-black text-2xl md:text-3xl leading-none tracking-tight +"$"+{dark ? 'text-white' : 'text-[#0f172a]'}+""+}>
+              <h1 className={`font-black text-2xl md:text-3xl leading-none tracking-tight ${dark ? 'text-white' : 'text-[#0f172a]'}`}>
                 PashuSahaya
               </h1>
               <span className="text-[10px] md:text-xs font-bold text-emerald-700 dark:text-emerald-500 uppercase tracking-widest mt-1">
                 National Surveillance Grid
               </span>
-              <span className={+""+	ext-[9px] md:text-[10px] font-medium mt-0.5 +"$"+{dark ? 'text-slate-400' : 'text-slate-500'}+""+}>
+              <span className={`text-[9px] md:text-[10px] font-medium mt-0.5 ${dark ? 'text-slate-400' : 'text-slate-500'}`}>
                 Department of Animal Husbandry & Dairying
               </span>
             </div>
@@ -155,12 +154,12 @@ elative z-40 +"$"+{dark ? 'bg-slate-900 border-slate-700' : 'bg-white border-sla
 
           <div className="hidden lg:flex items-center gap-6">
              <div className="text-right">
-                <span className={+""+lock font-black text-lg uppercase tracking-tight +"$"+{dark ? 'text-white' : 'text-[#0f172a]'}+""+}>Digital India</span>
+                <span className={`block font-black text-lg uppercase tracking-tight ${dark ? 'text-white' : 'text-[#0f172a]'}`}>Digital India</span>
                 <span className="block text-emerald-600 text-[10px] font-bold uppercase tracking-widest">Power to Empower</span>
              </div>
              <div className="w-px h-10 bg-slate-300"></div>
              <div className="text-right">
-                <span className={+""+lock font-black text-lg uppercase tracking-tight +"$"+{dark ? 'text-white' : 'text-[#0f172a]'}+""+}>G20</span>
+                <span className={`block font-black text-lg uppercase tracking-tight ${dark ? 'text-white' : 'text-[#0f172a]'}`}>G20</span>
                 <span className="block text-[#ea580c] text-[10px] font-bold uppercase tracking-widest">Bharat 2026 INDIA</span>
              </div>
           </div>
@@ -178,11 +177,11 @@ elative z-40 +"$"+{dark ? 'bg-slate-900 border-slate-700' : 'bg-white border-sla
               <button
                 key={item.id}
                 onClick={() => switchModule(item.id)}
-                className={+""+whitespace-nowrap flex items-center gap-2 px-5 h-full text-xs font-bold transition-all border-b-4 +"$"+{
+                className={`whitespace-nowrap flex items-center gap-2 px-5 h-full text-xs font-bold transition-all border-b-4 ${
                   module === item.id 
                     ? 'border-emerald-500 text-white bg-white/10' 
                     : 'border-transparent text-slate-300 hover:bg-white/5 hover:text-white'
-                }+""+}
+                }`}
               >
                 <item.icon size={14} className={module === item.id ? 'text-emerald-400' : 'text-slate-400'} />
                 {item.label}
@@ -208,11 +207,11 @@ elative z-40 +"$"+{dark ? 'bg-slate-900 border-slate-700' : 'bg-white border-sla
               <button
                 key={item.id}
                 onClick={() => { switchModule(item.id); setMobileMenuOpen(false); }}
-                className={+""+w-full text-left flex items-center gap-3 px-5 py-3.5 text-sm font-bold border-l-4 transition-colors +"$"+{
+                className={`w-full text-left flex items-center gap-3 px-5 py-3.5 text-sm font-bold border-l-4 transition-colors ${
                   module === item.id 
                     ? 'border-emerald-500 text-white bg-white/10' 
                     : 'border-transparent text-slate-300 hover:bg-white/5 hover:text-white'
-                }+""+}
+                }`}
               >
                 <item.icon size={16} className={module === item.id ? 'text-emerald-400' : 'text-slate-400'} />
                 {item.label}
