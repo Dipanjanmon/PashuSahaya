@@ -1,0 +1,53 @@
+# --- never send host build output into the image ---
+**/node_modules
+**/dist
+**/target
+**/.gradle
+**/.vite
+**/__pycache__
+**/*.pyc
+**/*.pth
+**/*.zip
+
+# --- version control / editor / OS ---
+.git
+.gitignore
+.vscode
+.idea
+**/.DS_Store
+**/Thumbs.db
+
+# --- not part of the all-in-one image ---
+# The Python AI service is excluded on purpose.
+Ai/
+whatsapp-bot/
+# Kubernetes is not used any more.
+k8s/
+docs/
+
+# --- docs / binaries / scratch files at repo root ---
+*.md
+*.txt
+!database/*.sql
+*.pdf
+*.pptx
+*.jpeg
+*.png
+LICENSE
+
+# --- loose helper scripts ---
+drive_auth.py
+fix.py
+test_service_account.py
+requirements-drive.txt
+serve.py
+entrypoint.sh
+supervisord.conf
+
+# --- secrets ---
+credentials.json
+service-account.json
+*.pem
+*.key
+.env
+.env.*
