@@ -134,13 +134,6 @@ export default function Login() {
             <p className="text-sm text-slate-500 font-medium">Please Log In to continue (कृपया लॉग इन करें)</p>
           </div>
 
-          {error && (
-            <div className="mb-6 p-4 rounded-lg border border-red-200 bg-red-50 text-red-700 text-sm font-semibold flex items-center gap-3 shadow-sm">
-              <AlertTriangle className="h-5 w-5 shrink-0 text-red-500" />
-              {error}
-            </div>
-          )}
-
           <form onSubmit={handleLogin} className="space-y-5">
             
             {/* Simple User ID / Phone Number Field */}

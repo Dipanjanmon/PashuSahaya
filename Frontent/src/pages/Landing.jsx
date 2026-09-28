@@ -106,103 +106,132 @@ export default function Landing() {
   }, [module])
 
   return (
-    <div className={`w-full overflow-x-hidden min-h-screen font-sans ${dark ? 'bg-slate-900 text-slate-200' : 'bg-slate-50 text-slate-800'}`}>
+    <div className={`w-full h-screen overflow-hidden flex flex-col font-sans ${dark ? 'bg-slate-900 text-slate-200' : 'bg-slate-50 text-slate-800'}`}>
       
-      {/* --- OFFICIAL TOP BAR (Govt Style) --- */}
-      <div className="bg-[#1e293b] text-white text-[11px] font-medium py-1.5 border-b border-slate-700">
-        <div className="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-1 sm:gap-0">
-          <div className="flex items-center gap-3">
+            {/* --- ACCESSIBILITY / TOP BAR --- */}
+      <div className="bg-[#1e293b] text-white text-[10px] md:text-[11px] font-medium py-1.5 border-b border-slate-700 z-50 relative">
+        <div className="w-full max-w-[1720px] mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-2 md:gap-0">
+          <div className="flex flex-wrap items-center justify-center md:justify-start gap-2 md:gap-3">
             <span className="uppercase tracking-widest text-slate-300">Government of India</span>
-            <span className="hidden sm:inline-block w-px h-3 bg-slate-600"></span>
-            <span className="hidden sm:inline-block text-slate-300">Ministry of Fisheries, Animal Husbandry and Dairying</span>
+            <span className="hidden md:inline-block w-px h-3 bg-slate-600"></span>
+            <span className="hidden md:inline-block text-slate-300">Ministry of Fisheries, Animal Husbandry and Dairying</span>
           </div>
-          <div className="flex items-center gap-4">
-            <span className="flex items-center gap-1.5"><Phone size={12} className="text-emerald-400"/> Helpline: 1962</span>
-            <a href="#" className="hover:text-emerald-300 flex items-center gap-1"><Mail size={12} className="text-emerald-400"/> Contact Us</a>
+          <div className="flex flex-wrap items-center justify-center md:justify-end gap-3 md:gap-4">
+            <a href="#" className="hover:text-emerald-300 transition-colors uppercase">Skip to Main Content</a>
+            <span className="w-px h-3 bg-slate-600"></span>
+            <div className="flex items-center gap-2">
+              <button className="px-1.5 border border-slate-600 hover:bg-slate-700">A-</button>
+              <button className="px-1.5 border border-slate-600 hover:bg-slate-700">A</button>
+              <button className="px-1.5 border border-slate-600 hover:bg-slate-700">A+</button>
+            </div>
+            <span className="w-px h-3 bg-slate-600"></span>
+            <select className="bg-transparent border-none outline-none cursor-pointer uppercase hover:text-emerald-300 text-white">
+              <option className="text-black" value="en">English</option>
+              <option className="text-black" value="hi">हिन्दी</option>
+            </select>
           </div>
         </div>
       </div>
 
-      {/* --- MAIN HEADER --- */}
-      <header className={`sticky top-0 z-50 ${dark ? 'bg-slate-900 border-slate-700' : 'bg-white border-slate-300'} border-b shadow-sm`}>
-        <div className="max-w-7xl mx-auto px-4 h-16 md:h-20 flex items-center justify-between">
+      {/* --- IDENTITY BAR (Logo & Emblem) --- */}
+      <div className={+""+
+elative z-40 +"$"+{dark ? 'bg-slate-900 border-slate-700' : 'bg-white border-slate-200'} py-4 px-4+""+}>
+        <div className="w-full max-w-[1720px] mx-auto flex flex-col md:flex-row items-center justify-between gap-4 md:gap-0">
           
-          {/* Logo & Branding */}
           <div className="flex items-center gap-4 cursor-pointer" onClick={() => switchModule('home')}>
-            <img src="/img/icon/Neural_Knights.jpeg" alt="Logo" className="h-10 w-10 md:h-12 md:w-12 border border-slate-300 shadow-sm object-cover bg-white p-0.5 rounded-sm" />
-            <div className="flex flex-col justify-center border-l-2 border-emerald-600 pl-3">
-              <h1 className={`font-bold text-xl md:text-2xl leading-none tracking-tight ${dark ? 'text-white' : 'text-slate-900'}`}>
+            <img src="/img/icon/Neural_Knights.jpeg" alt="Emblem" className="h-12 w-12 md:h-16 md:w-16 border border-slate-300 shadow-sm object-cover bg-white p-0.5 rounded-sm" />
+            <div className="flex flex-col justify-center border-l-2 border-emerald-600 pl-3 md:pl-4">
+              <h1 className={+""+ont-black text-2xl md:text-3xl leading-none tracking-tight +"$"+{dark ? 'text-white' : 'text-[#0f172a]'}+""+}>
                 PashuSahaya
               </h1>
-              <span className="text-[10px] md:text-[11px] font-bold text-emerald-700 dark:text-emerald-500 uppercase tracking-widest mt-1">
+              <span className="text-[10px] md:text-xs font-bold text-emerald-700 dark:text-emerald-500 uppercase tracking-widest mt-1">
                 National Surveillance Grid
+              </span>
+              <span className={+""+	ext-[9px] md:text-[10px] font-medium mt-0.5 +"$"+{dark ? 'text-slate-400' : 'text-slate-500'}+""+}>
+                Department of Animal Husbandry & Dairying
               </span>
             </div>
           </div>
 
-          {/* Desktop Actions */}
-          <div className="hidden md:flex items-center gap-4">
-            <button onClick={() => navigate('/login')} className="bg-[#1e293b] hover:bg-slate-800 text-white px-5 py-2.5 text-sm font-bold shadow-sm flex items-center gap-2 border border-slate-700 rounded-md transition-colors">
-              <LogIn size={16} /> Official Login
-            </button>
+          <div className="hidden lg:flex items-center gap-6">
+             <div className="text-right">
+                <span className={+""+lock font-black text-lg uppercase tracking-tight +"$"+{dark ? 'text-white' : 'text-[#0f172a]'}+""+}>Digital India</span>
+                <span className="block text-emerald-600 text-[10px] font-bold uppercase tracking-widest">Power to Empower</span>
+             </div>
+             <div className="w-px h-10 bg-slate-300"></div>
+             <div className="text-right">
+                <span className={+""+lock font-black text-lg uppercase tracking-tight +"$"+{dark ? 'text-white' : 'text-[#0f172a]'}+""+}>G20</span>
+                <span className="block text-[#ea580c] text-[10px] font-bold uppercase tracking-widest">Bharat 2026 INDIA</span>
+             </div>
           </div>
 
-          {/* Mobile Menu Toggle */}
-          <div className="flex md:hidden items-center gap-2">
-            <button onClick={() => setMobileMenuOpen(!mobileMenuOpen)} className={`p-2 rounded border ${dark ? 'text-white bg-slate-800 border-slate-600' : 'text-slate-800 bg-slate-100 border-slate-300'}`}>
+        </div>
+      </div>
+
+      {/* --- STRICT NAV BAR (Sticky) --- */}
+      <header className="sticky top-0 z-50 bg-[#0f172a] shadow-md border-b-2 border-emerald-600">
+        <div className="w-full max-w-[1720px] mx-auto px-4 flex items-center justify-between h-14">
+          
+          {/* Desktop Nav */}
+          <div className="hidden md:flex items-center h-full no-scrollbar overflow-x-auto">
+            {navLinks.map((item) => (
+              <button
+                key={item.id}
+                onClick={() => switchModule(item.id)}
+                className={+""+whitespace-nowrap flex items-center gap-2 px-5 h-full text-xs font-bold transition-all border-b-4 +"$"+{
+                  module === item.id 
+                    ? 'border-emerald-500 text-white bg-white/10' 
+                    : 'border-transparent text-slate-300 hover:bg-white/5 hover:text-white'
+                }+""+}
+              >
+                <item.icon size={14} className={module === item.id ? 'text-emerald-400' : 'text-slate-400'} />
+                {item.label}
+              </button>
+            ))}
+          </div>
+
+          {/* Right Action */}
+          <div className="flex items-center gap-3 ml-auto py-2">
+            <button onClick={() => navigate('/login')} className="bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-1.5 text-xs font-bold flex items-center gap-2 border border-emerald-500 rounded transition-colors shadow-sm uppercase tracking-wider">
+              <LogIn size={14} /> Official Login
+            </button>
+            <button onClick={() => setMobileMenuOpen(!mobileMenuOpen)} className="md:hidden p-1.5 rounded text-white bg-slate-800 border border-slate-700">
               {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
             </button>
           </div>
         </div>
 
-        {/* Structural Navigation Tabs (Not rounded pills) */}
-        <div className={`w-full overflow-x-auto no-scrollbar border-t ${dark ? 'border-slate-800 bg-slate-900' : 'border-slate-200 bg-slate-50'}`}>
-          <div className="max-w-7xl mx-auto px-4 flex items-center">
+        {/* Mobile Dropdown */}
+        {mobileMenuOpen && (
+          <div className="md:hidden absolute w-full left-0 bg-[#0f172a] border-b border-slate-700 shadow-xl z-50">
             {navLinks.map((item) => (
               <button
                 key={item.id}
-                onClick={() => switchModule(item.id)}
-                className={`whitespace-nowrap flex items-center gap-2 px-4 py-3 text-xs font-bold transition-colors border-b-2 ${
+                onClick={() => { switchModule(item.id); setMobileMenuOpen(false); }}
+                className={+""+w-full text-left flex items-center gap-3 px-5 py-3.5 text-sm font-bold border-l-4 transition-colors +"$"+{
                   module === item.id 
-                    ? 'border-emerald-600 text-emerald-700 dark:text-emerald-400 bg-white dark:bg-slate-800' 
-                    : 'border-transparent text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/50'
-                }`}
+                    ? 'border-emerald-500 text-white bg-white/10' 
+                    : 'border-transparent text-slate-300 hover:bg-white/5 hover:text-white'
+                }+""+}
               >
-                <item.icon size={14} className={module === item.id ? 'text-emerald-600 dark:text-emerald-500' : 'text-slate-400'} />
+                <item.icon size={16} className={module === item.id ? 'text-emerald-400' : 'text-slate-400'} />
                 {item.label}
               </button>
             ))}
           </div>
-        </div>
-
-        {/* Mobile Dropdown Menu */}
-        {mobileMenuOpen && (
-          <div className={`md:hidden absolute w-full left-0 z-50 border-b ${dark ? 'bg-slate-900 border-slate-700' : 'bg-white border-slate-300'} shadow-lg p-4`}>
-            <button onClick={() => navigate('/login')} className="w-full bg-[#1e293b] text-white font-bold py-3 rounded-md border border-slate-700 flex items-center justify-center gap-2 mb-4">
-              <LogIn size={18} /> Official Login
-            </button>
-            <div className="grid grid-cols-2 gap-3">
-              <a href="tel:1962" className={`p-3 rounded border text-center flex flex-col items-center gap-2 transition-colors ${dark ? 'border-slate-700 bg-slate-800' : 'border-slate-200 bg-slate-50'}`}>
-                <Phone size={18} className="text-emerald-600" />
-                <span className={`text-xs font-bold ${dark ? 'text-white' : 'text-slate-800'}`}>Helpline 1962</span>
-              </a>
-              <button onClick={() => switchModule('reports')} className={`p-3 rounded border text-center flex flex-col items-center gap-2 transition-colors ${dark ? 'border-slate-700 bg-slate-800' : 'border-slate-200 bg-slate-50'}`}>
-                <BarChart3 size={18} className="text-emerald-600" />
-                <span className={`text-xs font-bold ${dark ? 'text-white' : 'text-slate-800'}`}>View Reports</span>
-              </button>
-            </div>
-          </div>
         )}
       </header>
 
-      {/* --- PAGE CONTENT --- */}
+      {/* Inner Scroll Container */}
+      <div className="flex-1 overflow-y-auto overflow-x-hidden smooth-scroll flex flex-col">
+        {/* --- PAGE CONTENT --- */}
       <main className="flex-1">
         {module === 'home' ? (
           <div>
             
             {/* Live Ticker (Strict & Flat) */}
             <div className="bg-[#b91c1c] text-white py-2 border-b border-red-800">
-              <div className="max-w-7xl mx-auto px-4 flex items-center">
+              <div className="w-full max-w-[1720px] mx-auto px-4 flex items-center">
                 <span className="shrink-0 bg-white text-red-700 px-2 py-0.5 rounded-sm text-[10px] font-bold uppercase tracking-wider flex items-center gap-1 mr-3 border border-red-300">
                   <AlertTriangle size={12} /> Alert
                 </span>
@@ -214,7 +243,7 @@ export default function Landing() {
 
             {/* --- HERO SECTION (Structural & Formal) --- */}
             <section className="bg-slate-900 border-b border-slate-800">
-              <div className="max-w-7xl mx-auto grid lg:grid-cols-2">
+              <div className="w-full max-w-[1720px] mx-auto grid lg:grid-cols-2">
                 {/* Text Content */}
                 <div className="p-6 md:p-12 lg:py-20 flex flex-col justify-center relative z-10">
                   <div className="inline-flex items-center gap-2 mb-6 w-fit border border-slate-700 bg-slate-800/80 px-3 py-1 rounded-sm">
@@ -263,7 +292,7 @@ export default function Landing() {
 
             {/* --- DASHBOARD PANELS (Strict Grid) --- */}
             <section className={`py-12 ${dark ? 'bg-slate-900' : 'bg-slate-100'}`}>
-              <div className="max-w-7xl mx-auto px-4 grid lg:grid-cols-3 gap-6">
+              <div className="w-full max-w-[1720px] mx-auto px-4 grid lg:grid-cols-3 gap-6">
                 
                 {/* National Coverage Panel */}
                 <div className={`lg:col-span-1 border rounded-md shadow-sm overflow-hidden flex flex-col ${dark ? 'bg-slate-800 border-slate-700' : 'bg-white border-slate-300'}`}>
@@ -319,7 +348,7 @@ export default function Landing() {
 
             {/* --- CORE INFRASTRUCTURE (Strict Govt Left-Border Cards) --- */}
             <section className={`py-12 border-t ${dark ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-300'}`}>
-              <div className="max-w-7xl mx-auto px-4">
+              <div className="w-full max-w-[1720px] mx-auto px-4">
                 <div className="mb-8 border-b-2 border-slate-800 dark:border-white inline-block pb-1">
                   <h2 className={`text-xl md:text-2xl font-bold uppercase tracking-tight ${dark ? 'text-white' : 'text-slate-900'}`}>
                     Command, Control & Coverage
@@ -347,7 +376,7 @@ export default function Landing() {
 
             {/* --- WORKFLOW (Formal List) --- */}
             <section className={`py-12 border-t ${dark ? 'bg-slate-800 border-slate-700' : 'bg-slate-100 border-slate-300'}`}>
-              <div className="max-w-7xl mx-auto px-4 grid md:grid-cols-2 gap-10 lg:gap-16 items-start">
+              <div className="w-full max-w-[1720px] mx-auto px-4 grid md:grid-cols-2 gap-10 lg:gap-16 items-start">
                 
                 {/* Left Text & Timeline */}
                 <div>
@@ -407,7 +436,7 @@ export default function Landing() {
 
             {/* --- DISEASES WATCHLIST (Formal Table/Grid) --- */}
             <section className={`py-12 border-t ${dark ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-300'}`}>
-              <div className="max-w-7xl mx-auto px-4">
+              <div className="w-full max-w-[1720px] mx-auto px-4">
                 <div className="mb-6 border-b-2 border-slate-800 dark:border-white inline-block pb-1">
                   <h2 className={`text-xl font-bold uppercase tracking-tight ${dark ? 'text-white' : 'text-slate-900'}`}>
                     Notifiable Diseases List
@@ -441,7 +470,7 @@ export default function Landing() {
 
       {/* --- FORMAL GOVT FOOTER --- */}
       <footer className="bg-[#1e293b] text-slate-300 border-t-4 border-[#e58a00]">
-        <div className="max-w-7xl mx-auto px-4 py-10 grid grid-cols-1 md:grid-cols-4 gap-8">
+        <div className="w-full max-w-[1720px] mx-auto px-4 py-10 grid grid-cols-1 md:grid-cols-4 gap-8">
           <div className="md:col-span-1">
             <h4 className="font-bold text-white text-base tracking-tight mb-2 uppercase">PashuSahaya</h4>
             <p className="text-[10px] text-emerald-400 font-bold uppercase tracking-widest mb-4">Government of India</p>
@@ -482,12 +511,13 @@ export default function Landing() {
         </div>
         
         <div className="bg-slate-900 border-t border-slate-800 py-4">
-          <div className="max-w-7xl mx-auto px-4 text-[10px] flex flex-col sm:flex-row justify-between items-center text-center sm:text-left gap-2 text-slate-400">
+          <div className="w-full max-w-[1720px] mx-auto px-4 text-[10px] flex flex-col sm:flex-row justify-between items-center text-center sm:text-left gap-2 text-slate-400">
             <p>Content owned and managed by Ministry of Fisheries, Animal Husbandry & Dairying, Govt. of India</p>
             <p>© 2026. All Rights Reserved.</p>
           </div>
         </div>
       </footer>
+      </div>
       
       <AIHelpDesk />
     </div>

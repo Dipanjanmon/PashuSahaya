@@ -55,11 +55,11 @@ export default function GovtLayout({ children, role, title }) {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 flex flex-col font-sans selection:bg-emerald-500/30">
+    <div className="h-screen overflow-hidden bg-slate-50 flex flex-col font-sans selection:bg-emerald-500/30">
       
       {/* --- OFFICIAL TOP BAR --- */}
       <div className="bg-[#1e293b] text-white text-[11px] font-medium py-1.5 border-b border-slate-700">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-1 sm:gap-0">
+        <div className="w-full max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-1 sm:gap-0">
           <div className="flex items-center gap-3">
             <span className="uppercase tracking-widest text-slate-300">Government of India</span>
             <span className="hidden sm:inline-block w-px h-3 bg-slate-600"></span>
@@ -74,7 +74,7 @@ export default function GovtLayout({ children, role, title }) {
 
       {/* --- MAIN HEADER --- */}
       <header className="bg-white border-b border-slate-300 shadow-sm sticky top-0 z-40">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="w-full max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between h-16 md:h-20 items-center">
             
             {/* Logo & Branding */}
@@ -158,8 +158,11 @@ export default function GovtLayout({ children, role, title }) {
         </div>
       </header>
 
+      {/* Inner Scroll Container */}
+      <div className="flex-1 overflow-y-auto smooth-scroll flex flex-col">
+
       {/* --- MAIN CONTENT & SIDEBAR --- */}
-      <div className="flex-1 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-6 md:py-8 flex flex-col lg:flex-row gap-6 md:gap-8">
+      <div className="flex-1 w-full max-w-[1720px] mx-auto w-full px-4 sm:px-6 lg:px-8 py-6 md:py-8 flex flex-col lg:flex-row gap-6 md:gap-8">
         
         {/* Sidebar */}
         <div className={`lg:w-64 flex-shrink-0 ${sidebarOpen ? 'block mb-6 lg:mb-0' : 'hidden'} lg:block`}>
@@ -210,7 +213,7 @@ export default function GovtLayout({ children, role, title }) {
 
       {/* --- FORMAL GOVT FOOTER --- */}
       <footer className="bg-[#1e293b] text-slate-400 text-xs py-6 border-t-4 border-[#e58a00] mt-auto">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-4 text-center md:text-left">
+        <div className="w-full max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-4 text-center md:text-left">
           <p>© 2026 PashuSahaya - National Digital Livestock Mission. All Rights Reserved.</p>
           <div className="flex gap-4 font-medium">
             <button className="hover:text-white">Privacy Policy</button>
@@ -219,6 +222,7 @@ export default function GovtLayout({ children, role, title }) {
           </div>
         </div>
       </footer>
+      </div>
     </div>
   );
 }

@@ -1331,3 +1331,16 @@ html.theme-switching *::after {
   animation: none !important;
   box-shadow: 0 10px 25px -5px rgba(30, 64, 175, 0.45), 0 8px 10px -6px rgba(30, 64, 175, 0.3) !important;
 }
+
+.smooth-scroll { scroll-behavior: smooth; }
+
+
+/* Hide scrollbar globally */
+* {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+*::-webkit-scrollbar {
+  display: none;
+}
+
