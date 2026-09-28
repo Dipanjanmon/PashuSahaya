@@ -58,7 +58,7 @@ export default function GovtLayout({ children, role, title }) {
     <div className="h-screen overflow-hidden bg-slate-50 flex flex-col font-sans selection:bg-emerald-500/30">
       
       {/* --- OFFICIAL TOP BAR --- */}
-      <div className="bg-[#1e293b] text-white text-[11px] font-medium py-1.5 border-b border-slate-700">
+      <div className="bg-[#003366] text-white text-[10px] sm:text-[11px] font-bold py-2 border-b border-blue-900 shadow-inner">
         <div className="w-full max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-1 sm:gap-0">
           <div className="flex items-center gap-3">
             <span className="uppercase tracking-widest text-slate-300">Government of India</span>
@@ -73,7 +73,7 @@ export default function GovtLayout({ children, role, title }) {
       </div>
 
       {/* --- MAIN HEADER --- */}
-      <header className="bg-white border-b border-slate-300 shadow-sm sticky top-0 z-40">
+      <header className="bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm sticky top-0 z-40">
         <div className="w-full max-w-[1720px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between h-16 md:h-20 items-center">
             
@@ -81,18 +81,21 @@ export default function GovtLayout({ children, role, title }) {
             <div className="flex items-center gap-4">
               <button 
                 onClick={() => setSidebarOpen(!sidebarOpen)}
-                className="lg:hidden p-2 rounded border border-slate-300 bg-slate-50 text-slate-700 focus:outline-none"
+                className="lg:hidden p-2 rounded-lg border border-slate-200 bg-white shadow-sm text-slate-700 hover:bg-slate-50 transition-colors focus:outline-none"
               >
                 {sidebarOpen ? <X size={20} /> : <Menu size={20} />}
               </button>
               
               <div className="flex items-center gap-4 cursor-pointer" onClick={() => navigate(`/${role.toLowerCase()}`)}>
-                <img src="/img/icon/Neural_Knights.jpeg" alt="Logo" className="h-10 w-10 md:h-12 md:w-12 border border-slate-300 shadow-sm object-cover bg-white p-0.5 rounded-sm" />
-                <div className="flex flex-col justify-center border-l-2 border-emerald-600 pl-3">
-                  <h1 className="font-bold text-xl md:text-2xl leading-none tracking-tight text-slate-900">
+                <div className="relative shrink-0">
+                  <div className="absolute inset-0 bg-emerald-500 rounded-xl blur opacity-20"></div>
+                  <img src="/img/icon/Neural_Knights.jpeg" alt="Logo" className="relative h-10 w-10 md:h-12 md:w-12 object-cover border border-slate-200 shadow-sm rounded-xl p-0.5 bg-white" />
+                </div>
+                <div className="flex flex-col justify-center border-l-2 border-emerald-500/40 pl-3 md:pl-4 overflow-hidden">
+                  <h1 className="font-extrabold text-xl md:text-2xl leading-none tracking-tight text-[#003366] whitespace-nowrap">
                     PashuSahaya
                   </h1>
-                  <span className="text-[10px] md:text-[11px] font-bold text-emerald-700 uppercase tracking-widest mt-1">
+                  <span className="text-[9px] md:text-[10px] font-bold text-emerald-600 uppercase tracking-widest mt-1 whitespace-nowrap">
                     National Surveillance Grid
                   </span>
                 </div>

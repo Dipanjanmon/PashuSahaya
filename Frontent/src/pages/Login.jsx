@@ -83,7 +83,7 @@ export default function Login() {
         <div 
           className="absolute inset-0 z-0 scale-105"
           style={{
-            backgroundImage: 'url("https://images.unsplash.com/photo-1595855756786-8276f7560d4b?q=80&w=2070&auto=format&fit=crop")',
+            backgroundImage: 'url("/img/hero/hero1.jpg")',
             backgroundSize: 'cover',
             backgroundPosition: 'center'
           }}
@@ -125,13 +125,13 @@ export default function Login() {
       </div>
 
       {/* Right Panel - Very Clean, Accessible Login Form */}
-      <div className="w-full md:w-1/2 lg:w-[45%] flex flex-col justify-center items-center bg-white relative z-20 shadow-[-20px_0_40px_rgba(0,0,0,0.05)]">
+      <div className="w-full md:w-1/2 lg:w-[45%] flex flex-col justify-center items-center bg-white/95 backdrop-blur-3xl relative z-20 shadow-[-20px_0_40px_rgba(0,0,0,0.1)]">
         
         <div className={`w-full max-w-[400px] px-6 relative transition-all duration-700 ease-out ${mounted ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-8'}`}>
           
           <div className="mb-10 text-center">
             <h2 className="text-3xl font-bold text-slate-900 tracking-tight mb-2">Welcome Back</h2>
-            <p className="text-sm text-slate-500 font-medium">Please Log In to continue (कृपया लॉग इन करें)</p>
+            <p className="text-sm text-slate-500 font-medium">Please Log In to continue (এগিয়ে যেতে লগইন করুন)</p>
           </div>
 
           <form onSubmit={handleLogin} className="space-y-5">
@@ -197,15 +197,15 @@ export default function Login() {
             </div>
             
             <div className="grid grid-cols-3 gap-3">
-              <button onClick={() => fillDemo('farmer')} className="flex flex-col items-center gap-1.5 py-3 bg-white hover:bg-amber-50 border border-slate-200 hover:border-amber-300 rounded-xl text-slate-600 hover:text-amber-700 transition-all shadow-sm hover:shadow">
+              <button onClick={() => fillDemo('farmer')} className="flex flex-col items-center gap-1.5 py-3 bg-white hover:bg-amber-50 border border-slate-200 hover:border-amber-400 rounded-2xl text-slate-600 hover:text-amber-700 hover:-translate-y-1 transition-all shadow-sm hover:shadow-md">
                 <Tractor size={20} className="text-amber-500" />
                 <span className="text-[11px] font-bold">Farmer</span>
               </button>
-              <button onClick={() => fillDemo('vet')} className="flex flex-col items-center gap-1.5 py-3 bg-white hover:bg-blue-50 border border-slate-200 hover:border-blue-300 rounded-xl text-slate-600 hover:text-blue-700 transition-all shadow-sm hover:shadow">
+              <button onClick={() => fillDemo('vet')} className="flex flex-col items-center gap-1.5 py-3 bg-white hover:bg-blue-50 border border-slate-200 hover:border-blue-400 rounded-2xl text-slate-600 hover:text-blue-700 hover:-translate-y-1 transition-all shadow-sm hover:shadow-md">
                 <HeartPulse size={20} className="text-blue-500" />
                 <span className="text-[11px] font-bold">Vet</span>
               </button>
-              <button onClick={() => fillDemo('admin')} className="flex flex-col items-center gap-1.5 py-3 bg-white hover:bg-emerald-50 border border-slate-200 hover:border-emerald-300 rounded-xl text-slate-600 hover:text-emerald-700 transition-all shadow-sm hover:shadow">
+              <button onClick={() => fillDemo('admin')} className="flex flex-col items-center gap-1.5 py-3 bg-white hover:bg-emerald-50 border border-slate-200 hover:border-emerald-400 rounded-2xl text-slate-600 hover:text-emerald-700 hover:-translate-y-1 transition-all shadow-sm hover:shadow-md">
                 <Shield size={20} className="text-emerald-500" />
                 <span className="text-[11px] font-bold">Admin</span>
               </button>

@@ -6,7 +6,8 @@ import {
   RefreshCw, Filter, Siren, Navigation, Users, CheckCheck, Timer, Activity, AlertTriangle,
   Shield, Lock, Eye, Hourglass, Microscope, Inbox, BadgeCheck, FileText, Calendar,
   TrendingUp, TrendingDown, Target, PhoneCall, Phone, BellRing, Folder, ClipboardList,
-  BarChart3, GitBranch, Stethoscope, LogIn, ChevronRight, Radio, CheckCircle2
+  BarChart3, GitBranch, Stethoscope, LogIn, ChevronRight, Radio, CheckCircle2,
+  FlaskConical, ShieldAlert
 } from 'lucide-react'
 
 const IMG = {
@@ -27,7 +28,7 @@ const IMG = {
 
 function ModHero({ crumb, live, liveCls, title, accent, accentCls, desc, buttons, bg, overlay, ring, ringNote }) {
   return (
-    <section className="relative rounded-3xl overflow-hidden shadow-2xl shadow-emerald-900/5 mb-8 border border-slate-200/50 dark:border-slate-800 fade-up">
+    <section className="relative rounded-3xl overflow-hidden shadow-[0_8px_32px_rgba(0,0,0,0.08)] mb-8 border border-white/60 dark:border-slate-700/50 fade-up">
       <img className="absolute inset-0 w-full h-full object-cover" src={IMG[bg] || bg} alt="" />
       <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:30px_30px] mix-blend-overlay"></div>
       <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/60 to-transparent"></div>
@@ -65,7 +66,7 @@ function KpiRow({ items }) {
   return (
     <section className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
       {items.map((k, i) => (
-        <div key={i} className="group bg-white dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-2xl p-5 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 fade-up relative overflow-hidden">
+        <div key={i} className="group bg-white/40 dark:bg-slate-800/40 backdrop-blur-xl border border-white/60 dark:border-slate-700/50 rounded-2xl p-5 shadow-[0_8px_30px_rgba(0,0,0,0.04)] hover:shadow-[0_15px_40px_rgba(0,0,0,0.1)] hover:-translate-y-1 transition-all duration-300 fade-up relative overflow-hidden">
           <div className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-bl from-slate-100 to-transparent dark:from-slate-700/30 rounded-bl-full -z-10 group-hover:scale-125 transition-transform duration-500"></div>
           <div className="flex items-center justify-between mb-4">
             <span className={`text-[9px] font-black uppercase tracking-widest px-2.5 py-1 rounded-md ${k.tagCls}`}>{k.tag}</span>
@@ -114,7 +115,7 @@ function LegRow({ dot, label, sub, pct, pctCls }) {
 
 function CardHead({ icon: Icon, iconCls, title, tag, tagCls, btn, live }) {
   return (
-    <div className="px-5 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3 flex-wrap">
+    <div className="px-5 py-4 border-b border-white/40 dark:border-slate-700/50 flex items-center justify-between gap-3 flex-wrap">
       <div className="flex items-center gap-2.5">
         {Icon && (
           <div className={`w-8 h-8 rounded-lg ${iconCls} flex items-center justify-center`}>
@@ -134,12 +135,12 @@ function Table({ head, rows, empty }) {
   return (
     <div className="overflow-x-auto">
       <table className="w-full text-left text-xs">
-        <thead className="bg-slate-50 text-slate-500 dark:bg-slate-900 dark:text-slate-400 text-[10px] uppercase tracking-wider">
+        <thead className="bg-white/40 dark:bg-slate-900/60 backdrop-blur-md text-slate-500 dark:text-slate-400 text-[10px] uppercase tracking-wider">
           <tr>{head.map((h, i) => <th key={i} className="px-5 py-3 font-semibold">{h}</th>)}</tr>
         </thead>
-        <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+        <tbody className="divide-y divide-white/40 dark:divide-slate-700/50">
           {rows.map((row, i) => (
-            <tr key={i} className="hover:bg-slate-50 dark:hover:bg-slate-800/60">
+            <tr key={i} className="hover:bg-white/50 dark:hover:bg-slate-800/60 transition-colors">
               {row.map((cell, j) => (
                 <td key={j} className={cell.tag ? 'px-5 py-3' : `px-5 py-3 ${cell.strong ? 'font-semibold text-slate-700 dark:text-slate-200' : 'text-slate-500 dark:text-slate-400'}`}>
                   {cell.tag ? <span className={`tag ${cell.cls}`}>{cell.v}</span> : cell.v}
@@ -431,7 +432,7 @@ function PaneNadcp() {
       ]} />
 
       <section className="kpi-card overflow-hidden fade-up">
-        <div className="px-5 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3 flex-wrap">
+        <div className="px-5 py-4 border-b border-white/40 dark:border-slate-700/50 flex items-center justify-between gap-3 flex-wrap">
           <div className="flex items-center gap-2.5">
             <div className="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 dark:bg-emerald-500/15 dark:text-emerald-400 flex items-center justify-center"><BarChart3 className="w-4 h-4" /></div>
             <h2 className="text-sm font-extrabold text-slate-800 dark:text-slate-100">Round-wise Coverage</h2>
@@ -564,7 +565,7 @@ function PaneOutbreak() {
       ]} />
 
       <section className="kpi-card overflow-hidden fade-up">
-        <div className="px-5 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3 flex-wrap">
+        <div className="px-5 py-4 border-b border-white/40 dark:border-slate-700/50 flex items-center justify-between gap-3 flex-wrap">
           <div className="flex items-center gap-2.5">
             <div className="w-8 h-8 rounded-lg bg-rose-50 text-rose-600 dark:bg-rose-500/15 dark:text-rose-400 flex items-center justify-center"><Activity className="w-4 h-4" /></div>
             <h2 className="text-sm font-extrabold text-slate-800 dark:text-slate-100">Alert Severity Mix</h2>
@@ -668,7 +669,7 @@ function PaneMvu() {
       ]} />
 
       <section className="kpi-card overflow-hidden fade-up">
-        <div className="px-5 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3 flex-wrap">
+        <div className="px-5 py-4 border-b border-white/40 dark:border-slate-700/50 flex items-center justify-between gap-3 flex-wrap">
           <div className="flex items-center gap-2.5">
             <div className="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 dark:bg-emerald-500/15 dark:text-emerald-400 flex items-center justify-center"><Radio className="w-4 h-4" /></div>
             <h2 className="text-sm font-extrabold text-slate-800 dark:text-slate-100">Live Unit Tracking</h2>
@@ -722,7 +723,7 @@ function PaneMvu() {
           </div>
         </div>
         <div className="lg:col-span-3 kpi-card overflow-hidden fade-up">
-          <div className="px-5 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3 flex-wrap">
+          <div className="px-5 py-4 border-b border-white/40 dark:border-slate-700/50 flex items-center justify-between gap-3 flex-wrap">
             <h2 className="text-sm font-extrabold text-slate-800 dark:text-slate-100">Today&apos;s Dispatches</h2>
             <span className="tag bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-400">1,540 on route</span>
           </div>
@@ -995,7 +996,7 @@ function PaneFarmers() {
         <div className="kpi-card p-5 fade-up text-center">
           <div className="mx-auto w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 dark:bg-amber-500/15 dark:text-amber-400 flex items-center justify-center"><BellRing className="w-6 h-6" /></div>
           <div className="text-base font-extrabold text-slate-800 dark:text-slate-100 mt-3">Vaccination Reminders</div>
-          <p className="text-[11px] text-slate-400 mt-1">Get SMS/WhatsApp alerts when your herd booster is due.</p>
+          <p className="text-[11px] text-slate-400 mt-1">Get SMS/<span className="text-[#25D366] font-bold">WhatsApp</span> alerts when your herd booster is due.</p>
           <span className="mt-3 inline-block text-[10px] font-semibold text-slate-400">view-only</span>
         </div>
       </section>
@@ -1022,7 +1023,7 @@ function PaneFarmers() {
             <div className="absolute top-4 left-5 w-6 h-6 rounded-full bg-amber-500 text-white text-[11px] font-black flex items-center justify-center">3</div>
             <div className="pl-9">
               <div className="text-xs font-extrabold text-slate-800 dark:text-slate-100">Get Vaccination Alerts</div>
-              <p className="text-[11px] text-slate-400 mt-1">SMS/WhatsApp reminders when your herd&apos;s booster is due.</p>
+              <p className="text-[11px] text-slate-400 mt-1">SMS/<span className="text-[#25D366] font-bold">WhatsApp</span> reminders when your herd&apos;s booster is due.</p>
               <div className="mt-3 flex items-center gap-1.5 text-[10px] font-bold text-amber-600 dark:text-amber-400"><BellRing className="w-3 h-3" /> Reminder on</div>
             </div>
           </div>
