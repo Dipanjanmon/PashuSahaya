@@ -7,7 +7,7 @@ import {
   Shield, Lock, Eye, Hourglass, Microscope, Inbox, BadgeCheck, FileText, Calendar,
   TrendingUp, TrendingDown, Target, PhoneCall, Phone, BellRing, Folder, ClipboardList,
   BarChart3, GitBranch, Stethoscope, LogIn, ChevronRight, Radio, CheckCircle2,
-  FlaskConical, ShieldAlert
+  FlaskConical, ShieldAlert, Signal
 } from 'lucide-react'
 
 const IMG = {
