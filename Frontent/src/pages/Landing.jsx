@@ -11,7 +11,7 @@ export default function Landing() {
 {/*  1. SOVEREIGN TOP MASTHEAD & LIVE BROADCAST TICKER         */}
 {/*  ========================================================  */}
 <header className="w-full bg-[#0E3823] text-[#E8EFEA] border-b border-[#14452F]">
-<div className="max-w-[1360px] mx-auto px-margin-sm md:px-margin-lg h-9 flex items-center justify-between text-[11px] tracking-wide font-medium">
+<div className="max-w-[1920px] mx-auto px-margin-sm md:px-margin-lg h-9 flex items-center justify-between text-[11px] tracking-wide font-medium">
 <div className="flex items-center space-x-3">
 {/*  National Emblem Representation  */}
 <span className="inline-flex items-center gap-1 font-bold text-white tracking-wider">
@@ -35,7 +35,7 @@ export default function Landing() {
 </header>
 {/*  Live Telemetry Broadcast Ribbon  */}
 <div className="w-full bg-[#FEF3C7] border-b border-[#B45309]/30 text-[#92400E] px-margin-sm md:px-margin-lg py-1.5 flex items-center justify-between overflow-hidden shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-300">
-<div className="max-w-[1360px] mx-auto w-full flex items-center gap-3">
+<div className="max-w-[1920px] mx-auto w-full flex items-center gap-3">
 <span className="flex-shrink-0 inline-flex items-center gap-1.5 bg-[#B45309] text-white px-2 py-0.5 rounded-sm font-bold text-[10px] uppercase tracking-wider">
 <span className="w-1.5 h-1.5 rounded-full bg-amber-300 animate-ping"></span>
         National Ticker
@@ -49,7 +49,7 @@ export default function Landing() {
 {/*  2. TOP NAV BAR (SHARED COMPONENT EXECUTION)               */}
 {/*  ========================================================  */}
 <nav className="sticky top-0 z-50 bg-surface dark:bg-surface-container-highest border-b border-outline-variant dark:border-outline shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 backdrop-blur-md">
-<div className="w-full max-w-[1360px] mx-auto px-margin-lg flex items-center justify-between py-3">
+<div className="w-full max-w-[1920px] mx-auto px-margin-lg flex items-center justify-between py-3">
 {/*  Brand Logo Anchor  */}
 <a className="flex items-center gap-3 group" href="#">
 <div className="relative w-12 h-12 rounded-full border-2 border-primary overflow-hidden shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-300">
@@ -107,7 +107,7 @@ export default function Landing() {
 <section className="relative bg-[#FAF9F5] border-b border-outline-variant/60 pt-10 pb-16 overflow-hidden">
 {/*  Subtle Architectural Background Grid  */}
 <div className="absolute inset-0 opacity-[0.03] pointer-events-none bg-[radial-gradient(#14452F_1px,transparent_1px)] [background-size:16px_16px]"></div>
-<div className="max-w-[1360px] mx-auto px-margin-sm md:px-margin-lg relative">
+<div className="max-w-[1920px] mx-auto px-margin-sm md:px-margin-lg relative">
 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
 {/*  Left Hero Copy  */}
 <div className="lg:col-span-7 flex flex-col justify-center pt-2">
@@ -263,7 +263,7 @@ export default function Landing() {
 {/*  4. CITIZEN SERVICES PORTAL                                */}
 {/*  ========================================================  */}
 <section className="py-16 bg-white border-b border-outline-variant/60" id="services">
-<div className="max-w-[1360px] mx-auto px-margin-sm md:px-margin-lg">
+<div className="max-w-[1920px] mx-auto px-margin-sm md:px-margin-lg">
 {/*  Section Title Header  */}
 <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 pb-4 border-b border-outline-variant">
 <div>
@@ -351,7 +351,7 @@ export default function Landing() {
 {/*  5. REAL-TIME FIELD TELEMETRY & SPATIAL GIS GRID           */}
 {/*  ========================================================  */}
 <section className="py-16 bg-[#F5F4EE] border-b border-outline-variant/60" id="telemetry">
-<div className="max-w-[1360px] mx-auto px-margin-sm md:px-margin-lg">
+<div className="max-w-[1920px] mx-auto px-margin-sm md:px-margin-lg">
 <div className="flex flex-col md:flex-row md:items-center justify-between mb-8">
 <div>
 <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#14452F] bg-[#E8EFEA] px-2.5 py-0.5 rounded mb-1">
@@ -467,7 +467,7 @@ export default function Landing() {
 {/*  6. RECENT INCIDENT LEDGER (CIVIC DISPATCH FEED)          */}
 {/*  ========================================================  */}
 <section className="py-16 bg-white border-b border-outline-variant/60">
-<div className="max-w-[1360px] mx-auto px-margin-sm md:px-margin-lg">
+<div className="max-w-[1920px] mx-auto px-margin-sm md:px-margin-lg">
 <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-8 pb-3 border-b border-outline-variant">
 <div>
 <span className="text-label-sm font-label-sm text-[#14452F] uppercase font-bold tracking-wider">Transparent Dispatch Ledger</span>
@@ -560,7 +560,7 @@ export default function Landing() {
 {/*  7. ANIMAL HEALTH & SEASONAL CLINICAL GUIDELINES           */}
 {/*  ========================================================  */}
 <section className="py-16 bg-[#FAF9F5] border-b border-outline-variant/60">
-<div className="max-w-[1360px] mx-auto px-margin-sm md:px-margin-lg">
+<div className="max-w-[1920px] mx-auto px-margin-sm md:px-margin-lg">
 <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 pb-4 border-b border-outline-variant">
 <div>
 <span className="text-label-sm font-label-sm text-[#14452F] uppercase tracking-wider font-bold">National Veterinary Advisory</span>
@@ -646,7 +646,7 @@ export default function Landing() {
 {/*  8. ACCREDITED VETERINARY SUPPORT NETWORK DIRECTORY       */}
 {/*  ========================================================  */}
 <section className="py-16 bg-white border-b border-outline-variant/60" id="directory">
-<div className="max-w-[1360px] mx-auto px-margin-sm md:px-margin-lg">
+<div className="max-w-[1920px] mx-auto px-margin-sm md:px-margin-lg">
 <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 pb-4 border-b border-outline-variant">
 <div>
 <span className="text-label-sm font-label-sm text-[#B45309] uppercase tracking-wider font-bold">Institutional Registry</span>
@@ -768,7 +768,7 @@ export default function Landing() {
 {/*  9. ETHICAL REHABILITATION & BOVINE SANCTUARY LINKAGE     */}
 {/*  ========================================================  */}
 <section className="py-16 bg-[#F5F4EE] border-b border-outline-variant/60" id="sanctuaries">
-<div className="max-w-[1360px] mx-auto px-margin-sm md:px-margin-lg">
+<div className="max-w-[1920px] mx-auto px-margin-sm md:px-margin-lg">
 <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 pb-4 border-b border-outline-variant">
 <div>
 <span className="text-label-sm font-label-sm text-[#14452F] uppercase tracking-wider font-bold">Sanctuary &amp; Gaushala Ecosystem</span>
@@ -855,7 +855,7 @@ export default function Landing() {
 {/*  10. INSTITUTIONAL COORDINATION FRAMEWORK ARCHITECTURE     */}
 {/*  ========================================================  */}
 <section className="py-16 bg-white border-b border-outline-variant/60">
-<div className="max-w-[1360px] mx-auto px-margin-sm md:px-margin-lg">
+<div className="max-w-[1920px] mx-auto px-margin-sm md:px-margin-lg">
 <div className="text-center max-w-2xl mx-auto mb-12">
 <span className="text-label-sm font-label-sm text-[#14452F] uppercase tracking-wider font-bold">Inter-Agency Alignment</span>
 <h2 className="text-headline-lg font-headline-lg text-[#0E3823] mt-1">Sovereign Animal Welfare Governance Framework</h2>
@@ -899,7 +899,7 @@ export default function Landing() {
 {/*  11. GAZETTE CIRCULARS & NOTICES                           */}
 {/*  ========================================================  */}
 <section className="py-14 bg-[#FAF9F5] border-b border-outline-variant/60">
-<div className="max-w-[1360px] mx-auto px-margin-sm md:px-margin-lg">
+<div className="max-w-[1920px] mx-auto px-margin-sm md:px-margin-lg">
 <div className="flex items-center justify-between mb-6 pb-2 border-b border-outline-variant">
 <div className="flex items-center gap-2">
 <span className="material-symbols-outlined text-[22px] text-[#14452F]">campaign</span>
@@ -936,7 +936,7 @@ export default function Landing() {
 {/*  12. CIVIC FOOTER (SHARED COMPONENT EXECUTION)             */}
 {/*  ========================================================  */}
 <footer className="bg-primary dark:bg-surface-container-lowest text-on-primary dark:text-primary border-t border-primary-container dark:border-outline-variant transition-colors">
-<div className="w-full max-w-[1360px] mx-auto px-margin-lg py-space-xl flex flex-col md:flex-row justify-between items-center gap-6">
+<div className="w-full max-w-[1920px] mx-auto px-margin-lg py-space-xl flex flex-col md:flex-row justify-between items-center gap-6">
 {/*  Brand & Sovereign Identity  */}
 <div className="flex flex-col items-center md:items-start text-center md:text-left">
 <div className="text-title-lg font-title-lg text-on-primary dark:text-primary font-bold flex items-center gap-2">
@@ -971,7 +971,7 @@ export default function Landing() {
 </div>
 {/*  Official Compliance Baseline  */}
 <div className="w-full bg-[#002113] py-2.5 border-t border-white/10 text-center text-[11px] text-white/60">
-<div className="max-w-[1360px] mx-auto px-margin-lg flex flex-col sm:flex-row items-center justify-between gap-2">
+<div className="max-w-[1920px] mx-auto px-margin-lg flex flex-col sm:flex-row items-center justify-between gap-2">
 <span>Hosted on National Informatics Centre (NIC) Sovereign Cloud Infrastructure</span>
 <span className="flex items-center gap-2">
 <span>Standard STQC Compliant</span>
