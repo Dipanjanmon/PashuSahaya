@@ -5,10 +5,7 @@ export default function Landing() {
   const navigate = useNavigate();
   return (
     <div className="bg-surface font-body-md text-on-surface antialiased overflow-x-hidden">
-      {/* Header mapping to use navigate('/login') */}
-      <div onClick={() => navigate('/login')} className="cursor-pointer">
-        {/* Put actual code here, but we will inject the whole body */}
-      </div>
+      
       
 {/*  ========================================================  */}
 {/*  1. SOVEREIGN TOP MASTHEAD & LIVE BROADCAST TICKER         */}
@@ -38,7 +35,7 @@ export default function Landing() {
 </div>
 </header>
 {/*  Live Telemetry Broadcast Ribbon  */}
-<div className="w-full bg-[#FEF3C7] border-b border-[#B45309]/30 text-[#92400E] px-margin-sm md:px-margin-lg py-1.5 flex items-center justify-between overflow-hidden shadow-sm">
+<div className="w-full bg-[#FEF3C7] border-b border-[#B45309]/30 text-[#92400E] px-margin-sm md:px-margin-lg py-1.5 flex items-center justify-between overflow-hidden shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-300">
 <div className="max-w-[1360px] mx-auto w-full flex items-center gap-3">
 <span className="flex-shrink-0 inline-flex items-center gap-1.5 bg-[#B45309] text-white px-2 py-0.5 rounded-sm font-bold text-[10px] uppercase tracking-wider">
 <span className="w-1.5 h-1.5 rounded-full bg-amber-300 animate-ping"></span>
@@ -52,11 +49,11 @@ export default function Landing() {
 {/*  ========================================================  */}
 {/*  2. TOP NAV BAR (SHARED COMPONENT EXECUTION)               */}
 {/*  ========================================================  */}
-<nav className="sticky top-0 z-50 bg-surface dark:bg-surface-container-highest border-b border-outline-variant dark:border-outline shadow-sm backdrop-blur-md">
+<nav className="sticky top-0 z-50 bg-surface dark:bg-surface-container-highest border-b border-outline-variant dark:border-outline shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 backdrop-blur-md">
 <div className="w-full max-w-[1360px] mx-auto px-margin-lg flex items-center justify-between py-3">
 {/*  Brand Logo Anchor  */}
 <a className="flex items-center gap-3 group" href="#">
-<div className="w-10 h-10 rounded bg-primary-container text-white flex items-center justify-center font-bold shadow-sm">
+<div className="w-10 h-10 rounded bg-primary-container text-white flex items-center justify-center font-bold shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-300">
 <span className="material-symbols-outlined text-[24px]">vital_signs</span>
 </div>
 <div className="flex flex-col">
@@ -89,10 +86,13 @@ export default function Landing() {
 <span className="material-symbols-outlined text-[16px] text-primary">translate</span>
           English / हिन्दी
         </button>
-<a className="inline-flex items-center gap-2 bg-[#DC2626] hover:bg-[#B91C1C] text-white px-4 py-2 rounded font-bold text-label-md shadow-sm transition-all duration-150 ease-in-out active:scale-95" href="tel:1962">
+<a className="inline-flex items-center gap-2 bg-[#DC2626] hover:bg-[#B91C1C] text-white px-4 py-2 rounded font-bold text-label-md shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 transition-all duration-150 ease-in-out active:scale-95" href="tel:1962">
 <span className="material-symbols-outlined text-[18px]">call</span>
 <span>Report Emergency 1962</span>
 </a>
+        <button onClick={() => navigate('/login')} className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-surface-variant text-primary font-bold text-[12px] hover:bg-surface-container-highest transition-colors shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 ml-2">
+          Dept Login
+        </button>
 {/*  Profile Avatar representation from JSON  */}
 <div className="hidden md:flex items-center gap-2 border-l border-outline-variant pl-3">
 <div className="w-8 h-8 rounded-full bg-surface-container-highest border border-outline flex items-center justify-center text-primary" title="State Veterinary Officer Profile Avatar">
@@ -134,7 +134,7 @@ export default function Landing() {
 </span>
 <span>File Immediate Emergency SOS (1962)</span>
 </a>
-<a className="inline-flex items-center gap-2 bg-[#14452F] hover:bg-[#0E3823] text-white px-5 py-3 rounded-lg font-bold text-label-lg transition-all border border-[#0E3823] shadow-sm" href="#services">
+<a className="inline-flex items-center gap-2 bg-[#14452F] hover:bg-[#0E3823] text-white px-5 py-3 rounded-lg font-bold text-label-lg transition-all border border-[#0E3823] shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-300" href="#services">
 <span className="material-symbols-outlined text-[20px]">grid_view</span>
 <span>Explore Citizen Portal</span>
 </a>
@@ -145,24 +145,24 @@ export default function Landing() {
 </div>
 {/*  Hero Telemetry Metric Tiles Grid  */}
 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 border-t border-outline-variant/70 pt-6">
-<div className="bg-[#FFFFFF] border border-[#DCD9D0] p-3 rounded shadow-sm">
+<div className="bg-[#FFFFFF] border border-[#DCD9D0] p-3 rounded shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-300">
 <div className="font-label-sm text-label-sm text-[#4E5D58] uppercase">Rescues This Month</div>
 <div className="text-headline-md font-headline-md text-[#0E3823] mt-1 font-bold">18,420+</div>
 <div className="text-[11px] text-green-700 font-semibold flex items-center gap-0.5 mt-0.5">
 <span className="material-symbols-outlined text-[14px]">trending_up</span> +14.2% verified
               </div>
 </div>
-<div className="bg-[#FFFFFF] border border-[#DCD9D0] p-3 rounded shadow-sm">
+<div className="bg-[#FFFFFF] border border-[#DCD9D0] p-3 rounded shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-300">
 <div className="font-label-sm text-label-sm text-[#4E5D58] uppercase">Active MVUs</div>
 <div className="text-headline-md font-headline-md text-[#0E3823] mt-1 font-bold">1,842</div>
 <div className="text-[11px] text-[#4E5D58] mt-0.5">28 States &amp; 8 UTs</div>
 </div>
-<div className="bg-[#FFFFFF] border border-[#DCD9D0] p-3 rounded shadow-sm">
+<div className="bg-[#FFFFFF] border border-[#DCD9D0] p-3 rounded shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-300">
 <div className="font-label-sm text-label-sm text-[#4E5D58] uppercase">Verified Gaushalas</div>
 <div className="text-headline-md font-headline-md text-[#0E3823] mt-1 font-bold">3,450+</div>
 <div className="text-[11px] text-[#B45309] font-semibold mt-0.5">AWBI Inspected</div>
 </div>
-<div className="bg-[#FFFFFF] border border-[#DCD9D0] p-3 rounded shadow-sm">
+<div className="bg-[#FFFFFF] border border-[#DCD9D0] p-3 rounded shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-300">
 <div className="font-label-sm text-label-sm text-[#4E5D58] uppercase">Avg Response Time</div>
 <div className="text-headline-md font-headline-md text-[#DC2626] mt-1 font-bold">&lt; 24 min</div>
 <div className="text-[11px] text-[#4E5D58] mt-0.5">Rural &amp; District grid</div>
@@ -278,7 +278,7 @@ export default function Landing() {
 {/*  4 Core Service Cards (Bento Style Matrix)  */}
 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
 {/*  Service 1: Mobile Clinic MVU  */}
-<div className="bg-[#FAF9F5] border border-[#DCD9D0] rounded-lg p-5 flex flex-col justify-between hover:border-[#14452F] transition-all group hover:shadow-sm">
+<div className="bg-[#FAF9F5] border border-[#DCD9D0] rounded-lg p-5 flex flex-col justify-between hover:border-[#14452F] transition-all group hover:shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-300">
 <div>
 <div className="w-12 h-12 rounded bg-[#E8EFEA] text-[#14452F] flex items-center justify-center mb-4 group-hover:bg-[#14452F] group-hover:text-white transition-colors">
 <span className="material-symbols-outlined text-[28px]">airport_shuttle</span>
@@ -295,7 +295,7 @@ export default function Landing() {
 </a>
 </div>
 {/*  Service 2: ABC & Anti-Rabies  */}
-<div className="bg-[#FAF9F5] border border-[#DCD9D0] rounded-lg p-5 flex flex-col justify-between hover:border-[#14452F] transition-all group hover:shadow-sm">
+<div className="bg-[#FAF9F5] border border-[#DCD9D0] rounded-lg p-5 flex flex-col justify-between hover:border-[#14452F] transition-all group hover:shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-300">
 <div>
 <div className="w-12 h-12 rounded bg-[#FEF3C7] text-[#B45309] flex items-center justify-center mb-4 group-hover:bg-[#B45309] group-hover:text-white transition-colors">
 <span className="material-symbols-outlined text-[28px]">vaccines</span>
@@ -312,7 +312,7 @@ export default function Landing() {
 </a>
 </div>
 {/*  Service 3: INAPH / Bharat Pashudhan  */}
-<div className="bg-[#FAF9F5] border border-[#DCD9D0] rounded-lg p-5 flex flex-col justify-between hover:border-[#14452F] transition-all group hover:shadow-sm">
+<div className="bg-[#FAF9F5] border border-[#DCD9D0] rounded-lg p-5 flex flex-col justify-between hover:border-[#14452F] transition-all group hover:shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-300">
 <div>
 <div className="w-12 h-12 rounded bg-[#E8EFEA] text-[#14452F] flex items-center justify-center mb-4 group-hover:bg-[#14452F] group-hover:text-white transition-colors">
 <span className="material-symbols-outlined text-[28px]">qr_code_2</span>
@@ -329,7 +329,7 @@ export default function Landing() {
 </a>
 </div>
 {/*  Service 4: PCA Act Cruelty Grievance  */}
-<div className="bg-[#FAF9F5] border border-[#DCD9D0] rounded-lg p-5 flex flex-col justify-between hover:border-[#14452F] transition-all group hover:shadow-sm">
+<div className="bg-[#FAF9F5] border border-[#DCD9D0] rounded-lg p-5 flex flex-col justify-between hover:border-[#14452F] transition-all group hover:shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-300">
 <div>
 <div className="w-12 h-12 rounded bg-[#FFDAD6] text-[#BA1A1A] flex items-center justify-center mb-4 group-hover:bg-[#BA1A1A] group-hover:text-white transition-colors">
 <span className="material-symbols-outlined text-[28px]">gavel</span>
@@ -377,7 +377,7 @@ export default function Landing() {
 {/*  Telemetry Dashboard Container  */}
 <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
 {/*  GIS Map Interactive Simulation Frame  */}
-<div className="lg:col-span-8 bg-white border border-[#DCD9D0] rounded-xl p-4 shadow-sm flex flex-col justify-between">
+<div className="lg:col-span-8 bg-white border border-[#DCD9D0] rounded-xl p-4 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 flex flex-col justify-between">
 <div className="flex items-center justify-between pb-3 border-b border-outline-variant">
 <div className="flex items-center gap-2">
 <span className="material-symbols-outlined text-[20px] text-[#14452F]">map</span>
@@ -431,7 +431,7 @@ export default function Landing() {
 {/*  Telemetry Key Metric Cards  */}
 <div className="lg:col-span-4 flex flex-col gap-4">
 {/*  Metric 1  */}
-<div className="bg-white border border-[#DCD9D0] rounded-xl p-5 shadow-sm">
+<div className="bg-white border border-[#DCD9D0] rounded-xl p-5 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-300">
 <div className="flex items-center justify-between mb-2">
 <span className="text-label-sm font-label-sm text-[#4E5D58] uppercase font-bold">Active Fleet Operational Rate</span>
 <span className="material-symbols-outlined text-[20px] text-green-700">task_alt</span>
@@ -443,7 +443,7 @@ export default function Landing() {
 <div className="text-[12px] text-on-surface-variant mt-2">1,735 of 1,842 ambulances live on transmission</div>
 </div>
 {/*  Metric 2  */}
-<div className="bg-white border border-[#DCD9D0] rounded-xl p-5 shadow-sm">
+<div className="bg-white border border-[#DCD9D0] rounded-xl p-5 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-300">
 <div className="flex items-center justify-between mb-2">
 <span className="text-label-sm font-label-sm text-[#4E5D58] uppercase font-bold">Critical Triage En Route</span>
 <span className="material-symbols-outlined text-[20px] text-red-600">emergency</span>
@@ -452,7 +452,7 @@ export default function Landing() {
 <p className="text-[12px] text-on-surface-variant mt-1">High-priority vehicular injuries &amp; recumbent cattle undergoing on-board stabilizing therapy.</p>
 </div>
 {/*  Metric 3  */}
-<div className="bg-white border border-[#DCD9D0] rounded-xl p-5 shadow-sm">
+<div className="bg-white border border-[#DCD9D0] rounded-xl p-5 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-300">
 <div className="flex items-center justify-between mb-2">
 <span className="text-label-sm font-label-sm text-[#4E5D58] uppercase font-bold">Poly-Clinic Trauma Bed Capacity</span>
 <span className="material-symbols-outlined text-[20px] text-amber-600">local_hospital</span>
@@ -481,7 +481,7 @@ export default function Landing() {
 </div>
 </div>
 {/*  Incident Queue (Standard Bordered Civic Rows)  */}
-<div className="border border-[#DCD9D0] rounded-lg divide-y divide-[#E7E5DF] overflow-hidden shadow-sm">
+<div className="border border-[#DCD9D0] rounded-lg divide-y divide-[#E7E5DF] overflow-hidden shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-300">
 {/*  Case 1  */}
 <div className="p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:bg-[#F4F3EE] transition-colors border-l-4 border-l-[#DC2626]">
 <div className="space-y-1">
@@ -781,7 +781,7 @@ export default function Landing() {
 </div>
 <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
 {/*  Gaushala 1  */}
-<div className="bg-white border border-[#DCD9D0] rounded-xl overflow-hidden shadow-sm flex flex-col justify-between">
+<div className="bg-white border border-[#DCD9D0] rounded-xl overflow-hidden shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 flex flex-col justify-between">
 <div className="p-6">
 <div className="flex items-center justify-between mb-3">
 <span className="bg-[#FEF3C7] text-[#B45309] text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded">Solar Green Sanctuary</span>
@@ -804,7 +804,7 @@ export default function Landing() {
 </div>
 </div>
 {/*  Gaushala 2  */}
-<div className="bg-white border border-[#DCD9D0] rounded-xl overflow-hidden shadow-sm flex flex-col justify-between">
+<div className="bg-white border border-[#DCD9D0] rounded-xl overflow-hidden shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 flex flex-col justify-between">
 <div className="p-6">
 <div className="flex items-center justify-between mb-3">
 <span className="bg-[#E8EFEA] text-[#0E3823] text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded">Desi Breed Conservation</span>
@@ -827,7 +827,7 @@ export default function Landing() {
 </div>
 </div>
 {/*  Gaushala 3  */}
-<div className="bg-white border border-[#DCD9D0] rounded-xl overflow-hidden shadow-sm flex flex-col justify-between">
+<div className="bg-white border border-[#DCD9D0] rounded-xl overflow-hidden shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 flex flex-col justify-between">
 <div className="p-6">
 <div className="flex items-center justify-between mb-3">
 <span className="bg-[#E8EFEA] text-[#0E3823] text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded">Rehabilitation Center</span>
@@ -983,6 +983,14 @@ export default function Landing() {
 </div>
 </footer>
 
-    </div>
+    
+      {/* FLOATING WHATSAPP BUTTON */}
+      <a href="https://wa.me/918004250012" target="_blank" rel="noreferrer" className="fixed bottom-8 right-8 z-[100] group flex items-center justify-center cursor-pointer hover:scale-110 transition-transform duration-300">
+        <div className="absolute inset-0 bg-[#25D366] rounded-full blur opacity-40 group-hover:opacity-70 animate-pulse"></div>
+        <div className="relative w-16 h-16 bg-[#25D366] rounded-full flex items-center justify-center shadow-2xl border-2 border-white">
+          <span className="material-symbols-outlined text-[32px] text-white">chat</span>
+        </div>
+      </a>
+</div>
   );
 }
