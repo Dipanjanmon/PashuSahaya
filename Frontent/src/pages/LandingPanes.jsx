@@ -741,108 +741,183 @@ function PaneOutbreak() {
 }
 function PaneMvu() {
   return (
-    <main className="w-full px-4 py-5 space-y-5">
-      <ModHero
-        crumb="PashuSahaya / MVU & RRT Rapid Dispatch"
-        live="LIVE · FIELD DISPATCH"
-        liveCls="bg-emerald-500/20 text-emerald-200 border border-emerald-400/40"
-        title="MVU & RRT"
-        accent="Rapid Dispatch"
-        accentCls="text-emerald-300"
-        desc="1,962 Mobile Veterinary Units and Rapid Response Teams - live-tracked to the farmer's doorstep with ETA and case status."
-        bg="animal3"
-        overlay="linear-gradient(90deg, rgba(15,23,42,.94) 0%, rgba(15,23,42,.7) 50%, rgba(15,23,42,.25) 100%)"
-        buttons={[
-          <button key="t" className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-900 bg-white px-4 py-2 rounded-lg shadow hover:bg-slate-100 transition"><Navigation className="w-3.5 h-3.5" /> Track Live</button>,
-          <span key="vo" className="tag bg-white/10 text-white/70 border border-white/20">view-only</span>,
-        ]}
-        ring={{ box: 'bg-slate-800', label: 'Fleet Live', value: '1,962', sub: '312 on call now', subCls: 'text-emerald-300' }}
-        ringNote="GPS synced just now"
-      />
+    <main className="w-full px-4 py-5 space-y-6">
+      {/* Fleet Command HUD Header */}
+      <div className="relative rounded-[2rem] overflow-hidden bg-[#0a0f1c] border border-blue-900/50 shadow-2xl p-6 md:p-10 mb-4 fade-up group">
+        {/* Animated radar grid background */}
+        <div className="absolute inset-0 bg-[linear-gradient(rgba(59,130,246,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(59,130,246,0.05)_1px,transparent_1px)] bg-[size:40px_40px]"></div>
+        <div className="absolute top-0 left-0 right-0 h-[150%] bg-gradient-to-b from-blue-900/30 via-[#0a0f1c]/50 to-[#0a0f1c] pointer-events-none"></div>
+        <div className="absolute -left-20 -top-20 w-[450px] h-[450px] bg-violet-600/10 rounded-full blur-[90px] pointer-events-none mix-blend-screen group-hover:bg-violet-500/20 transition-colors duration-1000"></div>
+        <div className="absolute -right-20 bottom-0 w-[400px] h-[400px] bg-teal-500/10 rounded-full blur-[80px] pointer-events-none mix-blend-screen"></div>
+        
+        {/* Radar sweeping line effect */}
+        <div className="absolute inset-0 bg-gradient-to-r from-transparent via-blue-500/10 to-transparent -translate-x-full group-hover:animate-[shimmer_3s_infinite] pointer-events-none"></div>
+        
+        <div className="relative z-10 flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
+          <div className="flex-1">
+            <div className="flex items-center gap-3 mb-4">
+              <span className="inline-flex items-center gap-1.5 bg-blue-500/20 text-blue-400 border border-blue-500/30 text-[10px] md:text-xs font-black uppercase tracking-widest px-3 py-1.5 rounded-full backdrop-blur-md shadow-[0_0_15px_rgba(59,130,246,0.3)]">
+                <span className="w-2 h-2 rounded-full bg-blue-400 animate-pulse"></span>
+                LIVE FIELD DISPATCH
+              </span>
+              <span className="text-[10px] uppercase tracking-[0.2em] text-slate-400 font-bold border border-slate-700/50 px-3 py-1.5 rounded-full bg-slate-800/30 backdrop-blur-md flex items-center gap-1">
+                 <Radio size={12} className="text-violet-400" /> Fleet Comm
+              </span>
+            </div>
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-black text-white leading-tight tracking-tighter drop-shadow-lg mb-2">
+              MVU & RRT <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-violet-300">Rapid Dispatch</span>
+            </h1>
+            <p className="mt-2 text-slate-300 text-sm md:text-base font-medium max-w-2xl leading-relaxed">
+              1,962 Mobile Veterinary Units and Rapid Response Teams—live-tracked to the farmer's doorstep with pinpoint ETA, case status, and dynamic routing.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-3 shrink-0">
+             <button className="inline-flex items-center gap-2 text-xs font-bold text-blue-100 bg-blue-900/40 border border-blue-700/50 px-5 py-3 rounded-xl hover:bg-blue-800/60 transition shadow-lg"><Activity className="w-4 h-4 text-blue-400" /> System Diagnostics</button>
+             <button className="inline-flex items-center gap-2 text-xs font-bold text-[#0a0f1c] bg-blue-400 border border-blue-300 px-5 py-3 rounded-xl hover:bg-blue-300 transition shadow-[0_0_20px_rgba(96,165,250,0.4)] hover:-translate-y-0.5"><Navigation className="w-4 h-4" /> Track Live Maps</button>
+          </div>
+        </div>
+      </div>
 
       <KpiRow items={[
-        { icon: Truck, tag: 'DISPATCH', tagCls: 'bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-400', iconCls: 'bg-emerald-50 text-emerald-600 dark:bg-emerald-500/15 dark:text-emerald-400', value: '312', sub: 'Units On Call' },
-        { icon: MapPin, tag: 'ON ROUTE', tagCls: 'bg-blue-50 text-blue-700 dark:bg-blue-500/15 dark:text-blue-400', iconCls: 'bg-blue-50 text-blue-600 dark:bg-blue-500/15 dark:text-blue-400', value: '1,540', sub: 'On Route Today' },
-        { icon: Clock, tag: 'ETA', tagCls: 'bg-amber-50 text-amber-700 dark:bg-amber-500/15 dark:text-amber-400', iconCls: 'bg-amber-50 text-amber-600 dark:bg-amber-500/15 dark:text-amber-400', value: <>48<span className="text-base">min</span></>, sub: 'Avg Response' },
-        { icon: CheckCircle2, tag: 'RESOLVED', tagCls: 'bg-violet-50 text-violet-700 dark:bg-violet-500/15 dark:text-violet-400', iconCls: 'bg-violet-50 text-violet-600 dark:bg-violet-500/15 dark:text-violet-400', value: '4.2K', sub: 'Cases Today' },
+        { icon: Truck, tag: 'DISPATCH', tagCls: 'bg-emerald-50 text-emerald-600 dark:bg-emerald-500/20 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-500/20', iconCls: 'bg-emerald-50 text-emerald-500 dark:bg-emerald-500/20 dark:text-emerald-400', value: '312', valueCls: 'text-emerald-600 dark:text-emerald-400 drop-shadow-[0_0_8px_rgba(16,185,129,0.3)]', sub: 'Units Active Now' },
+        { icon: MapPin, tag: 'ROUTING', tagCls: 'bg-blue-50 text-blue-600 dark:bg-blue-500/20 dark:text-blue-400 border border-blue-200 dark:border-blue-500/20', iconCls: 'bg-blue-50 text-blue-500 dark:bg-blue-500/20 dark:text-blue-400', value: '1,540', valueCls: 'text-blue-600 dark:text-blue-400', sub: 'Total Routes Today' },
+        { icon: Clock, tag: 'EFFICIENCY', tagCls: 'bg-violet-50 text-violet-600 dark:bg-violet-500/20 dark:text-violet-400 border border-violet-200 dark:border-violet-500/20', iconCls: 'bg-violet-50 text-violet-500 dark:bg-violet-500/20 dark:text-violet-400', value: <>48<span className="text-xl ml-1 text-slate-500 dark:text-slate-400">min</span></>, valueCls: 'text-violet-600 dark:text-violet-400', sub: 'Avg Response Time' },
+        { icon: CheckCircle2, tag: 'IMPACT', tagCls: 'bg-teal-50 text-teal-600 dark:bg-teal-500/20 dark:text-teal-400 border border-teal-200 dark:border-teal-500/20', iconCls: 'bg-teal-50 text-teal-500 dark:bg-teal-500/20 dark:text-teal-400', value: '4.2K', valueCls: 'text-teal-600 dark:text-teal-400 pulse-border', sub: 'Cases Resolved' },
       ]} />
 
-      <section className="kpi-card overflow-hidden fade-up">
-        <div className="px-5 py-4 border-b border-white/40 dark:border-slate-700/50 flex items-center justify-between gap-3 flex-wrap">
-          <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 dark:bg-emerald-500/15 dark:text-emerald-400 flex items-center justify-center"><Radio className="w-4 h-4" /></div>
-            <h2 className="text-sm font-extrabold text-slate-800 dark:text-slate-100">Live Unit Tracking</h2>
-          </div>
-          <span className="tag bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-400"><Radio className="w-3 h-3" /> On air</span>
-        </div>
-        <div className="p-5 space-y-3">
-          {[
-            { id: 'MVU-2214', route: 'En route · Malda → Bhutni', w: '65%', bar: 'bg-gradient-to-r from-blue-600 to-blue-400', eta: '12 min ETA', etaCls: 'bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-400', caseT: 'LSD-221 case', iconCls: 'from-blue-600 to-blue-400' },
-            { id: 'RRT-09', route: 'On site · Howrah', w: '100%', bar: 'bg-emerald-500', eta: <><span className="live-dot"></span> On site</>, etaCls: 'bg-blue-50 text-blue-700 dark:bg-blue-500/15 dark:text-blue-400', caseT: 'FMD-087', iconCls: 'from-emerald-600 to-emerald-400' },
-            { id: 'MVU-1108', route: 'En route · Jalpaiguri', w: '40%', bar: 'bg-gradient-to-r from-amber-600 to-amber-400', eta: '28 min ETA', etaCls: 'bg-amber-50 text-amber-700 dark:bg-amber-500/15 dark:text-amber-400', caseT: 'PPR-112', iconCls: 'from-amber-600 to-amber-400' },
-          ].map((u) => (
-            <div key={u.id} className="flex flex-col sm:flex-row sm:items-center gap-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
-              <div className={`w-10 h-10 rounded-xl bg-gradient-to-br ${u.iconCls} text-white flex items-center justify-center shrink-0`}><Truck className="w-5 h-5" /></div>
-              <div className="flex-1 min-w-0">
-                <div className="text-[12px] font-bold text-slate-800 dark:text-slate-100">{u.id}</div>
-                <div className="text-[10px] text-slate-400">{u.route}</div>
-                <div className="mini-progress mt-2"><i style={{ width: u.w }} className={u.bar}></i></div>
-              </div>
-              <div className="flex sm:flex-col sm:items-end gap-2 sm:gap-1">
-                <span className={`tag ${u.etaCls}`}>{u.eta}</span>
-                <span className="text-[10px] text-slate-400">{u.caseT}</span>
-              </div>
+      <section className="grid lg:grid-cols-2 gap-6">
+        <div className="kpi-card bg-white/60 dark:bg-slate-800/40 backdrop-blur-2xl border border-white dark:border-slate-700/50 p-6 md:p-8 rounded-[2rem] shadow-[0_8px_30px_rgba(0,0,0,0.06)] fade-up flex flex-col justify-between">
+          <div className="flex items-center justify-between mb-6 border-b border-slate-200 dark:border-slate-700/50 pb-5">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center shadow-[0_0_15px_rgba(59,130,246,0.15)]"><Radio className="w-5 h-5 animate-pulse" /></div>
+              <h2 className="text-lg font-black text-slate-800 dark:text-white">Active Unit Tracking</h2>
             </div>
-          ))}
-        </div>
-      </section>
-
-      <section className="grid lg:grid-cols-5 gap-5">
-        <div className="lg:col-span-2 kpi-card p-5 fade-up">
-          <div className="flex items-center gap-2.5 mb-4">
-            <div className="w-8 h-8 rounded-lg bg-violet-50 text-violet-600 dark:bg-violet-500/15 dark:text-violet-400 flex items-center justify-center"><Users className="w-4 h-4" /></div>
-            <h2 className="text-sm font-extrabold text-slate-800 dark:text-slate-100">Team Composition</h2>
+            <span className="tag bg-blue-100 dark:bg-blue-500/20 text-blue-700 dark:text-blue-400 border border-blue-200 dark:border-blue-500/30 px-3 py-1 font-bold shadow-sm flex items-center gap-1.5"><span className="w-1.5 h-1.5 rounded-full bg-blue-500"></span> 3 Units Live</span>
           </div>
-          <div className="space-y-3">
+          
+          <div className="space-y-4">
             {[
-              { l: 'Veterinarians', v: '1,900', w: '96%', c: 'bg-gradient-to-r from-emerald-500 to-teal-400' },
-              { l: 'Para-vets', v: '3,240', w: '88%', c: 'bg-blue-500' },
-              { l: 'RRT members', v: '860', w: '72%', c: 'bg-amber-500' },
-            ].map((p) => (
-              <div key={p.l}>
-                <div className="flex justify-between text-[11px] font-semibold"><span className="text-slate-600 dark:text-slate-300">{p.l}</span><span className="text-slate-500 dark:text-slate-400">{p.v}</span></div>
-                <MiniProgress w={p.w} cls={p.c} />
+              { id: 'MVU-2214', route: 'En route • Malda → Bhutni', w: '65%', bar: 'bg-gradient-to-r from-blue-600 to-sky-400 shadow-[0_0_10px_rgba(56,189,248,0.5)]', eta: '12 min ETA', etaCls: 'bg-emerald-50 dark:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-200 dark:border-emerald-500/20', caseT: 'LSD-221 case', iconCls: 'from-blue-600 to-sky-500' },
+              { id: 'RRT-09', route: 'On site • Howrah', w: '100%', bar: 'bg-emerald-500 shadow-[0_0_10px_rgba(16,185,129,0.5)]', eta: <><span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse mr-1 inline-block"></span> On site</>, etaCls: 'bg-blue-50 dark:bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-200 dark:border-blue-500/20', caseT: 'FMD-087', iconCls: 'from-emerald-600 to-teal-500' },
+              { id: 'MVU-1108', route: 'En route • Jalpaiguri', w: '40%', bar: 'bg-gradient-to-r from-amber-500 to-orange-400 shadow-[0_0_10px_rgba(245,158,11,0.5)]', eta: '28 min ETA', etaCls: 'bg-amber-50 dark:bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-200 dark:border-amber-500/20', caseT: 'PPR-112', iconCls: 'from-amber-500 to-orange-500' },
+            ].map((u) => (
+              <div key={u.id} className="group flex flex-col sm:flex-row sm:items-center gap-4 p-4 rounded-2xl bg-white/50 dark:bg-slate-900/40 border border-slate-100 dark:border-slate-700/50 hover:shadow-lg transition-all hover:-translate-y-1">
+                <div className={`w-12 h-12 rounded-2xl bg-gradient-to-br ${u.iconCls} text-white flex items-center justify-center shrink-0 shadow-lg`}><Truck className="w-6 h-6" /></div>
+                <div className="flex-1 min-w-0">
+                  <div className="text-sm font-black text-slate-800 dark:text-slate-100 mb-0.5 tracking-wide">{u.id}</div>
+                  <div className="text-[11px] text-slate-500 dark:text-slate-400 font-semibold">{u.route}</div>
+                  <div className="h-1.5 w-full bg-slate-200 dark:bg-slate-700 rounded-full mt-2 overflow-hidden shadow-inner">
+                     <div style={{ width: u.w }} className={`h-full rounded-full transition-all duration-1000 ${u.bar}`}></div>
+                  </div>
+                </div>
+                <div className="flex sm:flex-col sm:items-end gap-2 sm:gap-1.5 mt-2 sm:mt-0">
+                  <span className={`text-[10px] font-bold px-2.5 py-1 rounded-lg border ${u.etaCls}`}>{u.eta}</span>
+                  <span className="text-[10px] text-slate-500 dark:text-slate-400 font-semibold bg-slate-100 dark:bg-slate-800 px-2.5 py-1 rounded-lg">{u.caseT}</span>
+                </div>
               </div>
             ))}
           </div>
-          <div className="mt-5 photo-chip min-h-[140px]">
-            <img src={IMG.field} alt="Field MVU visit" className="absolute inset-0" />
-            <div className="absolute inset-0 bg-gradient-to-t from-slate-900/70 to-transparent"></div>
-            <div className="absolute bottom-0 left-0 right-0 p-3"><div className="text-white text-[11px] font-bold">MVU reaching remote farms</div></div>
+        </div>
+        
+        <div className="kpi-card bg-white/60 dark:bg-slate-800/40 backdrop-blur-2xl border border-white dark:border-slate-700/50 p-6 md:p-8 rounded-[2rem] shadow-[0_8px_30px_rgba(0,0,0,0.06)] fade-up flex flex-col justify-between h-full">
+          <div>
+            <div className="flex items-center gap-3 mb-6 border-b border-slate-200 dark:border-slate-700/50 pb-5">
+              <div className="w-10 h-10 rounded-xl bg-violet-50 dark:bg-violet-500/10 text-violet-600 dark:text-violet-400 flex items-center justify-center shadow-[0_0_15px_rgba(139,92,246,0.15)]"><Users className="w-5 h-5" /></div>
+              <h2 className="text-lg font-black text-slate-800 dark:text-white">Fleet Composition</h2>
+            </div>
+            
+            <div className="space-y-5">
+              {[
+                { l: 'Veterinarians', v: '1,900', w: '96%', c: 'bg-gradient-to-r from-emerald-500 to-teal-400 shadow-[0_0_10px_rgba(16,185,129,0.5)]' },
+                { l: 'Para-vets', v: '3,240', w: '88%', c: 'bg-gradient-to-r from-blue-500 to-sky-400 shadow-[0_0_10px_rgba(59,130,246,0.5)]' },
+                { l: 'RRT members', v: '860', w: '72%', c: 'bg-gradient-to-r from-violet-500 to-fuchsia-400 shadow-[0_0_10px_rgba(139,92,246,0.5)]' },
+              ].map((p, i) => (
+                <div key={i} className="group">
+                  <div className="flex justify-between text-[11px] font-bold tracking-wider uppercase mb-2">
+                    <span className="text-slate-600 dark:text-slate-300">{p.l}</span>
+                    <span className="text-slate-800 dark:text-white font-black">{p.v}</span>
+                  </div>
+                  <div className="h-2 w-full bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden shadow-inner">
+                    <div className={`h-full rounded-full transition-all duration-1000 ${p.c}`} style={{ width: p.w }}></div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+          
+          <div className="mt-8 relative rounded-2xl overflow-hidden border border-violet-200 dark:border-violet-500/20 bg-violet-50/50 dark:bg-violet-900/20 p-5 group">
+             <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(139,92,246,0.1)_0%,transparent_100%)]"></div>
+             <div className="relative z-10 flex items-center justify-between">
+                <div>
+                   <div className="text-violet-600 dark:text-violet-400 font-bold text-xs mb-1 uppercase tracking-widest flex items-center gap-1.5"><Activity size={12} className="animate-pulse" /> Network Pulse</div>
+                   <div className="text-slate-700 dark:text-slate-200 font-black text-xl">100% Connectivity</div>
+                   <div className="text-[10px] text-slate-500 dark:text-slate-400 font-medium mt-1">All remote field units synced via satellite linkage.</div>
+                </div>
+                <div className="w-12 h-12 rounded-full bg-violet-100 dark:bg-violet-500/20 flex items-center justify-center">
+                   <Signal className="w-6 h-6 text-violet-600 dark:text-violet-400" />
+                </div>
+             </div>
           </div>
         </div>
-        <div className="lg:col-span-3 kpi-card overflow-hidden fade-up">
-          <div className="px-5 py-4 border-b border-white/40 dark:border-slate-700/50 flex items-center justify-between gap-3 flex-wrap">
-            <h2 className="text-sm font-extrabold text-slate-800 dark:text-slate-100">Today&apos;s Dispatches</h2>
-            <span className="tag bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-400">1,540 on route</span>
+      </section>
+      
+      <section className="kpi-card bg-white/60 dark:bg-slate-800/40 backdrop-blur-2xl border border-white dark:border-slate-700/50 p-6 md:p-8 rounded-[2rem] shadow-[0_8px_30px_rgba(0,0,0,0.06)] fade-up">
+        <div className="flex items-center justify-between mb-6 border-b border-slate-200 dark:border-slate-700/50 pb-5">
+          <div className="flex items-center gap-3">
+             <div className="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shadow-[0_0_15px_rgba(16,185,129,0.15)]"><CheckCircle2 className="w-5 h-5" /></div>
+             <h2 className="text-lg font-black text-slate-800 dark:text-white">Today's Dispatches</h2>
           </div>
-          <Table head={['Unit', 'Task', 'District', 'ETA', 'Status']} rows={[
-            [tag('MVU-2214', 'text-slate-700 dark:text-slate-200'), { v: 'LSD case' }, { v: 'Malda' }, { v: '12 min' }, tag(<><span className="live-dot"></span> En route</>, 'bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-400')],
-            [tag('RRT-09', 'text-slate-700 dark:text-slate-200'), { v: 'FMD case' }, { v: 'Howrah' }, { v: 'On site' }, tag('On site', 'bg-blue-50 text-blue-700 dark:bg-blue-500/15 dark:text-blue-400')],
-            [tag('MVU-1108', 'text-slate-700 dark:text-slate-200'), { v: 'PPR case' }, { v: 'Jalpaiguri' }, { v: '28 min' }, tag('En route', 'bg-amber-50 text-amber-700 dark:bg-amber-500/15 dark:text-amber-400')],
-          ]} />
+          <span className="tag bg-emerald-100 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-500/30 px-4 py-2 font-black tracking-widest rounded-xl shadow-sm uppercase text-[10px]">1,540 On Route</span>
+        </div>
+        
+        <div className="overflow-x-auto">
+          <table className="w-full text-left border-collapse">
+            <thead>
+              <tr className="border-b border-slate-200 dark:border-slate-700/50">
+                <th className="py-3 px-4 text-[10px] font-bold uppercase tracking-widest text-slate-400">Unit ID</th>
+                <th className="py-3 px-4 text-[10px] font-bold uppercase tracking-widest text-slate-400">Task Details</th>
+                <th className="py-3 px-4 text-[10px] font-bold uppercase tracking-widest text-slate-400">District</th>
+                <th className="py-3 px-4 text-[10px] font-bold uppercase tracking-widest text-slate-400">ETA</th>
+                <th className="py-3 px-4 text-[10px] font-bold uppercase tracking-widest text-slate-400 text-right">Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-b border-slate-100 dark:border-slate-700/30 hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors group">
+                <td className="py-4 px-4 font-black text-sm text-slate-800 dark:text-slate-200">MVU-2214</td>
+                <td className="py-4 px-4 text-xs font-semibold text-slate-600 dark:text-slate-400">LSD Rapid Ring Vaccination</td>
+                <td className="py-4 px-4 text-xs font-semibold text-slate-600 dark:text-slate-400 flex items-center gap-1.5"><MapPin size={12}/> Malda</td>
+                <td className="py-4 px-4 text-xs font-black text-slate-700 dark:text-slate-300">12 min</td>
+                <td className="py-4 px-4 text-right">
+                  <span className="inline-flex items-center gap-1.5 bg-emerald-50 dark:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-[10px] font-bold px-3 py-1.5 rounded-lg border border-emerald-200 dark:border-emerald-500/20"><span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> En Route</span>
+                </td>
+              </tr>
+              <tr className="border-b border-slate-100 dark:border-slate-700/30 hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors group">
+                <td className="py-4 px-4 font-black text-sm text-slate-800 dark:text-slate-200">RRT-09</td>
+                <td className="py-4 px-4 text-xs font-semibold text-slate-600 dark:text-slate-400">FMD Surveillance & Quarantine</td>
+                <td className="py-4 px-4 text-xs font-semibold text-slate-600 dark:text-slate-400 flex items-center gap-1.5"><MapPin size={12}/> Howrah</td>
+                <td className="py-4 px-4 text-xs font-black text-blue-600 dark:text-blue-400">On Site</td>
+                <td className="py-4 px-4 text-right">
+                  <span className="inline-flex items-center gap-1.5 bg-blue-50 dark:bg-blue-500/10 text-blue-600 dark:text-blue-400 text-[10px] font-bold px-3 py-1.5 rounded-lg border border-blue-200 dark:border-blue-500/20"><CheckCircle2 size={12}/> Processing</span>
+                </td>
+              </tr>
+              <tr className="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors group">
+                <td className="py-4 px-4 font-black text-sm text-slate-800 dark:text-slate-200">MVU-1108</td>
+                <td className="py-4 px-4 text-xs font-semibold text-slate-600 dark:text-slate-400">PPR Emergency Response</td>
+                <td className="py-4 px-4 text-xs font-semibold text-slate-600 dark:text-slate-400 flex items-center gap-1.5"><MapPin size={12}/> Jalpaiguri</td>
+                <td className="py-4 px-4 text-xs font-black text-slate-700 dark:text-slate-300">28 min</td>
+                <td className="py-4 px-4 text-right">
+                  <span className="inline-flex items-center gap-1.5 bg-amber-50 dark:bg-amber-500/10 text-amber-600 dark:text-amber-400 text-[10px] font-bold px-3 py-1.5 rounded-lg border border-amber-200 dark:border-amber-500/20"><span className="w-1.5 h-1.5 rounded-full bg-amber-500"></span> Dispatched</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </section>
 
-      <Foot text="Mobile Veterinary Unit Dispatch" />
+      <Foot text="Mobile Veterinary Unit Dispatch Command" />
     </main>
   )
 }
-
-/* ------------------------------------------------------------------ */
-/* Lab & Diagnostics                                                  */
-/* ------------------------------------------------------------------ */
-
 function PaneVetLab() {
   return (
     <main className="w-full px-4 py-5 space-y-5">
