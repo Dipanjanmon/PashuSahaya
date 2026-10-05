@@ -416,137 +416,154 @@ function PaneGisMap() {
 }
 function PaneNadcp() {
   return (
-    <main className="w-full px-4 py-5 space-y-5">
-      <ModHero
-        crumb="PashuSahaya / NADCP Vaccination Drive"
-        live="LIVE · VACCINATION DRIVE"
-        liveCls="bg-emerald-500/20 text-emerald-200 border border-emerald-400/40"
-        title="NADCP"
-        accent="Vaccination Drive"
-        accentCls="grad-text"
-        desc="National Animal Disease Control Programme - round-wise FMD & Brucellosis coverage, dose logs and reminders down to district and farm level."
-        bg="animal1"
-        overlay="linear-gradient(90deg, rgba(6,78,59,.94) 0%, rgba(6,78,59,.72) 48%, rgba(6,78,59,.25) 100%)"
-        buttons={[
-          <span key="vo" className="tag bg-white/10 text-white/70 border border-white/20">view-only</span>,
-          <button key="r" className="inline-flex items-center gap-1.5 text-xs font-bold text-white bg-white/15 border border-white/30 px-4 py-2 rounded-lg hover:bg-white/25 transition"><Bell className="w-3.5 h-3.5" /> Reminders</button>,
-        ]}
-        ring={{ box: 'bg-emerald-700', label: 'R4 Coverage', value: <>84.6<span className="text-base">%</span></>, sub: 'FMD + Brucellosis', subCls: 'text-emerald-200' }}
-        ringNote="Data updated just now"
-      />
+    <main className="w-full px-4 py-5 space-y-6">
+      {/* Medical/Vaccine HUD Header */}
+      <div className="relative rounded-[2rem] overflow-hidden bg-[#022c22] border border-emerald-800/50 shadow-2xl p-6 md:p-10 mb-4 fade-up">
+        {/* Animated medical grid background */}
+        <div className="absolute inset-0 bg-[linear-gradient(rgba(16,185,129,0.04)_1px,transparent_1px),linear-gradient(90deg,rgba(16,185,129,0.04)_1px,transparent_1px)] bg-[size:30px_30px]"></div>
+        <div className="absolute top-0 left-0 right-0 h-[150%] bg-gradient-to-b from-emerald-900/40 via-[#022c22]/50 to-[#022c22] pointer-events-none"></div>
+        <div className="absolute -left-20 -top-20 w-[400px] h-[400px] bg-teal-600/20 rounded-full blur-[80px] pointer-events-none mix-blend-screen"></div>
+        <div className="absolute -right-20 bottom-0 w-[400px] h-[400px] bg-emerald-500/10 rounded-full blur-[80px] pointer-events-none mix-blend-screen"></div>
+        
+        <div className="relative z-10 flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
+          <div className="flex-1">
+            <div className="flex items-center gap-3 mb-4">
+              <span className="inline-flex items-center gap-1.5 bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-[10px] md:text-xs font-black uppercase tracking-widest px-3 py-1.5 rounded-full backdrop-blur-md shadow-[0_0_15px_rgba(16,185,129,0.2)]">
+                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                LIVE VACCINATION DRIVE
+              </span>
+              <span className="text-[10px] uppercase tracking-[0.2em] text-emerald-100/50 font-bold border border-emerald-800/50 px-3 py-1.5 rounded-full bg-emerald-900/30 backdrop-blur-md">NADCP Phase 4</span>
+            </div>
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-black text-white leading-tight tracking-tighter drop-shadow-lg mb-2">
+              National <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-teal-300">Immunization</span>
+            </h1>
+            <p className="mt-2 text-emerald-100/70 text-sm md:text-base font-medium max-w-2xl leading-relaxed">
+              National Animal Disease Control Programme - round-wise FMD & Brucellosis coverage, dose logs, and predictive immunity tracking down to the farm level.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-3 shrink-0">
+             <button className="inline-flex items-center gap-2 text-xs font-bold text-emerald-100 bg-emerald-900/50 border border-emerald-700/50 px-5 py-3 rounded-xl hover:bg-emerald-800/80 transition shadow-lg"><Download className="w-4 h-4 text-emerald-400" /> Export Logs</button>
+             <button className="inline-flex items-center gap-2 text-xs font-bold text-[#022c22] bg-emerald-400 border border-emerald-300 px-5 py-3 rounded-xl hover:bg-emerald-300 transition shadow-[0_0_20px_rgba(52,211,153,0.3)] hover:-translate-y-0.5"><Bell className="w-4 h-4" /> Issue Reminders</button>
+          </div>
+        </div>
+      </div>
 
       <KpiRow items={[
-        { icon: Syringe, tag: 'DONE', tagCls: 'bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-400', iconCls: 'bg-emerald-50 text-emerald-600 dark:bg-emerald-500/15 dark:text-emerald-400', value: '1.24Cr', sub: 'Doses Administered' },
-        { icon: Layers, tag: 'ROUND', tagCls: 'bg-blue-50 text-blue-700 dark:bg-blue-500/15 dark:text-blue-400', iconCls: 'bg-blue-50 text-blue-600 dark:bg-blue-500/15 dark:text-blue-400', value: '4', sub: 'Active Rounds' },
-        { icon: ShieldCheck, tag: 'COVER', tagCls: 'bg-amber-50 text-amber-700 dark:bg-amber-500/15 dark:text-amber-400', iconCls: 'bg-amber-50 text-amber-600 dark:bg-amber-500/15 dark:text-amber-400', value: '646', sub: 'Districts 80%+' },
-        { icon: Clock, tag: 'DUE', tagCls: 'bg-violet-50 text-violet-700 dark:bg-violet-500/15 dark:text-violet-400', iconCls: 'bg-violet-50 text-violet-600 dark:bg-violet-500/15 dark:text-violet-400', value: '18K', valueCls: 'pulse-border', sub: 'Booster Due' },
+        { icon: Syringe, tag: 'ADMINISTERED', tagCls: 'bg-emerald-50 text-emerald-600 dark:bg-emerald-500/20 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-500/20', iconCls: 'bg-emerald-50 text-emerald-500 dark:bg-emerald-500/20 dark:text-emerald-400', value: '1.24Cr', valueCls: 'text-emerald-600 dark:text-emerald-400 drop-shadow-md', sub: 'Doses Logged' },
+        { icon: Layers, tag: 'ROUNDS', tagCls: 'bg-blue-50 text-blue-600 dark:bg-blue-500/20 dark:text-blue-400 border border-blue-200 dark:border-blue-500/20', iconCls: 'bg-blue-50 text-blue-500 dark:bg-blue-500/20 dark:text-blue-400', value: 'Phase 4', valueCls: 'text-blue-600 dark:text-blue-400', sub: 'Active FMD Campaign' },
+        { icon: ShieldCheck, tag: 'COVERAGE', tagCls: 'bg-teal-50 text-teal-600 dark:bg-teal-500/20 dark:text-teal-400 border border-teal-200 dark:border-teal-500/20', iconCls: 'bg-teal-50 text-teal-500 dark:bg-teal-500/20 dark:text-teal-400', value: '646', valueCls: 'text-teal-600 dark:text-teal-400', sub: 'Districts Reached 80%+' },
+        { icon: Clock, tag: 'BOOSTERS', tagCls: 'bg-amber-50 text-amber-600 dark:bg-amber-500/20 dark:text-amber-400 border border-amber-200 dark:border-amber-500/20', iconCls: 'bg-amber-50 text-amber-500 dark:bg-amber-500/20 dark:text-amber-400', value: '18K', valueCls: 'text-amber-600 dark:text-amber-500 pulse-border', sub: 'Critical Doses Due' },
       ]} />
 
-      <section className="kpi-card overflow-hidden fade-up">
-        <div className="px-5 py-4 border-b border-white/40 dark:border-slate-700/50 flex items-center justify-between gap-3 flex-wrap">
-          <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 dark:bg-emerald-500/15 dark:text-emerald-400 flex items-center justify-center"><BarChart3 className="w-4 h-4" /></div>
-            <h2 className="text-sm font-extrabold text-slate-800 dark:text-slate-100">Round-wise Coverage</h2>
+      <section className="grid lg:grid-cols-3 gap-6">
+        <div className="lg:col-span-2 kpi-card bg-white/60 dark:bg-slate-800/40 backdrop-blur-2xl border border-white dark:border-slate-700/50 p-6 md:p-8 rounded-[2rem] shadow-[0_8px_30px_rgba(0,0,0,0.06)] fade-up">
+          <div className="flex items-center justify-between mb-8 border-b border-slate-200 dark:border-slate-700/50 pb-5">
+            <div className="flex items-center gap-4">
+              <div className="w-12 h-12 rounded-2xl bg-emerald-50 dark:bg-emerald-500/10 text-emerald-600 dark:text-emerald-500 flex items-center justify-center shadow-[0_0_15px_rgba(16,185,129,0.15)]"><BarChart3 className="w-6 h-6" /></div>
+              <div>
+                <h2 className="text-lg font-black text-slate-800 dark:text-white">Round-wise Coverage</h2>
+                <p className="text-[11px] text-slate-500 font-semibold mt-0.5 uppercase tracking-wider">FMD Immunization Progress</p>
+              </div>
+            </div>
+            <span className="flex items-center gap-2"><span className="live-dot"></span><span className="tag bg-emerald-100 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-500/30 px-3 py-1.5 font-bold shadow-sm">R4 LIVE</span></span>
           </div>
-          <div className="flex items-center gap-2"><span className="live-dot"></span><span className="tag bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-400">R4 LIVE</span></div>
-        </div>
-        <div className="p-5 grid lg:grid-cols-3 gap-6">
-          <div className="lg:col-span-2">
-            <div className="flex items-end gap-3 h-44">
-              {[
-                { v: '62%', h: '62%', bar: 'bg-gradient-to-t from-slate-400 to-slate-300 dark:from-slate-600 dark:to-slate-500', l: 'R1 · Baseline', lCls: 'text-slate-400', tCls: 'text-slate-500 dark:text-slate-400' },
-                { v: '74%', h: '74%', bar: 'bg-gradient-to-t from-sky-600 to-sky-400', l: 'R2 · South', lCls: 'text-slate-400', tCls: 'text-slate-500 dark:text-slate-400' },
-                { v: '81%', h: '81%', bar: 'bg-gradient-to-t from-blue-600 to-blue-400', l: 'R3 · National', lCls: 'text-slate-400', tCls: 'text-slate-500 dark:text-slate-400' },
-                { v: '84.6%', h: '86%', bar: 'bg-gradient-to-t from-emerald-600 to-teal-400 bar-anim shimmer', l: 'R4 · Live', lCls: 'font-bold text-emerald-600 dark:text-emerald-400', tCls: 'text-emerald-600 dark:text-emerald-400', last: true },
-              ].map((b, i) => (
-                <div key={i} className="flex-1 h-full flex flex-col items-center gap-1.5">
-                  <div className={`text-[10px] font-bold ${b.tCls}`}>{b.v}</div>
-                  <div className="flex w-full flex-1 min-h-0 items-end">
-                    <div className={`w-full rounded-t-lg ${b.bar}`} style={{ height: b.h }}></div>
-                  </div>
-                  <span className={`text-[9px] ${b.lCls}`}>{b.l}</span>
+          
+          <div className="flex items-end gap-4 md:gap-8 h-56 mt-4 relative">
+            {/* Target Line */}
+            <div className="absolute top-[10%] left-0 right-0 border-t border-dashed border-emerald-500/30 dark:border-emerald-500/50 z-0">
+               <span className="absolute -top-5 right-0 text-[10px] font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-slate-800 px-2 py-0.5 rounded shadow-sm">90% Target</span>
+            </div>
+            
+            {[
+              { v: '62%', h: '62%', bar: 'bg-gradient-to-t from-slate-400 to-slate-300 dark:from-slate-700 dark:to-slate-500 shadow-sm', l: 'Round 1', l2: 'Baseline', lCls: 'text-slate-500 dark:text-slate-400', tCls: 'text-slate-600 dark:text-slate-300' },
+              { v: '74%', h: '74%', bar: 'bg-gradient-to-t from-blue-600 to-blue-400 shadow-[0_0_15px_rgba(59,130,246,0.2)]', l: 'Round 2', l2: 'South Focus', lCls: 'text-slate-500 dark:text-slate-400', tCls: 'text-slate-600 dark:text-slate-300' },
+              { v: '81%', h: '81%', bar: 'bg-gradient-to-t from-teal-600 to-teal-400 shadow-[0_0_15px_rgba(20,184,166,0.3)]', l: 'Round 3', l2: 'National Expansion', lCls: 'text-slate-500 dark:text-slate-400', tCls: 'text-slate-600 dark:text-slate-300' },
+              { v: '84.6%', h: '86%', bar: 'bg-gradient-to-t from-emerald-600 to-emerald-300 shadow-[0_0_20px_rgba(16,185,129,0.5)] bar-anim shimmer border-t-2 border-white dark:border-emerald-100', l: 'Round 4', l2: 'Live Campaign', lCls: 'font-black text-emerald-600 dark:text-emerald-400', tCls: 'text-emerald-600 dark:text-emerald-400 font-black text-lg drop-shadow-md' },
+            ].map((b, i) => (
+              <div key={i} className="flex-1 h-full flex flex-col items-center justify-end gap-2 group z-10">
+                <div className={`transition-all duration-300 group-hover:-translate-y-2 font-bold ${b.tCls}`}>{b.v}</div>
+                <div className="w-full max-w-[60px] md:max-w-[80px] rounded-t-xl transition-all duration-500 group-hover:opacity-90 relative overflow-hidden flex-shrink-0" style={{ height: b.h }}>
+                  <div className={`absolute inset-0 ${b.bar}`}></div>
                 </div>
-              ))}
-            </div>
-            <div className="mt-4 flex items-center gap-2 text-[10px] text-slate-400"><Target className="w-3 h-3" /> National target: 90% coverage by R6</div>
-          </div>
-          <div className="space-y-4">
-            {[
-              { l: 'FMD Coverage', v: '88%', w: '88%', c: 'bg-emerald-500' },
-              { l: 'Brucellosis', v: '72%', w: '72%', c: 'bg-sky-500' },
-              { l: 'Booster On Time', v: '64%', w: '64%', c: 'bg-amber-500' },
-              { l: 'Cold-chain Capacity', v: '91%', w: '91%', c: 'bg-violet-500' },
-            ].map((p) => (
-              <div key={p.l}>
-                <div className="flex justify-between text-[11px] font-semibold"><span className="text-slate-600 dark:text-slate-300">{p.l}</span><span className="text-slate-500 dark:text-slate-400">{p.v}</span></div>
-                <MiniProgress w={p.w} cls={p.c} mt="mt-1.5" />
+                <div className="text-center mt-2">
+                  <div className={`text-[11px] uppercase tracking-wider ${b.lCls}`}>{b.l}</div>
+                  <div className="text-[10px] text-slate-400 font-medium hidden sm:block mt-0.5">{b.l2}</div>
+                </div>
               </div>
             ))}
           </div>
         </div>
-      </section>
-
-      <section className="grid lg:grid-cols-3 gap-5">
-        <div className="kpi-card p-5 fade-up">
-          <div className="flex items-center gap-2 mb-4"><span className="live-dot"></span><h2 className="text-sm font-extrabold text-slate-800 dark:text-slate-100">Live Dose Log</h2></div>
-          <div className="space-y-3">
-            <LogItem icon={Syringe} iconCls="bg-emerald-50 text-emerald-600 dark:bg-emerald-500/15 dark:text-emerald-400" title="1,240 doses logged · Malda" sub="FMD booster · 5 min ago" />
-            <LogItem icon={Syringe} iconCls="bg-blue-50 text-blue-600 dark:bg-blue-500/15 dark:text-blue-400" title="860 doses logged · Nadia" sub="Brucellosis · 12 min ago" />
-            <LogItem icon={Bell} iconCls="bg-amber-50 text-amber-600 dark:bg-amber-500/15 dark:text-amber-400" title="Booster reminder sent" sub="312 farms · Bankura · 20 min ago" />
+        
+        <div className="kpi-card bg-white/60 dark:bg-slate-800/40 backdrop-blur-2xl border border-white dark:border-slate-700/50 p-6 md:p-8 rounded-[2rem] shadow-[0_8px_30px_rgba(0,0,0,0.06)] fade-up flex flex-col gap-6">
+          <div className="flex items-center gap-3 border-b border-slate-200 dark:border-slate-700/50 pb-4">
+             <div className="w-10 h-10 rounded-xl bg-sky-50 dark:bg-sky-500/10 text-sky-600 dark:text-sky-400 flex items-center justify-center"><ShieldCheck className="w-5 h-5" /></div>
+             <h2 className="text-base font-black text-slate-800 dark:text-white">Immunity Targets</h2>
           </div>
-        </div>
-        <div className="kpi-card p-5 fade-up">
-          <div className="flex items-center gap-2.5 mb-4">
-            <div className="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 dark:bg-blue-500/15 dark:text-blue-400 flex items-center justify-center"><MapPin className="w-4 h-4" /></div>
-            <h2 className="text-sm font-extrabold text-slate-800 dark:text-slate-100">Coverage by Region</h2>
-          </div>
-          <div className="space-y-3">
+          
+          <div className="space-y-6">
             {[
-              { l: 'Eastern', v: '91%', w: '91%', c: 'bg-emerald-500' },
-              { l: 'North', v: '82%', w: '82%', c: 'bg-blue-500' },
-              { l: 'South', v: '78%', w: '78%', c: 'bg-sky-500' },
-              { l: 'West', v: '87%', w: '87%', c: 'bg-teal-500' },
-            ].map((p) => (
-              <div key={p.l}>
-                <div className="flex justify-between text-[11px] font-semibold"><span className="text-slate-600 dark:text-slate-300">{p.l}</span><span className="text-slate-500 dark:text-slate-400">{p.v}</span></div>
-                <MiniProgress w={p.w} cls={p.c} />
+              { l: 'FMD Coverage', v: '88%', w: '88%', c: 'bg-emerald-500 shadow-[0_0_10px_rgba(16,185,129,0.5)]', desc: 'Foot & Mouth Disease' },
+              { l: 'Brucellosis', v: '72%', w: '72%', c: 'bg-sky-500 shadow-[0_0_10px_rgba(14,165,233,0.5)]', desc: 'Female Calf Protection' },
+              { l: 'Booster On Time', v: '64%', w: '64%', c: 'bg-amber-500 shadow-[0_0_10px_rgba(245,158,11,0.5)]', desc: 'Critical Schedule Adherence' },
+            ].map((p, i) => (
+              <div key={i} className="group cursor-pointer">
+                <div className="flex justify-between text-sm font-bold text-slate-700 dark:text-slate-200 mb-1">
+                  <span>{p.l}</span>
+                  <span className="text-slate-900 dark:text-white">{p.v}</span>
+                </div>
+                <div className="text-[10px] text-slate-400 mb-2">{p.desc}</div>
+                <div className="h-2 w-full bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden shadow-inner">
+                  <div className={`h-full rounded-full transition-all duration-1000 ${p.c}`} style={{ width: p.w }}></div>
+                </div>
               </div>
             ))}
           </div>
-        </div>
-        <div className="kpi-card p-5 fade-up">
-          <h2 className="text-sm font-extrabold text-slate-800 dark:text-slate-100 mb-4">Upcoming Reminders</h2>
-          <div className="space-y-3">
-            <div className="flex items-center justify-between">
-              <div className="text-[11px] font-semibold text-slate-700 dark:text-slate-200">R5 Round · FMD</div>
-              <span className="tag bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-400">in 7 days</span>
-            </div>
-            <div className="flex items-center justify-between">
-              <div className="text-[11px] font-semibold text-slate-700 dark:text-slate-200">R4 Booster due</div>
-              <span className="tag bg-amber-50 text-amber-700 dark:bg-amber-500/15 dark:text-amber-400">18K farms</span>
-            </div>
-            <div className="flex items-center justify-between">
-              <div className="text-[11px] font-semibold text-slate-700 dark:text-slate-200">Cold-chain audit</div>
-              <span className="tag bg-blue-50 text-blue-700 dark:bg-blue-500/15 dark:text-blue-400">tomorrow</span>
-            </div>
+          
+          <div className="mt-auto pt-4 border-t border-slate-200 dark:border-slate-700/50">
+             <div className="flex items-center justify-between p-3 bg-emerald-50 dark:bg-emerald-500/10 rounded-xl border border-emerald-100 dark:border-emerald-500/20">
+               <div className="flex items-center gap-2">
+                 <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                 <span className="text-xs font-bold text-emerald-700 dark:text-emerald-300">Phase 4 Target</span>
+               </div>
+               <span className="text-xs font-black text-emerald-800 dark:text-emerald-100">100% by Dec</span>
+             </div>
           </div>
         </div>
       </section>
-
-      <Foot text="National Animal Disease Control Programme" />
-      <section className="grid md:grid-cols-3 gap-4">
-        <PhotoChip src="cow" tag="NADCP · Round 7" tagCls="bg-emerald-500/90 text-white" title="Mass Vaccination Drive" sub="362 doses today · FMD round on target" />
-        <PhotoChip src="goat" tag="NADCP · Round 6" tagCls="bg-blue-500/90 text-white" title="Ring Coverage Check" sub="Brucellosis calves · 75.6% synced" />
-        <PhotoChip src="pig" tag="MVU-14" tagCls="bg-violet-500/90 text-white" title="Cold-Chain Dispatch" sub="Vials geo-tracked · 2C-8C ok" />
+      
+      {/* Live Vaccination Logs (New Section) */}
+      <section className="kpi-card bg-white/60 dark:bg-slate-800/40 backdrop-blur-2xl border border-white dark:border-slate-700/50 p-6 md:p-8 rounded-[2rem] shadow-[0_8px_30px_rgba(0,0,0,0.06)] fade-up overflow-hidden relative">
+         <div className="absolute top-0 right-0 w-64 h-64 bg-emerald-500/5 rounded-bl-full pointer-events-none"></div>
+         <div className="flex items-center justify-between mb-6 border-b border-slate-200 dark:border-slate-700/50 pb-4 relative z-10">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 flex items-center justify-center"><Activity className="w-5 h-5" /></div>
+              <h2 className="text-lg font-black text-slate-800 dark:text-white">Real-time Dose Logs</h2>
+            </div>
+            <span className="tag bg-rose-50 text-rose-600 border border-rose-200 dark:bg-rose-500/20 dark:border-rose-500/30 flex items-center gap-1.5"><span className="w-1.5 h-1.5 rounded-full bg-rose-500 animate-pulse"></span> INCOMING</span>
+         </div>
+         
+         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 relative z-10">
+           {[
+             { id: '#VX-8832', animal: 'Bovine (Cow)', loc: 'Karnal, Haryana', status: 'Success', time: 'Just now' },
+             { id: '#VX-8831', animal: 'Caprine (Goat)', loc: 'Pune, Maharashtra', status: 'Success', time: '2m ago' },
+             { id: '#VX-8830', animal: 'Bovine (Buffalo)', loc: 'Anand, Gujarat', status: 'Success', time: '5m ago' },
+             { id: '#VX-8829', animal: 'Ovine (Sheep)', loc: 'Bikaner, Rajasthan', status: 'Pending Sync', time: '12m ago', pending: true }
+           ].map((log, i) => (
+             <div key={i} className="bg-white/80 dark:bg-slate-900/50 backdrop-blur border border-slate-100 dark:border-slate-700 p-4 rounded-2xl shadow-sm hover:shadow-md transition hover:-translate-y-1 cursor-default group">
+                <div className="flex items-center justify-between mb-3">
+                  <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest">{log.id}</span>
+                  <span className={`text-[9px] font-bold px-2 py-1 rounded-md ${log.pending ? 'bg-amber-50 text-amber-600 dark:bg-amber-500/20 dark:text-amber-400' : 'bg-emerald-50 text-emerald-600 dark:bg-emerald-500/20 dark:text-emerald-400'}`}>{log.status}</span>
+                </div>
+                <div className="font-bold text-slate-800 dark:text-slate-200 text-sm mb-1 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">{log.animal}</div>
+                <div className="text-[11px] text-slate-500 dark:text-slate-400 flex items-center gap-1"><MapPin size={10} /> {log.loc}</div>
+                <div className="mt-3 text-[10px] text-slate-400 flex items-center gap-1"><Clock size={10} /> {log.time}</div>
+             </div>
+           ))}
+         </div>
       </section>
     </main>
   )
 }
-
-/* ------------------------------------------------------------------ */
-/* Outbreak Alert Center                                              */
-/* ------------------------------------------------------------------ */
-
 function PaneOutbreak() {
   return (
     <main className="w-full px-4 py-5 space-y-5">
