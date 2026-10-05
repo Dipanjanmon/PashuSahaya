@@ -15,8 +15,7 @@ export default function Landing() {
 <div className="flex items-center space-x-3">
 {/*  National Emblem Representation  */}
 <span className="inline-flex items-center gap-1 font-bold text-white tracking-wider">
-<span className="material-symbols-outlined text-[16px] text-amber-300">account_balance</span>
-          भारत सरकार | GOVERNMENT OF INDIA
+          <span className="material-symbols-outlined text-[16px] text-amber-300">account_balance</span> भारत सरकार | GOVERNMENT OF INDIA
         </span>
 <span className="hidden md:inline text-white/40">|</span>
 <span className="hidden md:inline text-white/80">Department of Animal Husbandry &amp; Dairying (DAHD)</span>
@@ -53,15 +52,15 @@ export default function Landing() {
 <div className="w-full max-w-[1360px] mx-auto px-margin-lg flex items-center justify-between py-3">
 {/*  Brand Logo Anchor  */}
 <a className="flex items-center gap-3 group" href="#">
-<div className="w-10 h-10 rounded bg-primary-container text-white flex items-center justify-center font-bold shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-300">
-<span className="material-symbols-outlined text-[24px]">vital_signs</span>
+<div className="relative w-12 h-12 rounded-full border-2 border-primary overflow-hidden shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-300">
+<img alt="PashuSahay Logo" src="/img/icon/Neural_Knights.jpeg" className="w-full h-full object-cover" />
 </div>
 <div className="flex flex-col">
 <span className="text-title-lg font-title-lg text-primary dark:text-primary-fixed tracking-tight font-extrabold flex items-center gap-1">
             PashuSahay | पशुसहाय
           </span>
-<span className="text-[11px] font-label-sm text-outline tracking-wider font-semibold">
-            राष्ट्रीय पशु कल्याण एवं त्वरित आपातकालीन सेवा
+<span className="text-[11px] font-label-sm text-[#b45309] uppercase tracking-widest font-bold">
+            Digital Animal Welfare & Rescue Network
           </span>
 </div>
 </a>
@@ -942,7 +941,7 @@ export default function Landing() {
 <div className="flex flex-col items-center md:items-start text-center md:text-left">
 <div className="text-title-lg font-title-lg text-on-primary dark:text-primary font-bold flex items-center gap-2">
 <span className="material-symbols-outlined text-[22px] text-amber-300">account_balance</span>
-          PashuSahay | पशुसहाय
+            PashuSahay | पशुसहाय
         </div>
 <p className="text-body-sm font-body-sm text-on-primary-container dark:text-on-surface-variant max-w-xl mt-2 leading-relaxed">
           © 2025 PashuSahay National Livestock &amp; Animal Welfare Mission, Department of Animal Husbandry &amp; Dairying, Ministry of Fisheries, Animal Husbandry &amp; Dairying, Government of India. All rights reserved. Toll-Free Emergency: 1962.
