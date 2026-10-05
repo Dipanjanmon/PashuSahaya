@@ -34,7 +34,7 @@ export default function Landing() {
 </div>
 </header>
 {/*  Live Telemetry Broadcast Ribbon  */}
-<div className="w-full bg-[#FEF3C7] border-b border-[#B45309]/30 text-[#92400E] px-margin-sm md:px-margin-lg py-1.5 flex items-center justify-between overflow-hidden shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-300">
+<div className="w-full bg-[#FEF3C7] border-b border-[#B45309]/30 text-[#92400E] px-margin-sm md:px-margin-lg py-1.5 flex items-center justify-between overflow-hidden shadow-sm ">
 <div className="max-w-[1920px] mx-auto w-full flex items-center gap-3">
 <span className="flex-shrink-0 inline-flex items-center gap-1.5 bg-[#B45309] text-white px-2 py-0.5 rounded-sm font-bold text-[10px] uppercase tracking-wider">
 <span className="w-1.5 h-1.5 rounded-full bg-amber-300 animate-ping"></span>
@@ -48,7 +48,7 @@ export default function Landing() {
 {/*  ========================================================  */}
 {/*  2. TOP NAV BAR (SHARED COMPONENT EXECUTION)               */}
 {/*  ========================================================  */}
-<nav className="sticky top-0 z-50 bg-surface dark:bg-surface-container-highest border-b border-outline-variant dark:border-outline shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 backdrop-blur-md">
+<nav className="sticky top-0 z-50 bg-surface dark:bg-surface-container-highest border-b border-outline-variant dark:border-outline shadow-sm  backdrop-blur-md">
 <div className="w-full max-w-[1920px] mx-auto px-margin-lg flex items-center justify-between py-3">
 {/*  Brand Logo Anchor  */}
 <a className="flex items-center gap-3 group" href="#">
