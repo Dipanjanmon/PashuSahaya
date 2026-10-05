@@ -566,108 +566,179 @@ function PaneNadcp() {
 }
 function PaneOutbreak() {
   return (
-    <main className="w-full px-4 py-5 space-y-5">
-      <ModHero
-        crumb="PashuSahaya / Outbreak Alert Center"
-        live="LIVE · OUTBREAK ALERTS"
-        liveCls="bg-red-500/25 text-red-200 border border-red-400/50"
-        title="Outbreak"
-        accent="Alert Center"
-        accentCls="text-amber-300"
-        desc="Verified disease signals triaged by severity - each alert pushes straight to district command and field response teams in minutes."
-        bg="animal2"
-        overlay="linear-gradient(90deg, rgba(127,29,29,.94) 0%, rgba(127,29,29,.7) 45%, rgba(127,29,29,.3) 100%)"
-        buttons={[
-          <button key="c" className="inline-flex items-center gap-1.5 text-xs font-bold text-white bg-red-600 px-4 py-2 rounded-lg shadow hover:bg-red-500 transition"><Siren className="w-3.5 h-3.5" /> View Critical</button>,
-          <button key="f" className="inline-flex items-center gap-1.5 text-xs font-bold text-white bg-white/15 border border-white/30 px-4 py-2 rounded-lg hover:bg-white/25 transition"><Filter className="w-3.5 h-3.5" /> Filter</button>,
-        ]}
-        ring={{ box: 'bg-red-900', label: 'Active Alerts', value: '14', sub: '5 critical now', subCls: 'text-red-200' }}
-        ringNote="Triaged in the last 15 min"
-      />
+    <main className="w-full px-4 py-5 space-y-6">
+      {/* Threat Command HUD Header */}
+      <div className="relative rounded-[2rem] overflow-hidden bg-[#2a0808] border border-rose-800/50 shadow-2xl p-6 md:p-10 mb-4 fade-up group">
+        {/* Animated warning grid background */}
+        <div className="absolute inset-0 bg-[linear-gradient(rgba(244,63,94,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(244,63,94,0.05)_1px,transparent_1px)] bg-[size:30px_30px]"></div>
+        <div className="absolute top-0 left-0 right-0 h-[150%] bg-gradient-to-b from-rose-900/40 via-[#2a0808]/50 to-[#2a0808] pointer-events-none"></div>
+        <div className="absolute -left-20 -top-20 w-[400px] h-[400px] bg-red-600/20 rounded-full blur-[80px] pointer-events-none mix-blend-screen group-hover:bg-red-500/30 transition-colors duration-1000"></div>
+        <div className="absolute -right-20 bottom-0 w-[400px] h-[400px] bg-rose-500/10 rounded-full blur-[80px] pointer-events-none mix-blend-screen"></div>
+        
+        <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-red-500 to-transparent opacity-50"></div>
+        
+        <div className="relative z-10 flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
+          <div className="flex-1">
+            <div className="flex items-center gap-3 mb-4">
+              <span className="inline-flex items-center gap-1.5 bg-red-500/20 text-red-400 border border-red-500/30 text-[10px] md:text-xs font-black uppercase tracking-widest px-3 py-1.5 rounded-full backdrop-blur-md shadow-[0_0_15px_rgba(239,68,68,0.3)]">
+                <span className="w-2 h-2 rounded-full bg-red-500 animate-ping"></span>
+                ACTIVE THREAT PROTOCOL
+              </span>
+              <span className="text-[10px] uppercase tracking-[0.2em] text-red-100/50 font-bold border border-red-800/50 px-3 py-1.5 rounded-full bg-red-900/30 backdrop-blur-md">Level 4</span>
+            </div>
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-black text-white leading-tight tracking-tighter drop-shadow-lg mb-2">
+              Outbreak <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-400 to-rose-300">Command</span>
+            </h1>
+            <p className="mt-2 text-rose-100/70 text-sm md:text-base font-medium max-w-2xl leading-relaxed">
+              Real-time triaged disease signals. Critical alerts automatically push to district commanders and field response units for immediate containment.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-3 shrink-0">
+             <button className="inline-flex items-center gap-2 text-xs font-bold text-rose-100 bg-rose-900/50 border border-rose-700/50 px-5 py-3 rounded-xl hover:bg-rose-800/80 transition shadow-lg"><Filter className="w-4 h-4 text-rose-400" /> Filter Alerts</button>
+             <button className="inline-flex items-center gap-2 text-xs font-bold text-[#2a0808] bg-red-500 border border-red-400 px-5 py-3 rounded-xl hover:bg-red-400 transition shadow-[0_0_20px_rgba(239,68,68,0.4)] hover:-translate-y-0.5"><Siren className="w-4 h-4 animate-pulse" /> Dispatch Units</button>
+          </div>
+        </div>
+      </div>
 
       <KpiRow items={[
-        { icon: AlertTriangle, tag: 'CRIT', tagCls: 'bg-rose-50 text-rose-700 dark:bg-rose-500/15 dark:text-rose-400', iconCls: 'bg-rose-50 text-rose-600 dark:bg-rose-500/15 dark:text-rose-400', value: '5', valueCls: 'pulse-border', sub: 'Critical Alerts' },
-        { icon: ShieldAlert, tag: 'MOD', tagCls: 'bg-amber-50 text-amber-700 dark:bg-amber-500/15 dark:text-amber-400', iconCls: 'bg-amber-50 text-amber-600 dark:bg-amber-500/15 dark:text-amber-400', value: '6', sub: 'Moderate Alerts' },
-        { icon: Eye, tag: 'WATCH', tagCls: 'bg-sky-50 text-sky-700 dark:bg-sky-500/15 dark:text-sky-400', iconCls: 'bg-sky-50 text-sky-600 dark:bg-sky-500/15 dark:text-sky-400', value: '3', sub: 'Under Watch' },
-        { icon: Radar, tag: 'RESP', tagCls: 'bg-violet-50 text-violet-700 dark:bg-violet-500/15 dark:text-violet-400', iconCls: 'bg-violet-50 text-violet-600 dark:bg-violet-500/15 dark:text-violet-400', value: <><span className="text-2xl">&lt;2</span><span className="text-base">h</span></>, sub: 'Avg Response' },
+        { icon: AlertTriangle, tag: 'CRITICAL', tagCls: 'bg-red-50 text-red-600 dark:bg-red-500/20 dark:text-red-400 border border-red-200 dark:border-red-500/20', iconCls: 'bg-red-50 text-red-500 dark:bg-red-500/20 dark:text-red-400', value: '5', valueCls: 'text-red-600 dark:text-red-500 drop-shadow-[0_0_8px_rgba(239,68,68,0.5)]', sub: 'Active Level 4 Alerts' },
+        { icon: ShieldAlert, tag: 'MODERATE', tagCls: 'bg-orange-50 text-orange-600 dark:bg-orange-500/20 dark:text-orange-400 border border-orange-200 dark:border-orange-500/20', iconCls: 'bg-orange-50 text-orange-500 dark:bg-orange-500/20 dark:text-orange-400', value: '6', valueCls: 'text-orange-600 dark:text-orange-400', sub: 'High Risk Zones' },
+        { icon: Eye, tag: 'WATCH', tagCls: 'bg-amber-50 text-amber-600 dark:bg-amber-500/20 dark:text-amber-400 border border-amber-200 dark:border-amber-500/20', iconCls: 'bg-amber-50 text-amber-500 dark:bg-amber-500/20 dark:text-amber-400', value: '3', valueCls: 'text-amber-600 dark:text-amber-500', sub: 'Monitoring' },
+        { icon: Radar, tag: 'RESPONSE', tagCls: 'bg-sky-50 text-sky-600 dark:bg-sky-500/20 dark:text-sky-400 border border-sky-200 dark:border-sky-500/20', iconCls: 'bg-sky-50 text-sky-500 dark:bg-sky-500/20 dark:text-sky-400', value: '<2h', valueCls: 'text-sky-600 dark:text-sky-500', sub: 'Avg Dispatch Time' },
       ]} />
 
-      <section className="kpi-card overflow-hidden fade-up">
-        <div className="px-5 py-4 border-b border-white/40 dark:border-slate-700/50 flex items-center justify-between gap-3 flex-wrap">
-          <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-lg bg-rose-50 text-rose-600 dark:bg-rose-500/15 dark:text-rose-400 flex items-center justify-center"><Activity className="w-4 h-4" /></div>
-            <h2 className="text-sm font-extrabold text-slate-800 dark:text-slate-100">Alert Severity Mix</h2>
+      <section className="grid lg:grid-cols-3 gap-6">
+        <div className="lg:col-span-1 kpi-card bg-white/60 dark:bg-slate-800/40 backdrop-blur-2xl border border-white dark:border-slate-700/50 p-6 md:p-8 rounded-[2rem] shadow-[0_8px_30px_rgba(0,0,0,0.06)] fade-up flex flex-col justify-between">
+          <div>
+            <div className="flex items-center justify-between mb-8 border-b border-slate-200 dark:border-slate-700/50 pb-5">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-xl bg-rose-50 dark:bg-rose-500/10 text-rose-600 dark:text-rose-500 flex items-center justify-center shadow-[0_0_15px_rgba(244,63,94,0.15)]"><Activity className="w-5 h-5" /></div>
+                <h2 className="text-base font-black text-slate-800 dark:text-white">Threat Mix</h2>
+              </div>
+              <span className="tag bg-red-100 dark:bg-red-500/20 text-red-700 dark:text-red-400 border border-red-200 dark:border-red-500/30 px-3 py-1 font-bold shadow-sm">14 Live</span>
+            </div>
+            
+            <div className="mb-8">
+              <div className="h-4 w-full flex rounded-full overflow-hidden shadow-inner border border-white/50 dark:border-slate-700/50">
+                <div className="bg-red-500 shadow-[0_0_10px_rgba(239,68,68,0.8)] z-30" style={{ width: '36%' }}></div>
+                <div className="bg-orange-500 shadow-[0_0_10px_rgba(249,115,22,0.8)] z-20" style={{ width: '21%' }}></div>
+                <div className="bg-amber-400 shadow-[0_0_10px_rgba(251,191,36,0.8)] z-10" style={{ width: '27%' }}></div>
+                <div className="bg-slate-300 dark:bg-slate-600" style={{ width: '16%' }}></div>
+              </div>
+            </div>
           </div>
-          <span className="tag bg-rose-50 text-rose-700 dark:bg-rose-500/15 dark:text-rose-400">14 live alerts</span>
-        </div>
-        <div className="p-5">
-          <SegBar segs={[
-            { cls: 'bg-rose-500', w: '36%' }, { cls: 'bg-amber-500', w: '21%' },
-            { cls: 'bg-sky-400', w: '27%' }, { cls: 'bg-slate-300 dark:bg-slate-600', w: '16%' },
-          ]} />
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-            <LegRow dot="bg-rose-500" label="Critical" sub="5 alerts" pct="36%" pctCls="text-rose-600 dark:text-rose-400" />
-            <LegRow dot="bg-amber-500" label="High" sub="3 alerts" pct="21%" pctCls="text-amber-600 dark:text-amber-400" />
-            <LegRow dot="bg-sky-400" label="Moderate" sub="6 alerts" pct="27%" pctCls="text-sky-600 dark:text-sky-400" />
-            <LegRow dot="bg-slate-300 dark:bg-slate-600" label="Watch" sub="3 alerts" pct="16%" pctCls="text-slate-500 dark:text-slate-400" />
+          
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="bg-red-50 dark:bg-red-500/5 border border-red-100 dark:border-red-500/10 p-3 rounded-xl">
+              <div className="flex items-center gap-2 mb-1"><span className="w-2.5 h-2.5 rounded-full bg-red-500 shadow-[0_0_5px_rgba(239,68,68,0.8)]"></span><span className="text-[11px] font-bold text-slate-600 dark:text-slate-300">Critical</span></div>
+              <div className="text-xl font-black text-red-600 dark:text-red-400">36% <span className="text-[10px] text-slate-400 font-medium ml-1">5 alerts</span></div>
+            </div>
+            <div className="bg-orange-50 dark:bg-orange-500/5 border border-orange-100 dark:border-orange-500/10 p-3 rounded-xl">
+              <div className="flex items-center gap-2 mb-1"><span className="w-2.5 h-2.5 rounded-full bg-orange-500 shadow-[0_0_5px_rgba(249,115,22,0.8)]"></span><span className="text-[11px] font-bold text-slate-600 dark:text-slate-300">High</span></div>
+              <div className="text-xl font-black text-orange-600 dark:text-orange-400">21% <span className="text-[10px] text-slate-400 font-medium ml-1">3 alerts</span></div>
+            </div>
+            <div className="bg-amber-50 dark:bg-amber-500/5 border border-amber-100 dark:border-amber-500/10 p-3 rounded-xl">
+              <div className="flex items-center gap-2 mb-1"><span className="w-2.5 h-2.5 rounded-full bg-amber-400 shadow-[0_0_5px_rgba(251,191,36,0.8)]"></span><span className="text-[11px] font-bold text-slate-600 dark:text-slate-300">Moderate</span></div>
+              <div className="text-xl font-black text-amber-600 dark:text-amber-400">27% <span className="text-[10px] text-slate-400 font-medium ml-1">6 alerts</span></div>
+            </div>
+            <div className="bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700/50 p-3 rounded-xl">
+              <div className="flex items-center gap-2 mb-1"><span className="w-2.5 h-2.5 rounded-full bg-slate-400"></span><span className="text-[11px] font-bold text-slate-600 dark:text-slate-300">Watch</span></div>
+              <div className="text-xl font-black text-slate-600 dark:text-slate-400">16% <span className="text-[10px] text-slate-400 font-medium ml-1">3 alerts</span></div>
+            </div>
           </div>
         </div>
-      </section>
 
-      <section className="grid lg:grid-cols-3 gap-4">
-        <div className="kpi-card p-4 border-l-4 border-rose-500 fade-up">
-          <div className="flex justify-between items-center">
-            <div className="flex items-center gap-2"><span className="live-dot"></span><h3 className="text-xs font-extrabold text-slate-800 dark:text-slate-100">LSD-221 &#183; Malda</h3></div>
-            <span className="tag bg-rose-50 text-rose-700 dark:bg-rose-500/15 dark:text-rose-400">SEVERE</span>
+        <div className="lg:col-span-2 grid sm:grid-cols-2 gap-6">
+          {/* Critical Alert Card 1 */}
+          <div className="relative group kpi-card bg-white/70 dark:bg-slate-800/60 backdrop-blur-2xl border-l-4 border-l-red-500 border-t border-b border-r border-slate-200 dark:border-slate-700/50 p-6 rounded-2xl shadow-lg hover:shadow-2xl hover:-translate-y-1 transition-all overflow-hidden">
+            <div className="absolute top-0 right-0 w-32 h-32 bg-red-500/5 rounded-bl-full -z-10 transition-transform group-hover:scale-125"></div>
+            <div className="absolute top-4 right-4 bg-red-100 dark:bg-red-500/20 border border-red-200 dark:border-red-500/30 px-3 py-1 rounded-lg text-[9px] font-black tracking-widest text-red-600 dark:text-red-400 flex items-center gap-1.5 shadow-sm">
+               <span className="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse"></span> SEVERE
+            </div>
+            
+            <div className="flex items-center gap-3 mb-2">
+              <div className="w-10 h-10 rounded-xl bg-red-50 dark:bg-red-500/10 text-red-600 flex items-center justify-center"><AlertTriangle className="w-5 h-5" /></div>
+              <div>
+                <h3 className="text-sm font-black text-slate-900 dark:text-white uppercase tracking-wider">LSD-221</h3>
+                <p className="text-[10px] font-bold text-slate-500 flex items-center gap-1"><MapPin size={10}/> Malda District</p>
+              </div>
+            </div>
+            
+            <div className="mt-4 p-3 bg-red-50/50 dark:bg-slate-900/50 rounded-xl border border-red-100 dark:border-slate-700/50">
+              <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed font-medium">
+                <span className="font-bold text-slate-800 dark:text-white">Lumpy Skin Disease</span> outbreak. ~1,240 cattle exposed in the containment perimeter.
+              </p>
+            </div>
+            
+            <div className="mt-5 flex items-center justify-between">
+              <div className="flex items-center gap-2 text-[10px] font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-500/10 px-3 py-1.5 rounded-lg border border-emerald-100 dark:border-emerald-500/20">
+                <Syringe className="w-3.5 h-3.5" /> MVU Dispatched
+              </div>
+              <span className="text-[10px] text-slate-400 font-bold">12m ago</span>
+            </div>
           </div>
-          <p className="text-[10px] text-slate-400 mt-2">Lumpy Skin &#183; 1,240 cattle exposed &#183; ring vaccination live</p>
-          <div className="mt-3 flex items-center gap-1.5 text-[10px] font-bold text-rose-600 dark:text-rose-400"><Syringe className="w-3 h-3" /> Response dispatched</div>
-        </div>
-        <div className="kpi-card p-4 border-l-4 border-rose-500 fade-up">
-          <div className="flex justify-between items-center">
-            <div className="flex items-center gap-2"><span className="live-dot"></span><h3 className="text-xs font-extrabold text-slate-800 dark:text-slate-100">FMD-087 &#183; Howrah</h3></div>
-            <span className="tag bg-rose-50 text-rose-700 dark:bg-rose-500/15 dark:text-rose-400">SEVERE</span>
-          </div>
-          <p className="text-[10px] text-slate-400 mt-2">Foot &amp; Mouth &#183; quarantine zone active &#183; 3 farms</p>
-          <div className="mt-3 flex items-center gap-1.5 text-[10px] font-bold text-rose-600 dark:text-rose-400"><Lock className="w-3 h-3" /> Zone enforced</div>
-        </div>
-        <div className="kpi-card p-4 border-l-4 border-amber-500 fade-up">
-          <div className="flex justify-between items-center">
-            <h3 className="text-xs font-extrabold text-slate-800 dark:text-slate-100">PPR-112 &#183; Jalpaiguri</h3>
-            <span className="tag bg-amber-50 text-amber-700 dark:bg-amber-500/15 dark:text-amber-400">HIGH</span>
-          </div>
-          <p className="text-[10px] text-slate-400 mt-2">Peste des Petits Ruminants &#183; 620 sheep &#183; movement restricted</p>
-          <div className="mt-3 flex items-center gap-1.5 text-[10px] font-bold text-amber-600 dark:text-amber-400"><Shield className="w-3 h-3" /> Movement restricted</div>
-        </div>
-      </section>
 
-      <section className="kpi-card overflow-hidden fade-up">
-        <div className="px-5 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
-          <div className="flex items-center gap-2"><span className="live-dot"></span><h2 className="text-sm font-extrabold text-slate-800 dark:text-slate-100">Live Outbreak Queue</h2></div>
-          <span className="text-[10px] font-semibold text-slate-400">view-only</span>
+          {/* Critical Alert Card 2 */}
+          <div className="relative group kpi-card bg-white/70 dark:bg-slate-800/60 backdrop-blur-2xl border-l-4 border-l-red-500 border-t border-b border-r border-slate-200 dark:border-slate-700/50 p-6 rounded-2xl shadow-lg hover:shadow-2xl hover:-translate-y-1 transition-all overflow-hidden">
+            <div className="absolute top-0 right-0 w-32 h-32 bg-red-500/5 rounded-bl-full -z-10 transition-transform group-hover:scale-125"></div>
+            <div className="absolute top-4 right-4 bg-red-100 dark:bg-red-500/20 border border-red-200 dark:border-red-500/30 px-3 py-1 rounded-lg text-[9px] font-black tracking-widest text-red-600 dark:text-red-400 flex items-center gap-1.5 shadow-sm">
+               <span className="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse"></span> SEVERE
+            </div>
+            
+            <div className="flex items-center gap-3 mb-2">
+              <div className="w-10 h-10 rounded-xl bg-red-50 dark:bg-red-500/10 text-red-600 flex items-center justify-center"><AlertTriangle className="w-5 h-5" /></div>
+              <div>
+                <h3 className="text-sm font-black text-slate-900 dark:text-white uppercase tracking-wider">FMD-087</h3>
+                <p className="text-[10px] font-bold text-slate-500 flex items-center gap-1"><MapPin size={10}/> Howrah District</p>
+              </div>
+            </div>
+            
+            <div className="mt-4 p-3 bg-red-50/50 dark:bg-slate-900/50 rounded-xl border border-red-100 dark:border-slate-700/50">
+              <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed font-medium">
+                <span className="font-bold text-slate-800 dark:text-white">Foot & Mouth Disease</span> cluster. 3 adjacent farms quarantined instantly.
+              </p>
+            </div>
+            
+            <div className="mt-5 flex items-center justify-between">
+              <div className="flex items-center gap-2 text-[10px] font-bold text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-500/10 px-3 py-1.5 rounded-lg border border-rose-100 dark:border-rose-500/20">
+                <Lock className="w-3.5 h-3.5" /> Zone Enforced
+              </div>
+              <span className="text-[10px] text-slate-400 font-bold">25m ago</span>
+            </div>
+          </div>
+          
+          {/* High Alert Card 3 */}
+          <div className="relative group kpi-card bg-white/70 dark:bg-slate-800/60 backdrop-blur-2xl border-l-4 border-l-orange-500 border-t border-b border-r border-slate-200 dark:border-slate-700/50 p-6 rounded-2xl shadow-lg hover:shadow-2xl hover:-translate-y-1 transition-all overflow-hidden sm:col-span-2">
+            <div className="absolute top-0 right-0 w-48 h-48 bg-orange-500/5 rounded-bl-full -z-10 transition-transform group-hover:scale-125"></div>
+            <div className="absolute top-4 right-4 bg-orange-100 dark:bg-orange-500/20 border border-orange-200 dark:border-orange-500/30 px-3 py-1 rounded-lg text-[9px] font-black tracking-widest text-orange-600 dark:text-orange-400 flex items-center gap-1.5 shadow-sm">
+               HIGH RISK
+            </div>
+            
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div className="flex items-center gap-4">
+                <div className="w-12 h-12 rounded-2xl bg-orange-50 dark:bg-orange-500/10 text-orange-600 flex items-center justify-center"><Flame className="w-6 h-6" /></div>
+                <div>
+                  <h3 className="text-sm font-black text-slate-900 dark:text-white uppercase tracking-wider">PPR-112</h3>
+                  <p className="text-[10px] font-bold text-slate-500 flex items-center gap-1"><MapPin size={10}/> Jalpaiguri District</p>
+                </div>
+              </div>
+              <div className="flex-1 md:ml-8 p-3 bg-orange-50/50 dark:bg-slate-900/50 rounded-xl border border-orange-100 dark:border-slate-700/50">
+                <p className="text-xs text-slate-600 dark:text-slate-300 font-medium">
+                  Suspected Peste des Petits Ruminants in sheep flock. Surveillance grid active.
+                </p>
+              </div>
+              <div className="flex flex-row md:flex-col items-center md:items-end justify-between md:justify-center gap-2">
+                 <button className="text-[10px] font-bold text-white bg-orange-500 px-4 py-2 rounded-lg hover:bg-orange-600 transition shadow-sm hover:shadow">View Details</button>
+                 <span className="text-[10px] text-slate-400 font-bold">1h ago</span>
+              </div>
+            </div>
+          </div>
+          
         </div>
-        <Table head={['Alert', 'Disease', 'District', 'Severity', 'Status']} rows={[
-          [tag('LSD-221', 'text-slate-700 dark:text-slate-200'), { v: 'Lumpy Skin' }, { v: 'Malda' }, tag('Severe', 'bg-rose-50 text-rose-700 dark:bg-rose-500/15 dark:text-rose-400'), tag(<><span className="live-dot"></span> Responding</>, 'bg-rose-50 text-rose-700 dark:bg-rose-500/15 dark:text-rose-400')],
-          [tag('FMD-087', 'text-slate-700 dark:text-slate-200'), { v: 'Foot & Mouth' }, { v: 'Howrah' }, tag('Severe', 'bg-rose-50 text-rose-700 dark:bg-rose-500/15 dark:text-rose-400'), tag(<><span className="live-dot"></span> Dispatch</>, 'bg-amber-50 text-amber-700 dark:bg-amber-500/15 dark:text-amber-400')],
-          [tag('PPR-112', 'text-slate-700 dark:text-slate-200'), { v: 'PPR' }, { v: 'Jalpaiguri' }, tag('High', 'bg-amber-50 text-amber-700 dark:bg-amber-500/15 dark:text-amber-400'), { v: 'Verifying' }],
-          [tag('Anthrax-03', 'text-slate-700 dark:text-slate-200'), { v: 'Anthrax' }, { v: 'Bankura' }, tag('Watch', 'bg-sky-50 text-sky-700 dark:bg-sky-500/15 dark:text-sky-400'), { v: 'Monitoring' }],
-        ]} />
-      </section>
-
-      <Foot text="Outbreak Alert Center" />
-      <section className="grid md:grid-cols-3 gap-4">
-        <PhotoChip src="cow" tag="LSD · Malda" tagCls="bg-rose-500/90 text-white" title="Containment in Field" sub="14 animals examined · NIVEDI feed" />
-        <PhotoChip src="goat" tag="Quarantine · Howrah" tagCls="bg-amber-500/90 text-white" title="Buffer Zone Patrols" sub="5km radius enforced · docs verified" />
-        <PhotoChip src="pig" tag="Vector · Jalpaiguri" tagCls="bg-sky-500/90 text-white" title="Fly Control Grid" sub="8 traps per sq km · weekly larvicide" />
       </section>
     </main>
   )
 }
-
-/* ------------------------------------------------------------------ */
-/* MVU & RRT Rapid Dispatch                                           */
-/* ------------------------------------------------------------------ */
-
 function PaneMvu() {
   return (
     <main className="w-full px-4 py-5 space-y-5">
