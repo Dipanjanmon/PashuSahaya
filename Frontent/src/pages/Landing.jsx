@@ -1,876 +1,988 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ArrowRight, Activity, MapPin, Search } from 'lucide-react';
 
 export default function Landing() {
   const navigate = useNavigate();
-
   return (
-    <div className="bg-surface font-body-md text-on-surface antialiased">
-      <header className="w-full z-50 bg-surface-container-lowest">
-        <div className="bg-primary text-on-primary py-1 px-4 lg:px-margin">
-          <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2 font-label-sm text-label-sm">
-            <div className="flex items-center gap-space-sm">
-              <span className="font-medium opacity-90">भारत सरकार | Government of India</span>
-              <span className="opacity-40">•</span>
-              <span className="opacity-80">पशुपालन एवं पशु चिकित्सा सहायता नेटवर्क</span>
-            </div>
-            <div className="flex items-center gap-space-md opacity-90">
-              <a className="hover:underline" href="#main-content">Skip to Main Content</a>
-              <span className="opacity-40">|</span>
-              <div className="flex items-center gap-1">
-                <span>Text Size:</span>
-                <button className="px-1 hover:text-secondary-fixed">A-</button>
-                <button className="px-1 font-bold hover:text-secondary-fixed">A</button>
-                <button className="px-1 hover:text-secondary-fixed">A+</button>
+    <div className="bg-surface font-body-md text-on-surface antialiased overflow-x-hidden">
+      {/* Header mapping to use navigate('/login') */}
+      <div onClick={() => navigate('/login')} className="cursor-pointer">
+        {/* Put actual code here, but we will inject the whole body */}
+      </div>
+      
+{/*  ========================================================  */}
+{/*  1. SOVEREIGN TOP MASTHEAD & LIVE BROADCAST TICKER         */}
+{/*  ========================================================  */}
+<header className="w-full bg-[#0E3823] text-[#E8EFEA] border-b border-[#14452F]">
+<div className="max-w-[1360px] mx-auto px-margin-sm md:px-margin-lg h-9 flex items-center justify-between text-[11px] tracking-wide font-medium">
+<div className="flex items-center space-x-3">
+{/*  National Emblem Representation  */}
+<span className="inline-flex items-center gap-1 font-bold text-white tracking-wider">
+<span className="material-symbols-outlined text-[16px] text-amber-300">account_balance</span>
+          भारत सरकार | GOVERNMENT OF INDIA
+        </span>
+<span className="hidden md:inline text-white/40">|</span>
+<span className="hidden md:inline text-white/80">Department of Animal Husbandry &amp; Dairying (DAHD)</span>
+</div>
+<div className="flex items-center space-x-4">
+<span className="inline-flex items-center gap-1 text-white font-bold bg-[#DC2626] px-2 py-0.5 rounded text-[10px] tracking-wider uppercase animate-pulse">
+<span className="material-symbols-outlined text-[12px]">support_agent</span>
+          24x7 Emergency: 1962 (Toll-Free)
+        </span>
+<div className="hidden sm:flex items-center space-x-2 text-white/70 border-l border-white/20 pl-3">
+<button className="hover:text-white transition-colors" title="Decrease font">A-</button>
+<button className="hover:text-white font-bold transition-colors" title="Standard font">A</button>
+<button className="hover:text-white transition-colors" title="Increase font">A+</button>
+</div>
+</div>
+</div>
+</header>
+{/*  Live Telemetry Broadcast Ribbon  */}
+<div className="w-full bg-[#FEF3C7] border-b border-[#B45309]/30 text-[#92400E] px-margin-sm md:px-margin-lg py-1.5 flex items-center justify-between overflow-hidden shadow-sm">
+<div className="max-w-[1360px] mx-auto w-full flex items-center gap-3">
+<span className="flex-shrink-0 inline-flex items-center gap-1.5 bg-[#B45309] text-white px-2 py-0.5 rounded-sm font-bold text-[10px] uppercase tracking-wider">
+<span className="w-1.5 h-1.5 rounded-full bg-amber-300 animate-ping"></span>
+        National Ticker
+      </span>
+<div className="overflow-x-auto whitespace-nowrap text-[12px] font-medium tracking-tight text-[#78350F]">
+<span>Real-time Field Alert: 1,842 Mobile Veterinary Units active across 28 States &amp; 8 UTs • Recent rescue operation in Mathura Gaushala successfully resolved • Heatwave protocol advisories issued for Northern plains • 1962 Rapid Response teams deployed on Yamuna Expressway</span>
+</div>
+</div>
+</div>
+{/*  ========================================================  */}
+{/*  2. TOP NAV BAR (SHARED COMPONENT EXECUTION)               */}
+{/*  ========================================================  */}
+<nav className="sticky top-0 z-50 bg-surface dark:bg-surface-container-highest border-b border-outline-variant dark:border-outline shadow-sm backdrop-blur-md">
+<div className="w-full max-w-[1360px] mx-auto px-margin-lg flex items-center justify-between py-3">
+{/*  Brand Logo Anchor  */}
+<a className="flex items-center gap-3 group" href="#">
+<div className="w-10 h-10 rounded bg-primary-container text-white flex items-center justify-center font-bold shadow-sm">
+<span className="material-symbols-outlined text-[24px]">vital_signs</span>
+</div>
+<div className="flex flex-col">
+<span className="text-title-lg font-title-lg text-primary dark:text-primary-fixed tracking-tight font-extrabold flex items-center gap-1">
+            PashuSahay | पशुसहाय
+          </span>
+<span className="text-[11px] font-label-sm text-outline tracking-wider font-semibold">
+            राष्ट्रीय पशु कल्याण एवं त्वरित आपातकालीन सेवा
+          </span>
+</div>
+</a>
+{/*  Primary Navigation Links (Web Anchor)  */}
+<div className="hidden lg:flex items-center space-x-7">
+<a className="text-primary dark:text-primary-fixed border-b-2 border-primary dark:border-primary-fixed pb-1 font-label-md text-label-md" href="#services">
+          Citizen Services
+        </a>
+<a className="text-on-surface-variant dark:text-outline hover:text-primary dark:hover:text-primary-fixed pb-1 font-label-md text-label-md transition-colors" href="#telemetry">
+          Telemetry
+        </a>
+<a className="text-on-surface-variant dark:text-outline hover:text-primary dark:hover:text-primary-fixed pb-1 font-label-md text-label-md transition-colors" href="#sanctuaries">
+          Sanctuaries
+        </a>
+<a className="text-on-surface-variant dark:text-outline hover:text-primary dark:hover:text-primary-fixed pb-1 font-label-md text-label-md transition-colors" href="#directory">
+          Ambulance Directory
+        </a>
+</div>
+{/*  Trailing Actions & Emergency Trigger  */}
+<div className="flex items-center space-x-3">
+<button className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-outline-variant text-[12px] font-semibold text-on-surface hover:bg-surface-container-high transition-colors">
+<span className="material-symbols-outlined text-[16px] text-primary">translate</span>
+          English / हिन्दी
+        </button>
+<a className="inline-flex items-center gap-2 bg-[#DC2626] hover:bg-[#B91C1C] text-white px-4 py-2 rounded font-bold text-label-md shadow-sm transition-all duration-150 ease-in-out active:scale-95" href="tel:1962">
+<span className="material-symbols-outlined text-[18px]">call</span>
+<span>Report Emergency 1962</span>
+</a>
+{/*  Profile Avatar representation from JSON  */}
+<div className="hidden md:flex items-center gap-2 border-l border-outline-variant pl-3">
+<div className="w-8 h-8 rounded-full bg-surface-container-highest border border-outline flex items-center justify-center text-primary" title="State Veterinary Officer Profile Avatar">
+<span className="material-symbols-outlined text-[20px]">badge</span>
+</div>
+</div>
+</div>
+</div>
+</nav>
+{/*  ========================================================  */}
+{/*  3. HERO SECTION WITH INTEGRATED CRITICAL SOS TRIGGER      */}
+{/*  ========================================================  */}
+<section className="relative bg-[#FAF9F5] border-b border-outline-variant/60 pt-10 pb-16 overflow-hidden">
+{/*  Subtle Architectural Background Grid  */}
+<div className="absolute inset-0 opacity-[0.03] pointer-events-none bg-[radial-gradient(#14452F_1px,transparent_1px)] [background-size:16px_16px]"></div>
+<div className="max-w-[1360px] mx-auto px-margin-sm md:px-margin-lg relative">
+<div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+{/*  Left Hero Copy  */}
+<div className="lg:col-span-7 flex flex-col justify-center pt-2">
+{/*  Sovereign Stamp Chip  */}
+<div className="inline-flex items-center gap-2 bg-[#E8EFEA] border border-[#14452F] text-[#0E3823] px-3 py-1 rounded-sm w-fit mb-5">
+<span className="material-symbols-outlined text-[16px] text-[#14452F]">verified</span>
+<span className="font-label-sm text-label-sm tracking-widest uppercase">
+              Unified National Animal Rescue &amp; Veterinary Grid
+            </span>
+</div>
+<h1 className="font-display-hero text-[34px] sm:text-display-hero text-[#0E3823] leading-tight mb-4 tracking-tight">
+            Immediate Care. Dignified Welfare. Real-Time Emergency Response for Every Living Being.
+          </h1>
+<p className="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mb-8 leading-relaxed">
+            India's unified civic infrastructure connecting distressed livestock, domestic companions, and community animals with 1,800+ mobile veterinary units, accredited state shelters, and rapid response veterinary officers.
+          </p>
+{/*  CTAs  */}
+<div className="flex flex-wrap items-center gap-4 mb-10">
+<a className="inline-flex items-center gap-2.5 bg-[#DC2626] hover:bg-[#B91C1C] text-white px-5 py-3 rounded-lg font-bold text-label-lg shadow-md transition-all active:scale-95" href="#quick-report">
+<span className="relative flex h-3 w-3">
+<span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
+<span className="relative inline-flex rounded-full h-3 w-3 bg-white"></span>
+</span>
+<span>File Immediate Emergency SOS (1962)</span>
+</a>
+<a className="inline-flex items-center gap-2 bg-[#14452F] hover:bg-[#0E3823] text-white px-5 py-3 rounded-lg font-bold text-label-lg transition-all border border-[#0E3823] shadow-sm" href="#services">
+<span className="material-symbols-outlined text-[20px]">grid_view</span>
+<span>Explore Citizen Portal</span>
+</a>
+<a className="inline-flex items-center gap-2 bg-[#F4F3EE] hover:bg-[#FEF3C7] text-[#B45309] border border-[#B45309] px-4 py-3 rounded-lg font-bold text-label-md transition-all" href="#volunteer">
+<span className="material-symbols-outlined text-[18px]">medical_services</span>
+<span>Register as Veterinarian / Volunteer</span>
+</a>
+</div>
+{/*  Hero Telemetry Metric Tiles Grid  */}
+<div className="grid grid-cols-2 sm:grid-cols-4 gap-3 border-t border-outline-variant/70 pt-6">
+<div className="bg-[#FFFFFF] border border-[#DCD9D0] p-3 rounded shadow-sm">
+<div className="font-label-sm text-label-sm text-[#4E5D58] uppercase">Rescues This Month</div>
+<div className="text-headline-md font-headline-md text-[#0E3823] mt-1 font-bold">18,420+</div>
+<div className="text-[11px] text-green-700 font-semibold flex items-center gap-0.5 mt-0.5">
+<span className="material-symbols-outlined text-[14px]">trending_up</span> +14.2% verified
               </div>
-              <span className="opacity-40">|</span>
-              <div className="flex items-center gap-1">
-                <button className="hover:underline">हिन्दी</button>
-                <span>/</span>
-                <button className="font-bold underline">English</button>
-              </div>
-              <span className="opacity-40">|</span>
-              <a className="hover:underline" data-path="accessibility" href="#">Accessibility</a>
-              <span className="opacity-40">|</span>
-              <a className="hover:underline" data-path="sitemap" href="#">Sitemap</a>
-              <span className="opacity-40">|</span>
-              <a className="hover:underline" data-path="helpdesk" href="#">Helpdesk</a>
-            </div>
+</div>
+<div className="bg-[#FFFFFF] border border-[#DCD9D0] p-3 rounded shadow-sm">
+<div className="font-label-sm text-label-sm text-[#4E5D58] uppercase">Active MVUs</div>
+<div className="text-headline-md font-headline-md text-[#0E3823] mt-1 font-bold">1,842</div>
+<div className="text-[11px] text-[#4E5D58] mt-0.5">28 States &amp; 8 UTs</div>
+</div>
+<div className="bg-[#FFFFFF] border border-[#DCD9D0] p-3 rounded shadow-sm">
+<div className="font-label-sm text-label-sm text-[#4E5D58] uppercase">Verified Gaushalas</div>
+<div className="text-headline-md font-headline-md text-[#0E3823] mt-1 font-bold">3,450+</div>
+<div className="text-[11px] text-[#B45309] font-semibold mt-0.5">AWBI Inspected</div>
+</div>
+<div className="bg-[#FFFFFF] border border-[#DCD9D0] p-3 rounded shadow-sm">
+<div className="font-label-sm text-label-sm text-[#4E5D58] uppercase">Avg Response Time</div>
+<div className="text-headline-md font-headline-md text-[#DC2626] mt-1 font-bold">&lt; 24 min</div>
+<div className="text-[11px] text-[#4E5D58] mt-0.5">Rural &amp; District grid</div>
+</div>
+</div>
+</div>
+{/*  Right Quick Action: Urgent Emergency Report Card  */}
+<div className="lg:col-span-5 bg-white border border-[#C5C1B6] rounded-xl shadow-[0_2px_12px_-2px_rgba(20,69,47,0.12)] overflow-hidden" id="quick-report">
+{/*  Card Header Alert Strip  */}
+<div className="bg-[#DC2626] text-white px-5 py-3 flex items-center justify-between">
+<div className="flex items-center gap-2">
+<span className="material-symbols-outlined text-[22px]">emergency</span>
+<span className="font-bold text-label-lg tracking-wide uppercase">Report Animal in Distress</span>
+</div>
+<span className="text-[11px] bg-white/20 px-2 py-0.5 rounded font-mono font-bold">त्वरित आपातकालीन</span>
+</div>
+<form className="p-5 sm:p-6 space-y-4" onsubmit="event.preventDefault(); alert('Emergency distress beacon registered with central 1962 dispatch. Case token generated.');">
+{/*  Animal Classification  */}
+<div>
+<label className="block text-label-md font-label-md text-on-surface mb-1.5 font-bold">
+                Animal Species / Category <span className="text-error">*</span>
+</label>
+<div className="grid grid-cols-3 gap-2">
+<label className="border border-outline-variant rounded p-2 text-center cursor-pointer hover:border-primary has-[:checked]:border-primary has-[:checked]:bg-[#E8EFEA] transition-colors">
+<input checked="" className="sr-only" name="animal_type" type="radio" value="bovine"/>
+<span className="material-symbols-outlined text-[20px] block text-primary mx-auto mb-0.5">pets</span>
+<span className="text-[11px] font-bold text-on-surface block">Cattle / Bovine</span>
+</label>
+<label className="border border-outline-variant rounded p-2 text-center cursor-pointer hover:border-primary has-[:checked]:border-primary has-[:checked]:bg-[#E8EFEA] transition-colors">
+<input className="sr-only" name="animal_type" type="radio" value="canine"/>
+<span className="material-symbols-outlined text-[20px] block text-primary mx-auto mb-0.5">sound_detection_dog_barking</span>
+<span className="text-[11px] font-bold text-on-surface block">Canine / Dog</span>
+</label>
+<label className="border border-outline-variant rounded p-2 text-center cursor-pointer hover:border-primary has-[:checked]:border-primary has-[:checked]:bg-[#E8EFEA] transition-colors">
+<input className="sr-only" name="animal_type" type="radio" value="wildlife"/>
+<span className="material-symbols-outlined text-[20px] block text-primary mx-auto mb-0.5">raven</span>
+<span className="text-[11px] font-bold text-on-surface block">Equine / Aviary</span>
+</label>
+</div>
+</div>
+{/*  Severity Priority Matrix  */}
+<div>
+<label className="block text-label-md font-label-md text-on-surface mb-1.5 font-bold">
+                Triage Severity Level <span className="text-error">*</span>
+</label>
+<select className="w-full h-11 rounded border border-[#DCD9D0] bg-[#FFFFFF] px-3 text-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-[#14452F]">
+<option value="critical">🔴 Critical Trauma / Vehicular Hit (Immediate Dispatch)</option>
+<option value="abandoned">🟠 Abandoned / Sick Calf or Litter</option>
+<option value="trapped">🟡 Trapped in Well / Drain / Barbed Wire</option>
+<option value="epidemic">🟣 Suspected Outbreak / Lumpy Skin / Rabies</option>
+</select>
+</div>
+{/*  Location Coordinates  */}
+<div>
+<div className="flex items-center justify-between mb-1.5">
+<label className="text-label-md font-label-md text-on-surface font-bold">
+                  Exact Location / Milestone Landmark <span className="text-error">*</span>
+</label>
+<button className="text-[11px] text-[#14452F] hover:underline font-bold inline-flex items-center gap-1" type="button">
+<span className="material-symbols-outlined text-[14px]">my_location</span>
+                  Auto-Detect GPS
+                </button>
+</div>
+<div className="relative">
+<input className="w-full h-11 rounded border border-[#DCD9D0] bg-[#FFFFFF] pl-3 pr-10 text-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-[#14452F]" placeholder="e.g., NH-48 Km 142 near Toll Plaza, Jaipur" required="" type="text"/>
+<span className="material-symbols-outlined text-[18px] text-outline absolute right-3 top-3">pin_drop</span>
+</div>
+</div>
+{/*  Caller Phone & Evidence Upload  */}
+<div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+<div>
+<label className="block text-label-md font-label-md text-on-surface mb-1 font-bold">Citizen Phone <span className="text-error">*</span></label>
+<input className="w-full h-11 rounded border border-[#DCD9D0] bg-[#FFFFFF] px-3 text-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-[#14452F]" placeholder="+91 98765 43210" required="" type="tel"/>
+</div>
+<div>
+<label className="block text-label-md font-label-md text-on-surface mb-1 font-bold">Photo Proof (Optional)</label>
+<label className="w-full h-11 border border-dashed border-[#DCD9D0] rounded bg-[#FAF9F5] flex items-center justify-center gap-2 text-[12px] text-outline cursor-pointer hover:bg-white hover:border-primary transition-colors">
+<span className="material-symbols-outlined text-[18px] text-[#14452F]">add_a_photo</span>
+<span>Attach Snapshot</span>
+<input accept="image/*" className="sr-only" type="file"/>
+</label>
+</div>
+</div>
+<div className="bg-[#FEF3C7] border border-[#B45309]/30 p-2.5 rounded text-[11px] text-[#78350F] flex items-start gap-2">
+<span className="material-symbols-outlined text-[16px] text-[#B45309] shrink-0 mt-0.5">info</span>
+<span>Submissions transmit instantaneous SMS telemetry to the nearest district Mobile Veterinary Unit (MVU) and state control room.</span>
+</div>
+{/*  Submit SOS Dispatch  */}
+<button className="w-full h-12 bg-[#14452F] hover:bg-[#0E3823] text-white rounded font-bold text-label-lg flex items-center justify-center gap-2 shadow transition-all duration-150 active:scale-98" type="submit">
+<span className="material-symbols-outlined text-[20px] text-amber-300">send_and_archive</span>
+<span>Transmit 1962 SOS Dispatch</span>
+</button>
+</form>
+</div>
+</div>
+</div>
+</section>
+{/*  ========================================================  */}
+{/*  4. CITIZEN SERVICES PORTAL                                */}
+{/*  ========================================================  */}
+<section className="py-16 bg-white border-b border-outline-variant/60" id="services">
+<div className="max-w-[1360px] mx-auto px-margin-sm md:px-margin-lg">
+{/*  Section Title Header  */}
+<div className="flex flex-col md:flex-row md:items-end justify-between mb-10 pb-4 border-b border-outline-variant">
+<div>
+<div className="text-label-sm font-label-sm text-[#B45309] uppercase tracking-wider font-bold mb-1">Direct Citizen Engagement</div>
+<h2 className="text-headline-lg font-headline-lg text-[#0E3823]">Integrated Animal Welfare Public Services</h2>
+</div>
+<p className="text-body-md text-on-surface-variant max-w-md mt-2 md:mt-0">
+          Government-backed door-to-door livestock healthcare, ethical birth control campaigns, and official statutory cruelty reporting mechanisms.
+        </p>
+</div>
+{/*  4 Core Service Cards (Bento Style Matrix)  */}
+<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+{/*  Service 1: Mobile Clinic MVU  */}
+<div className="bg-[#FAF9F5] border border-[#DCD9D0] rounded-lg p-5 flex flex-col justify-between hover:border-[#14452F] transition-all group hover:shadow-sm">
+<div>
+<div className="w-12 h-12 rounded bg-[#E8EFEA] text-[#14452F] flex items-center justify-center mb-4 group-hover:bg-[#14452F] group-hover:text-white transition-colors">
+<span className="material-symbols-outlined text-[28px]">airport_shuttle</span>
+</div>
+<span className="inline-block bg-[#E8EFEA] text-[#0E3823] text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded mb-2">Doorstep Rural Unit</span>
+<h3 className="text-title-lg font-title-lg text-[#0E3823] font-bold mb-2">Mobile Veterinary Clinic (MVU)</h3>
+<p className="text-body-sm text-on-surface-variant mb-4">
+              Schedule doorstep clinical diagnosis, artificial insemination, and routine vaccinations for bovine and caprine herds in panchayat zones.
+            </p>
+</div>
+<a className="inline-flex items-center gap-1.5 text-label-md font-label-md text-[#14452F] font-bold hover:underline" href="#">
+<span>Book Clinic Visit</span>
+<span className="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</div>
+{/*  Service 2: ABC & Anti-Rabies  */}
+<div className="bg-[#FAF9F5] border border-[#DCD9D0] rounded-lg p-5 flex flex-col justify-between hover:border-[#14452F] transition-all group hover:shadow-sm">
+<div>
+<div className="w-12 h-12 rounded bg-[#FEF3C7] text-[#B45309] flex items-center justify-center mb-4 group-hover:bg-[#B45309] group-hover:text-white transition-colors">
+<span className="material-symbols-outlined text-[28px]">vaccines</span>
+</div>
+<span className="inline-block bg-[#FEF3C7] text-[#B45309] text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded mb-2">AWBI Regulated</span>
+<h3 className="text-title-lg font-title-lg text-[#0E3823] font-bold mb-2">Animal Birth Control &amp; Rabies</h3>
+<p className="text-body-sm text-on-surface-variant mb-4">
+              Real-time schedule of municipal sterilization and anti-rabies vaccination (ARV) drives for neighborhood community dogs and cats.
+            </p>
+</div>
+<a className="inline-flex items-center gap-1.5 text-label-md font-label-md text-[#14452F] font-bold hover:underline" href="#">
+<span>View Local Ward Schedule</span>
+<span className="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</div>
+{/*  Service 3: INAPH / Bharat Pashudhan  */}
+<div className="bg-[#FAF9F5] border border-[#DCD9D0] rounded-lg p-5 flex flex-col justify-between hover:border-[#14452F] transition-all group hover:shadow-sm">
+<div>
+<div className="w-12 h-12 rounded bg-[#E8EFEA] text-[#14452F] flex items-center justify-center mb-4 group-hover:bg-[#14452F] group-hover:text-white transition-colors">
+<span className="material-symbols-outlined text-[28px]">qr_code_2</span>
+</div>
+<span className="inline-block bg-[#E8EFEA] text-[#0E3823] text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded mb-2">UID Registry</span>
+<h3 className="text-title-lg font-title-lg text-[#0E3823] font-bold mb-2">INAPH Ear-Tag Verification</h3>
+<p className="text-body-sm text-on-surface-variant mb-4">
+              Access the Bharat Pashudhan national database. Validate 12-digit RFID/Barcoded bovine ear tags and download animal health passports.
+            </p>
+</div>
+<a className="inline-flex items-center gap-1.5 text-label-md font-label-md text-[#14452F] font-bold hover:underline" href="#">
+<span>Verify 12-Digit Pashu Tag</span>
+<span className="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</div>
+{/*  Service 4: PCA Act Cruelty Grievance  */}
+<div className="bg-[#FAF9F5] border border-[#DCD9D0] rounded-lg p-5 flex flex-col justify-between hover:border-[#14452F] transition-all group hover:shadow-sm">
+<div>
+<div className="w-12 h-12 rounded bg-[#FFDAD6] text-[#BA1A1A] flex items-center justify-center mb-4 group-hover:bg-[#BA1A1A] group-hover:text-white transition-colors">
+<span className="material-symbols-outlined text-[28px]">gavel</span>
+</div>
+<span className="inline-block bg-[#FFDAD6] text-[#BA1A1A] text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded mb-2">Statutory Legal Grievance</span>
+<h3 className="text-title-lg font-title-lg text-[#0E3823] font-bold mb-2">Cruelty &amp; Illegal Transport</h3>
+<p className="text-body-sm text-on-surface-variant mb-4">
+              Direct police &amp; SPCA escalation under Section 11 of the Prevention of Cruelty to Animals (PCA) Act 1960. Track FIR registrations.
+            </p>
+</div>
+<a className="inline-flex items-center gap-1.5 text-label-md font-label-md text-[#BA1A1A] font-bold hover:underline" href="#">
+<span>File Legal Grievance</span>
+<span className="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+</section>
+{/*  ========================================================  */}
+{/*  5. REAL-TIME FIELD TELEMETRY & SPATIAL GIS GRID           */}
+{/*  ========================================================  */}
+<section className="py-16 bg-[#F5F4EE] border-b border-outline-variant/60" id="telemetry">
+<div className="max-w-[1360px] mx-auto px-margin-sm md:px-margin-lg">
+<div className="flex flex-col md:flex-row md:items-center justify-between mb-8">
+<div>
+<div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#14452F] bg-[#E8EFEA] px-2.5 py-0.5 rounded mb-1">
+<span className="w-2 h-2 rounded-full bg-green-600 animate-ping"></span>
+            GIS Geospatial Surveillance Stream
           </div>
+<h2 className="text-headline-lg font-headline-lg text-[#0E3823]">National Dispatch Fleet &amp; Bed Availability Map</h2>
+</div>
+{/*  Filter Controls by State / Division  */}
+<div className="mt-4 md:mt-0 flex items-center gap-2">
+<label className="text-label-md font-label-md text-on-surface font-semibold">State Division:</label>
+<select className="h-10 rounded border border-[#C5C1B6] bg-white px-3 text-body-sm font-semibold text-[#0E3823] focus:ring-2 focus:ring-[#14452F] focus:outline-none">
+<option>All India Sovereign View</option>
+<option>Uttar Pradesh (Western &amp; Awadh)</option>
+<option>Rajasthan (Marwar &amp; Shekhawati)</option>
+<option>Gujarat (Saurashtra Grid)</option>
+<option>Punjab &amp; Haryana Belt</option>
+<option>Karnataka &amp; Deccan South</option>
+</select>
+</div>
+</div>
+{/*  Telemetry Dashboard Container  */}
+<div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+{/*  GIS Map Interactive Simulation Frame  */}
+<div className="lg:col-span-8 bg-white border border-[#DCD9D0] rounded-xl p-4 shadow-sm flex flex-col justify-between">
+<div className="flex items-center justify-between pb-3 border-b border-outline-variant">
+<div className="flex items-center gap-2">
+<span className="material-symbols-outlined text-[20px] text-[#14452F]">map</span>
+<span className="font-bold text-title-md text-[#0E3823]">Active Mobile Veterinary Ambulances (GPS Mesh)</span>
+</div>
+<div className="flex items-center gap-3 text-[12px]">
+<span className="inline-flex items-center gap-1"><span className="w-2.5 h-2.5 rounded-full bg-green-600"></span> Dispatched (MVU)</span>
+<span className="inline-flex items-center gap-1"><span className="w-2.5 h-2.5 rounded-full bg-amber-500"></span> Triage Hub</span>
+<span className="inline-flex items-center gap-1"><span className="w-2.5 h-2.5 rounded-full bg-red-600"></span> Code Red Incident</span>
+</div>
+</div>
+{/*  Stylized Tactical Map Graphic Simulation  */}
+<div className="relative w-full h-[360px] bg-[#E9E8E3] rounded-lg mt-3 overflow-hidden border border-[#DCD9D0] flex items-center justify-center">
+{/*  Simulated Map Topology Lines  */}
+<div className="absolute inset-0 opacity-20 bg-[linear-gradient(to_right,#808080_1px,transparent_1px),linear-gradient(to_bottom,#808080_1px,transparent_1px)] bg-[size:40px_40px]"></div>
+<div className="text-center p-6 z-10 bg-white/90 backdrop-blur-sm border border-[#C5C1B6] rounded-lg max-w-md shadow">
+<span className="material-symbols-outlined text-[32px] text-[#14452F] mb-1">satellite_alt</span>
+<h4 className="font-bold text-title-md text-[#0E3823]">Active Spatial Fleet Overlay</h4>
+<p className="text-[12px] text-on-surface-variant mt-1 mb-3">
+                Tracking 1,842 GPS transponders in real-time across national highway corridors and district veterinary hospital radii.
+              </p>
+<div className="flex justify-center gap-3">
+<span className="bg-[#DCFCE7] text-[#15803D] font-bold text-[11px] px-2.5 py-1 rounded">1,735 Active In-Service</span>
+<span className="bg-[#FEF3C7] text-[#B45309] font-bold text-[11px] px-2.5 py-1 rounded">107 Maintenance Reserve</span>
+</div>
+</div>
+{/*  Simulated Pulsing Dispatch Nodes  */}
+<div className="absolute top-12 left-16 flex flex-col items-center">
+<span className="w-3.5 h-3.5 bg-green-600 rounded-full border-2 border-white shadow-md animate-ping"></span>
+<span className="text-[10px] font-bold bg-[#0E3823] text-white px-1.5 py-0.5 rounded shadow mt-1">MVU-DL-04</span>
+</div>
+<div className="absolute bottom-20 left-48 flex flex-col items-center">
+<span className="w-3.5 h-3.5 bg-amber-500 rounded-full border-2 border-white shadow-md"></span>
+<span className="text-[10px] font-bold bg-[#B45309] text-white px-1.5 py-0.5 rounded shadow mt-1">Hub: Jaipur-West</span>
+</div>
+<div className="absolute top-28 right-32 flex flex-col items-center">
+<span className="w-3.5 h-3.5 bg-red-600 rounded-full border-2 border-white shadow-md animate-pulse"></span>
+<span className="text-[10px] font-bold bg-red-700 text-white px-1.5 py-0.5 rounded shadow mt-1">SOS #8841</span>
+</div>
+<div className="absolute bottom-16 right-20 flex flex-col items-center">
+<span className="w-3.5 h-3.5 bg-green-600 rounded-full border-2 border-white shadow-md"></span>
+<span className="text-[10px] font-bold bg-[#0E3823] text-white px-1.5 py-0.5 rounded shadow mt-1">MVU-UP-19</span>
+</div>
+</div>
+{/*  Bottom Coordinates Ribbon  */}
+<div className="flex items-center justify-between text-[11px] text-outline font-mono mt-3 px-1">
+<span>Coordinate Lock: 28.6139° N, 77.2090° E (Central Grid)</span>
+<span>Refreshed: 18 seconds ago via ISRO NavIC / GPS</span>
+</div>
+</div>
+{/*  Telemetry Key Metric Cards  */}
+<div className="lg:col-span-4 flex flex-col gap-4">
+{/*  Metric 1  */}
+<div className="bg-white border border-[#DCD9D0] rounded-xl p-5 shadow-sm">
+<div className="flex items-center justify-between mb-2">
+<span className="text-label-sm font-label-sm text-[#4E5D58] uppercase font-bold">Active Fleet Operational Rate</span>
+<span className="material-symbols-outlined text-[20px] text-green-700">task_alt</span>
+</div>
+<div className="text-[32px] font-bold text-[#0E3823] font-headline-lg">94.2%</div>
+<div className="w-full bg-[#E9E8E3] h-2 rounded-full mt-2 overflow-hidden">
+<div className="bg-[#14452F] h-full w-[94.2%]"></div>
+</div>
+<div className="text-[12px] text-on-surface-variant mt-2">1,735 of 1,842 ambulances live on transmission</div>
+</div>
+{/*  Metric 2  */}
+<div className="bg-white border border-[#DCD9D0] rounded-xl p-5 shadow-sm">
+<div className="flex items-center justify-between mb-2">
+<span className="text-label-sm font-label-sm text-[#4E5D58] uppercase font-bold">Critical Triage En Route</span>
+<span className="material-symbols-outlined text-[20px] text-red-600">emergency</span>
+</div>
+<div className="text-[32px] font-bold text-[#DC2626] font-headline-lg">42 in-transit</div>
+<p className="text-[12px] text-on-surface-variant mt-1">High-priority vehicular injuries &amp; recumbent cattle undergoing on-board stabilizing therapy.</p>
+</div>
+{/*  Metric 3  */}
+<div className="bg-white border border-[#DCD9D0] rounded-xl p-5 shadow-sm">
+<div className="flex items-center justify-between mb-2">
+<span className="text-label-sm font-label-sm text-[#4E5D58] uppercase font-bold">Poly-Clinic Trauma Bed Capacity</span>
+<span className="material-symbols-outlined text-[20px] text-amber-600">local_hospital</span>
+</div>
+<div className="text-[32px] font-bold text-[#B45309] font-headline-lg">68% Occupied</div>
+<p className="text-[12px] text-on-surface-variant mt-1">1,240 Large-Animal ICU beds available across 48 District Headquarters.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+{/*  ========================================================  */}
+{/*  6. RECENT INCIDENT LEDGER (CIVIC DISPATCH FEED)          */}
+{/*  ========================================================  */}
+<section className="py-16 bg-white border-b border-outline-variant/60">
+<div className="max-w-[1360px] mx-auto px-margin-sm md:px-margin-lg">
+<div className="flex flex-col sm:flex-row sm:items-center justify-between mb-8 pb-3 border-b border-outline-variant">
+<div>
+<span className="text-label-sm font-label-sm text-[#14452F] uppercase font-bold tracking-wider">Transparent Dispatch Ledger</span>
+<h2 className="text-headline-lg font-headline-lg text-[#0E3823]">Recent Emergency Case Resolutions</h2>
+</div>
+<div className="mt-3 sm:mt-0 flex items-center gap-2">
+<span className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#E8EFEA] text-[#0E3823] rounded text-label-sm font-bold">
+<span className="w-2 h-2 rounded-full bg-green-600"></span> Live Case Feed
+          </span>
+</div>
+</div>
+{/*  Incident Queue (Standard Bordered Civic Rows)  */}
+<div className="border border-[#DCD9D0] rounded-lg divide-y divide-[#E7E5DF] overflow-hidden shadow-sm">
+{/*  Case 1  */}
+<div className="p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:bg-[#F4F3EE] transition-colors border-l-4 border-l-[#DC2626]">
+<div className="space-y-1">
+<div className="flex items-center gap-3">
+<span className="font-mono text-[12px] font-bold text-[#0E3823] bg-[#E8EFEA] px-2 py-0.5 rounded">CASE #PS-2025-8841</span>
+<span className="text-[12px] text-outline">14 minutes ago</span>
+<span className="bg-[#FFDAD6] text-[#93000A] text-[10px] font-bold uppercase px-2 py-0.5 rounded">Code Red Trauma</span>
+</div>
+<div className="text-title-md font-title-md text-on-surface font-bold">
+              Injured Gir Cow (Pelvic Fracture Risk), NH-48 Jaipur Bypass
+            </div>
+<div className="text-body-sm text-on-surface-variant flex items-center gap-3">
+<span><strong>Unit Assigned:</strong> MVU #12 (Response time: 14 mins)</span>
+<span>•</span>
+<span><strong>Triage Officer:</strong> Dr. R. K. Shekhawat (VO)</span>
+</div>
+</div>
+<div className="flex md:flex-col items-end justify-between md:justify-center gap-1">
+<span className="bg-[#FEF3C7] text-[#B45309] font-bold text-[12px] px-3 py-1 rounded border border-[#B45309]/30">
+              Under Intensive Care at District Poly-Clinic
+            </span>
+<span className="text-[11px] text-outline font-mono">Dispatched: Jaipur Central</span>
+</div>
+</div>
+{/*  Case 2  */}
+<div className="p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:bg-[#F4F3EE] transition-colors border-l-4 border-l-[#15803D]">
+<div className="space-y-1">
+<div className="flex items-center gap-3">
+<span className="font-mono text-[12px] font-bold text-[#0E3823] bg-[#E8EFEA] px-2 py-0.5 rounded">CASE #PS-2025-8839</span>
+<span className="text-[12px] text-outline">38 minutes ago</span>
+<span className="bg-[#DCFCE7] text-[#15803D] text-[10px] font-bold uppercase px-2 py-0.5 rounded">Rescue Operation</span>
+</div>
+<div className="text-title-md font-title-md text-on-surface font-bold">
+              Stray Canine Litter Trapped in Drainage Culvert, Varanasi Cantt
+            </div>
+<div className="text-body-sm text-on-surface-variant flex items-center gap-3">
+<span><strong>Unit Assigned:</strong> Municipal Animal Rescue Squad + SDRF</span>
+<span>•</span>
+<span><strong>Outcome:</strong> 6 pups recovered unhurt</span>
+</div>
+</div>
+<div className="flex md:flex-col items-end justify-between md:justify-center gap-1">
+<span className="bg-[#DCFCE7] text-[#15803D] font-bold text-[12px] px-3 py-1 rounded">
+              Safely Rescued &amp; Sheltered at Kashi Gaushala
+            </span>
+<span className="text-[11px] text-outline font-mono">Dispatched: Varanasi Zone 2</span>
+</div>
+</div>
+{/*  Case 3  */}
+<div className="p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:bg-[#F4F3EE] transition-colors border-l-4 border-l-[#B45309]">
+<div className="space-y-1">
+<div className="flex items-center gap-3">
+<span className="font-mono text-[12px] font-bold text-[#0E3823] bg-[#E8EFEA] px-2 py-0.5 rounded">CASE #PS-2025-8835</span>
+<span className="text-[12px] text-outline">1 hour 12 mins ago</span>
+<span className="bg-[#FEF3C7] text-[#B45309] text-[10px] font-bold uppercase px-2 py-0.5 rounded">Heatstroke Triage</span>
+</div>
+<div className="text-title-md font-title-md text-on-surface font-bold">
+              Dehydrated Draft Bull, Sonipat Grain Market Mandi Yard
+            </div>
+<div className="text-body-sm text-on-surface-variant flex items-center gap-3">
+<span><strong>Unit Assigned:</strong> Local Veterinary Dispensary MVU</span>
+<span>•</span>
+<span><strong>Treatment:</strong> 10L Ringer Lactate IV Infusion + Electrolytes</span>
+</div>
+</div>
+<div className="flex md:flex-col items-end justify-between md:justify-center gap-1">
+<span className="bg-[#DCFCE7] text-[#15803D] font-bold text-[12px] px-3 py-1 rounded">
+              IV Fluids Administered, Stable
+            </span>
+<span className="text-[11px] text-outline font-mono">Dispatched: Sonipat North</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+{/*  ========================================================  */}
+{/*  7. ANIMAL HEALTH & SEASONAL CLINICAL GUIDELINES           */}
+{/*  ========================================================  */}
+<section className="py-16 bg-[#FAF9F5] border-b border-outline-variant/60">
+<div className="max-w-[1360px] mx-auto px-margin-sm md:px-margin-lg">
+<div className="flex flex-col md:flex-row md:items-end justify-between mb-10 pb-4 border-b border-outline-variant">
+<div>
+<span className="text-label-sm font-label-sm text-[#14452F] uppercase tracking-wider font-bold">National Veterinary Advisory</span>
+<h2 className="text-headline-lg font-headline-lg text-[#0E3823]">Seasonal Clinical Protocols &amp; Disease Advisories</h2>
+</div>
+<p className="text-body-md text-on-surface-variant max-w-md mt-2 md:mt-0">
+          Peer-reviewed veterinary protocols authorized by the National Institute of Veterinary Epidemiology and Disease Informatics (NIVEDI).
+        </p>
+</div>
+<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+{/*  Advisory 1: LSD  */}
+<div className="bg-white border border-[#DCD9D0] rounded-lg p-5 flex flex-col justify-between hover:border-[#14452F] transition-all">
+<div>
+<div className="flex items-center justify-between mb-3">
+<span className="bg-[#FFDAD6] text-[#93000A] text-[10px] font-bold uppercase px-2 py-0.5 rounded">Biosecurity Priority</span>
+<span className="material-symbols-outlined text-[20px] text-[#BA1A1A]">pest_control</span>
+</div>
+<h3 className="text-title-md font-title-md text-[#0E3823] font-bold mb-2">Lumpy Skin Disease (LSD) Vector Control</h3>
+<p className="text-body-sm text-on-surface-variant mb-4">
+              Ring vaccination protocol using Goat Pox vaccine, isolation quarantine guidelines, and bio-insecticide fogging schedules for cattle sheds.
+            </p>
+</div>
+<button className="inline-flex items-center gap-1.5 text-label-md font-label-md text-[#14452F] font-bold hover:underline">
+<span className="material-symbols-outlined text-[16px]">picture_as_pdf</span>
+<span>Download DAHD Circular (PDF)</span>
+</button>
+</div>
+{/*  Advisory 2: Heatstroke  */}
+<div className="bg-white border border-[#DCD9D0] rounded-lg p-5 flex flex-col justify-between hover:border-[#14452F] transition-all">
+<div>
+<div className="flex items-center justify-between mb-3">
+<span className="bg-[#FEF3C7] text-[#B45309] text-[10px] font-bold uppercase px-2 py-0.5 rounded">Seasonal Alert</span>
+<span className="material-symbols-outlined text-[20px] text-[#B45309]">thermostat</span>
+</div>
+<h3 className="text-title-md font-title-md text-[#0E3823] font-bold mb-2">Bovine Heatstroke &amp; Dehydration SOP</h3>
+<p className="text-body-sm text-on-surface-variant mb-4">
+              Early signs of tachypnea and hyperthermia in milch cattle. Roof sprinkling, mineral salt supplementation, and shade pasture cycles.
+            </p>
+</div>
+<button className="inline-flex items-center gap-1.5 text-label-md font-label-md text-[#14452F] font-bold hover:underline">
+<span className="material-symbols-outlined text-[16px]">picture_as_pdf</span>
+<span>Download First-Aid Kit Checklist</span>
+</button>
+</div>
+{/*  Advisory 3: FMD  */}
+<div className="bg-white border border-[#DCD9D0] rounded-lg p-5 flex flex-col justify-between hover:border-[#14452F] transition-all">
+<div>
+<div className="flex items-center justify-between mb-3">
+<span className="bg-[#DCFCE7] text-[#15803D] text-[10px] font-bold uppercase px-2 py-0.5 rounded">National Eradication</span>
+<span className="material-symbols-outlined text-[20px] text-[#15803D]">shield</span>
+</div>
+<h3 className="text-title-md font-title-md text-[#0E3823] font-bold mb-2">Foot-and-Mouth Disease (FMD) Biosecurity</h3>
+<p className="text-body-sm text-on-surface-variant mb-4">
+              National Animal Disease Control Programme (NADCP) biannual vaccination schedules, ear-tag synchronization, and hoof disinfection dips.
+            </p>
+</div>
+<button className="inline-flex items-center gap-1.5 text-label-md font-label-md text-[#14452F] font-bold hover:underline">
+<span className="material-symbols-outlined text-[16px]">picture_as_pdf</span>
+<span>Download Immunity Protocol</span>
+</button>
+</div>
+{/*  Advisory 4: Avian Summer Care  */}
+<div className="bg-white border border-[#DCD9D0] rounded-lg p-5 flex flex-col justify-between hover:border-[#14452F] transition-all">
+<div>
+<div className="flex items-center justify-between mb-3">
+<span className="bg-[#E8EFEA] text-[#0E3823] text-[10px] font-bold uppercase px-2 py-0.5 rounded">Community Wildlife</span>
+<span className="material-symbols-outlined text-[20px] text-[#14452F]">flutter_dash</span>
+</div>
+<h3 className="text-title-md font-title-md text-[#0E3823] font-bold mb-2">Avian Welfare &amp; Urban Water Bowls</h3>
+<p className="text-body-sm text-on-surface-variant mb-4">
+              Public advisory for terracotta water bowls on rooftops, non-toxic feed formulations, and reporting dehydrated raptors to forest divisions.
+            </p>
+</div>
+<button className="inline-flex items-center gap-1.5 text-label-md font-label-md text-[#14452F] font-bold hover:underline">
+<span className="material-symbols-outlined text-[16px]">picture_as_pdf</span>
+<span>Civic Citizen Guide</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+{/*  ========================================================  */}
+{/*  8. ACCREDITED VETERINARY SUPPORT NETWORK DIRECTORY       */}
+{/*  ========================================================  */}
+<section className="py-16 bg-white border-b border-outline-variant/60" id="directory">
+<div className="max-w-[1360px] mx-auto px-margin-sm md:px-margin-lg">
+<div className="flex flex-col md:flex-row md:items-end justify-between mb-10 pb-4 border-b border-outline-variant">
+<div>
+<span className="text-label-sm font-label-sm text-[#B45309] uppercase tracking-wider font-bold">Institutional Registry</span>
+<h2 className="text-headline-lg font-headline-lg text-[#0E3823]">Accredited Veterinary Clinics &amp; Trauma Centers</h2>
+</div>
+{/*  Search bar within directory  */}
+<div className="mt-4 md:mt-0 flex gap-2">
+<div className="relative">
+<input className="h-10 w-72 rounded border border-[#C5C1B6] pl-9 pr-3 text-body-sm focus:ring-2 focus:ring-[#14452F] focus:outline-none" placeholder="Search by District, PIN, or Hospital..." type="text"/>
+<span className="material-symbols-outlined text-[18px] text-outline absolute left-2.5 top-2.5">search</span>
+</div>
+<button className="bg-[#14452F] text-white px-4 h-10 rounded font-label-md text-label-md hover:bg-[#0E3823] transition-colors">
+            Filter
+          </button>
+</div>
+</div>
+{/*  Directory Cards Grid  */}
+<div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+{/*  Hospital 1  */}
+<div className="bg-[#FAF9F5] border border-[#DCD9D0] rounded-xl p-5 hover:border-primary transition-all">
+<div className="flex items-start justify-between mb-3">
+<div>
+<span className="bg-[#E8EFEA] text-[#0E3823] text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded">Govt. Apex Poly-Clinic</span>
+<h3 className="text-title-lg font-title-lg text-[#0E3823] font-bold mt-1">Central Veterinary Hospital</h3>
+</div>
+<span className="material-symbols-outlined text-[24px] text-green-700">verified</span>
+</div>
+<p className="text-body-sm text-on-surface-variant mb-3">Tis Hazari Campus, North Delhi District, Delhi 110054</p>
+<div className="space-y-1.5 text-[12px] border-t border-b border-outline-variant/60 py-2.5 mb-3">
+<div className="flex justify-between">
+<span className="text-outline">Superintendent:</span>
+<span className="font-semibold text-on-surface">Dr. M. S. Verma (Chief VO)</span>
+</div>
+<div className="flex justify-between">
+<span className="text-outline">Trauma OT:</span>
+<span className="font-semibold text-green-700">24x7 Functional (Hydraulic)</span>
+</div>
+<div className="flex justify-between">
+<span className="text-outline">Diagnostics:</span>
+<span className="font-semibold text-on-surface">Digital X-Ray, Blood Bio-chem</span>
+</div>
+</div>
+<div className="flex items-center justify-between">
+<a className="inline-flex items-center gap-1 text-[12px] font-bold text-[#14452F] hover:underline" href="tel:01123984421">
+<span className="material-symbols-outlined text-[16px]">call</span>
+              011-23984421
+            </a>
+<span className="text-[11px] bg-white border border-[#DCD9D0] px-2 py-0.5 rounded font-mono font-bold text-on-surface-variant">AWBI #DL-001</span>
+</div>
+</div>
+{/*  Hospital 2  */}
+<div className="bg-[#FAF9F5] border border-[#DCD9D0] rounded-xl p-5 hover:border-primary transition-all">
+<div className="flex items-start justify-between mb-3">
+<div>
+<span className="bg-[#E8EFEA] text-[#0E3823] text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded">State Referral Institute</span>
+<h3 className="text-title-lg font-title-lg text-[#0E3823] font-bold mt-1">Rajasthan Bovine Trauma Hospital</h3>
+</div>
+<span className="material-symbols-outlined text-[24px] text-green-700">verified</span>
+</div>
+<p className="text-body-sm text-on-surface-variant mb-3">Pangore Road, Hingonia Veterinary Complex, Jaipur, RJ 303012</p>
+<div className="space-y-1.5 text-[12px] border-t border-b border-outline-variant/60 py-2.5 mb-3">
+<div className="flex justify-between">
+<span className="text-outline">Superintendent:</span>
+<span className="font-semibold text-on-surface">Dr. Ananya Rathore (MVSc)</span>
+</div>
+<div className="flex justify-between">
+<span className="text-outline">Trauma OT:</span>
+<span className="font-semibold text-green-700">Equine &amp; Bovine Ward Active</span>
+</div>
+<div className="flex justify-between">
+<span className="text-outline">Blood Bank:</span>
+<span className="font-semibold text-on-surface">Whole Bovine Plasma Avail</span>
+</div>
+</div>
+<div className="flex items-center justify-between">
+<a className="inline-flex items-center gap-1 text-[12px] font-bold text-[#14452F] hover:underline" href="tel:01412789100">
+<span className="material-symbols-outlined text-[16px]">call</span>
+              0141-2789100
+            </a>
+<span className="text-[11px] bg-white border border-[#DCD9D0] px-2 py-0.5 rounded font-mono font-bold text-on-surface-variant">AWBI #RJ-048</span>
+</div>
+</div>
+{/*  Hospital 3  */}
+<div className="bg-[#FAF9F5] border border-[#DCD9D0] rounded-xl p-5 hover:border-primary transition-all">
+<div className="flex items-start justify-between mb-3">
+<div>
+<span className="bg-[#E8EFEA] text-[#0E3823] text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded">University Veterinary Hospital</span>
+<h3 className="text-title-lg font-title-lg text-[#0E3823] font-bold mt-1">LUVAS District Clinical Center</h3>
+</div>
+<span className="material-symbols-outlined text-[24px] text-green-700">verified</span>
+</div>
+<p className="text-body-sm text-on-surface-variant mb-3">Hisar-Sirsa Bypass, Sector 14, Hisar, Haryana 125004</p>
+<div className="space-y-1.5 text-[12px] border-t border-b border-outline-variant/60 py-2.5 mb-3">
+<div className="flex justify-between">
+<span className="text-outline">Superintendent:</span>
+<span className="font-semibold text-on-surface">Prof. B. D. Sangwan</span>
+</div>
+<div className="flex justify-between">
+<span className="text-outline">Trauma OT:</span>
+<span className="font-semibold text-green-700">Ultrasound &amp; Endoscopy Ready</span>
+</div>
+<div className="flex justify-between">
+<span className="text-outline">Dispensary:</span>
+<span className="font-semibold text-on-surface">Subsidized Generic Meds</span>
+</div>
+</div>
+<div className="flex items-center justify-between">
+<a className="inline-flex items-center gap-1 text-[12px] font-bold text-[#14452F] hover:underline" href="tel:01662256088">
+<span className="material-symbols-outlined text-[16px]">call</span>
+              01662-256088
+            </a>
+<span className="text-[11px] bg-white border border-[#DCD9D0] px-2 py-0.5 rounded font-mono font-bold text-on-surface-variant">AWBI #HR-019</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+{/*  ========================================================  */}
+{/*  9. ETHICAL REHABILITATION & BOVINE SANCTUARY LINKAGE     */}
+{/*  ========================================================  */}
+<section className="py-16 bg-[#F5F4EE] border-b border-outline-variant/60" id="sanctuaries">
+<div className="max-w-[1360px] mx-auto px-margin-sm md:px-margin-lg">
+<div className="flex flex-col md:flex-row md:items-end justify-between mb-10 pb-4 border-b border-outline-variant">
+<div>
+<span className="text-label-sm font-label-sm text-[#14452F] uppercase tracking-wider font-bold">Sanctuary &amp; Gaushala Ecosystem</span>
+<h2 className="text-headline-lg font-headline-lg text-[#0E3823]">Modern Sustainable Bovine Sanctuaries</h2>
+</div>
+<p className="text-body-md text-on-surface-variant max-w-md mt-2 md:mt-0">
+          State-accredited Gaushalas upgraded with biowaste-to-energy digesters, solar-cooled infirmaries, and dignified retirement pastures.
+        </p>
+</div>
+<div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+{/*  Gaushala 1  */}
+<div className="bg-white border border-[#DCD9D0] rounded-xl overflow-hidden shadow-sm flex flex-col justify-between">
+<div className="p-6">
+<div className="flex items-center justify-between mb-3">
+<span className="bg-[#FEF3C7] text-[#B45309] text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded">Solar Green Sanctuary</span>
+<span className="text-[11px] font-mono text-outline">Cap: 1,800 Cattle</span>
+</div>
+<h3 className="text-title-lg font-title-lg text-[#0E3823] font-bold mb-2">Shri Krishna Gaushala &amp; Infirmary</h3>
+<p className="text-body-sm text-on-surface-variant mb-4">
+              Mathura District, UP. Specialized geriatric cow care, hydraulic mobility slings for paralyzed animals, and 400 kVA bio-gas electricity generation plant.
+            </p>
+<div className="grid grid-cols-2 gap-2 text-[11px] bg-[#FAF9F5] p-2.5 rounded border border-[#E7E5DF]">
+<div><strong>Adoptions:</strong> 412 Cows active</div>
+<div><strong>Fodder Reserve:</strong> 90 Days Silage</div>
+</div>
+</div>
+<div className="px-6 py-3 bg-[#FAF9F5] border-t border-[#E7E5DF] flex items-center justify-between">
+<span className="text-[12px] font-bold text-[#14452F]">Citizen Fostering Scheme</span>
+<button className="text-label-sm font-label-sm bg-[#14452F] text-white px-3 py-1 rounded hover:bg-[#0E3823] transition-colors">
+              Sponsor / Adopt
+            </button>
+</div>
+</div>
+{/*  Gaushala 2  */}
+<div className="bg-white border border-[#DCD9D0] rounded-xl overflow-hidden shadow-sm flex flex-col justify-between">
+<div className="p-6">
+<div className="flex items-center justify-between mb-3">
+<span className="bg-[#E8EFEA] text-[#0E3823] text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded">Desi Breed Conservation</span>
+<span className="text-[11px] font-mono text-outline">Cap: 2,400 Cattle</span>
+</div>
+<h3 className="text-title-lg font-title-lg text-[#0E3823] font-bold mb-2">Gir Somnath Indigenous Bovine Haven</h3>
+<p className="text-body-sm text-on-surface-variant mb-4">
+              Veraval Zone, Gujarat. Dedicated conservation habitat for Gir and Kankrej breeds. Free-range grazing grasslands and automated mist cooling systems.
+            </p>
+<div className="grid grid-cols-2 gap-2 text-[11px] bg-[#FAF9F5] p-2.5 rounded border border-[#E7E5DF]">
+<div><strong>Panchagavya Unit:</strong> ISO 9001 Certified</div>
+<div><strong>Veterinary Ward:</strong> 3 Resident VOs</div>
+</div>
+</div>
+<div className="px-6 py-3 bg-[#FAF9F5] border-t border-[#E7E5DF] flex items-center justify-between">
+<span className="text-[12px] font-bold text-[#14452F]">Rashtriya Gokul Mission</span>
+<button className="text-label-sm font-label-sm bg-[#14452F] text-white px-3 py-1 rounded hover:bg-[#0E3823] transition-colors">
+              Sponsor / Adopt
+            </button>
+</div>
+</div>
+{/*  Gaushala 3  */}
+<div className="bg-white border border-[#DCD9D0] rounded-xl overflow-hidden shadow-sm flex flex-col justify-between">
+<div className="p-6">
+<div className="flex items-center justify-between mb-3">
+<span className="bg-[#E8EFEA] text-[#0E3823] text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded">Rehabilitation Center</span>
+<span className="text-[11px] font-mono text-outline">Cap: 1,200 Animals</span>
+</div>
+<h3 className="text-title-lg font-title-lg text-[#0E3823] font-bold mb-2">Malwa Animal Welfare Pinjrapole</h3>
+<p className="text-body-sm text-on-surface-variant mb-4">
+              Ujjain Division, MP. Rescue refuge for abandoned draft bullocks, blind cattle, and stray quadrupeds rehabilitated under police cruelty seizure orders.
+            </p>
+<div className="grid grid-cols-2 gap-2 text-[11px] bg-[#FAF9F5] p-2.5 rounded border border-[#E7E5DF]">
+<div><strong>Physiotherapy:</strong> Aquatic Pool</div>
+<div><strong>Audit Rating:</strong> AWBI Grade A</div>
+</div>
+</div>
+<div className="px-6 py-3 bg-[#FAF9F5] border-t border-[#E7E5DF] flex items-center justify-between">
+<span className="text-[12px] font-bold text-[#14452F]">Citizen Fostering Scheme</span>
+<button className="text-label-sm font-label-sm bg-[#14452F] text-white px-3 py-1 rounded hover:bg-[#0E3823] transition-colors">
+              Sponsor / Adopt
+            </button>
+</div>
+</div>
+</div>
+</div>
+</section>
+{/*  ========================================================  */}
+{/*  10. INSTITUTIONAL COORDINATION FRAMEWORK ARCHITECTURE     */}
+{/*  ========================================================  */}
+<section className="py-16 bg-white border-b border-outline-variant/60">
+<div className="max-w-[1360px] mx-auto px-margin-sm md:px-margin-lg">
+<div className="text-center max-w-2xl mx-auto mb-12">
+<span className="text-label-sm font-label-sm text-[#14452F] uppercase tracking-wider font-bold">Inter-Agency Alignment</span>
+<h2 className="text-headline-lg font-headline-lg text-[#0E3823] mt-1">Sovereign Animal Welfare Governance Framework</h2>
+<p className="text-body-md text-on-surface-variant mt-2">
+          Coordinated federal, state, and emergency disaster mechanisms ensuring 24x7 jurisdictional readiness across all tiers.
+        </p>
+</div>
+<div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+<div className="border border-[#DCD9D0] bg-[#FAF9F5] p-5 rounded-lg text-center">
+<div className="w-12 h-12 rounded-full bg-[#14452F] text-white flex items-center justify-center mx-auto mb-3 shadow">
+<span className="material-symbols-outlined text-[24px]">account_balance</span>
+</div>
+<h4 className="font-bold text-[#0E3823] text-title-md">DAHD - Ministry Level</h4>
+<p className="text-[12px] text-on-surface-variant mt-1">Policy, fiscal funding under Rashtriya Gokul Mission &amp; National Livestock Mission.</p>
+</div>
+<div className="border border-[#DCD9D0] bg-[#FAF9F5] p-5 rounded-lg text-center">
+<div className="w-12 h-12 rounded-full bg-[#B45309] text-white flex items-center justify-center mx-auto mb-3 shadow">
+<span className="material-symbols-outlined text-[24px]">shield</span>
+</div>
+<h4 className="font-bold text-[#0E3823] text-title-md">AWBI - Statutory Body</h4>
+<p className="text-[12px] text-on-surface-variant mt-1">Animal Welfare Board of India. Shelter accreditation and PCA Act regulatory compliance.</p>
+</div>
+<div className="border border-[#DCD9D0] bg-[#FAF9F5] p-5 rounded-lg text-center">
+<div className="w-12 h-12 rounded-full bg-[#14452F] text-white flex items-center justify-center mx-auto mb-3 shadow">
+<span className="material-symbols-outlined text-[24px]">medical_services</span>
+</div>
+<h4 className="font-bold text-[#0E3823] text-title-md">State A.H. Departments</h4>
+<p className="text-[12px] text-on-surface-variant mt-1">Ground clinical command, district poly-clinics, and 1,800+ MVU fleet operation.</p>
+</div>
+<div className="border border-[#DCD9D0] bg-[#FAF9F5] p-5 rounded-lg text-center">
+<div className="w-12 h-12 rounded-full bg-[#DC2626] text-white flex items-center justify-center mx-auto mb-3 shadow">
+<span className="material-symbols-outlined text-[24px]">crisis_alert</span>
+</div>
+<h4 className="font-bold text-[#0E3823] text-title-md">NDRF &amp; Disaster Cell</h4>
+<p className="text-[12px] text-on-surface-variant mt-1">Specialized flood, cyclone &amp; earthquake animal evacuation squads deployed nationwide.</p>
+</div>
+</div>
+</div>
+</section>
+{/*  ========================================================  */}
+{/*  11. GAZETTE CIRCULARS & NOTICES                           */}
+{/*  ========================================================  */}
+<section className="py-14 bg-[#FAF9F5] border-b border-outline-variant/60">
+<div className="max-w-[1360px] mx-auto px-margin-sm md:px-margin-lg">
+<div className="flex items-center justify-between mb-6 pb-2 border-b border-outline-variant">
+<div className="flex items-center gap-2">
+<span className="material-symbols-outlined text-[22px] text-[#14452F]">campaign</span>
+<h3 className="text-title-lg font-title-lg font-bold text-[#0E3823]">Official Notices, Gazette Circulars &amp; Press Bulletins</h3>
+</div>
+<a className="text-[12px] font-bold text-[#14452F] hover:underline" href="#">View All Notifications</a>
+</div>
+<div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-[13px]">
+<div className="bg-white border border-[#DCD9D0] p-4 rounded hover:border-primary transition-colors flex items-start gap-3">
+<span className="material-symbols-outlined text-[20px] text-[#B45309] shrink-0 mt-0.5">description</span>
+<div>
+<span className="text-[10px] text-outline font-mono block">GAZETTE: 18-FEB-2025</span>
+<a className="font-bold text-[#0E3823] hover:underline" href="#">Subsidies for Solar Biogas Units in Gaushalas under Gobardhan Scheme 2025-26</a>
+</div>
+</div>
+<div className="bg-white border border-[#DCD9D0] p-4 rounded hover:border-primary transition-colors flex items-start gap-3">
+<span className="material-symbols-outlined text-[20px] text-[#14452F] shrink-0 mt-0.5">description</span>
+<div>
+<span className="text-[10px] text-outline font-mono block">CIRCULAR: 12-FEB-2025</span>
+<a className="font-bold text-[#0E3823] hover:underline" href="#">Guidelines for District Magistrates on Prevention of Livestock Abandonment</a>
+</div>
+</div>
+<div className="bg-white border border-[#DCD9D0] p-4 rounded hover:border-primary transition-colors flex items-start gap-3">
+<span className="material-symbols-outlined text-[20px] text-[#14452F] shrink-0 mt-0.5">description</span>
+<div>
+<span className="text-[10px] text-outline font-mono block">BULLETIN: 05-FEB-2025</span>
+<a className="font-bold text-[#0E3823] hover:underline" href="#">National Animal Welfare Symposium 2025 at Vigyan Bhawan, New Delhi</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+{/*  ========================================================  */}
+{/*  12. CIVIC FOOTER (SHARED COMPONENT EXECUTION)             */}
+{/*  ========================================================  */}
+<footer className="bg-primary dark:bg-surface-container-lowest text-on-primary dark:text-primary border-t border-primary-container dark:border-outline-variant transition-colors">
+<div className="w-full max-w-[1360px] mx-auto px-margin-lg py-space-xl flex flex-col md:flex-row justify-between items-center gap-6">
+{/*  Brand & Sovereign Identity  */}
+<div className="flex flex-col items-center md:items-start text-center md:text-left">
+<div className="text-title-lg font-title-lg text-on-primary dark:text-primary font-bold flex items-center gap-2">
+<span className="material-symbols-outlined text-[22px] text-amber-300">account_balance</span>
+          PashuSahay | पशुसहाय
         </div>
-        <div className="bg-surface-container-lowest py-3 px-4 lg:px-margin shadow-[0_1px_8px_rgba(0,0,0,0.04)]">
-          <div className="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-            <div className="flex items-center gap-4">
-              <img alt="Brand logo." className="h-12 w-auto object-contain" src="/img/icon/Neural_Knights.jpeg" />
-              <div className="flex flex-col">
-                <div className="flex items-baseline gap-2">
-                  <span className="font-headline-md text-headline-md font-bold tracking-tight text-primary">PashuSahay</span>
-                  <span className="font-title-md text-title-md text-on-surface-variant font-medium">/ पशुसहाय</span>
-                </div>
-                <span className="font-title-sm text-label-md font-semibold text-secondary uppercase tracking-wider">Digital Animal Welfare & Emergency Response Platform</span>
-                <span className="font-body-sm text-body-sm text-outline">A Public-Service Digital Infrastructure for Citizen Reporting & Veterinary Care</span>
-              </div>
-            </div>
-            <div className="flex items-center gap-4 self-end md:self-auto">
-              <div className="hidden sm:flex flex-col text-right">
-                <span className="font-label-sm text-label-sm font-bold text-secondary uppercase tracking-wider flex items-center justify-end gap-1">
-                  <span className="inline-block w-2 h-2 rounded-full bg-secondary animate-pulse"></span> 24×7 EMERGENCY ASSISTANCE
-                </span>
-                <span className="font-label-md text-label-md font-semibold text-primary">Toll-Free: 1962 / 1800-425-0012</span>
-              </div>
-              <a className="inline-flex items-center gap-2 bg-secondary text-on-secondary px-5 py-2.5 rounded hover:bg-on-secondary-container transition-colors font-title-md text-title-md font-semibold shadow-sm" href="#emergency-form">
-                <span className="material-symbols-outlined text-[20px]">emergency</span>
-                Report Emergency
-              </a>
-              <div className="w-8 h-8 rounded-full bg-primary flex items-center justify-center cursor-pointer hover:opacity-80" onClick={() => navigate('/login')}>
-                <span className="material-symbols-outlined text-on-primary text-[18px]">person</span>
-              </div>
-            </div>
-          </div>
-        </div>
-        <nav className="bg-surface-container-lowest shadow-[0_2px_4px_rgba(0,0,0,0.03)] border-b border-outline-variant/30">
-          <div className="max-w-7xl mx-auto px-4 lg:px-margin flex items-center justify-between overflow-x-auto">
-            <div className="flex items-center space-x-1 py-1">
-              <a aria-current="page" className="px-3 py-2.5 transition-colors whitespace-nowrap border-b-2 border-primary text-primary font-bold bg-surface-container-low" href="#">Home</a>
-              <a className="px-3 py-2.5 text-on-surface-variant hover:text-primary font-title-md text-body-md transition-colors whitespace-nowrap" href="#citizen-services">Citizen Services</a>
-              <a className="px-3 py-2.5 text-on-surface-variant hover:text-primary font-title-md text-body-md transition-colors whitespace-nowrap" href="#gis-network">Animal Rescue</a>
-              <a className="px-3 py-2.5 text-on-surface-variant hover:text-primary font-title-md text-body-md transition-colors whitespace-nowrap" href="#emergency-form">Report an Animal</a>
-              <a className="px-3 py-2.5 text-on-surface-variant hover:text-primary font-title-md text-body-md transition-colors whitespace-nowrap" href="#veterinary-network">Veterinary Services</a>
-              <a className="px-3 py-2.5 text-on-surface-variant hover:text-primary font-title-md text-body-md transition-colors whitespace-nowrap" href="#health-guidelines">Animal Health</a>
-              <a className="px-3 py-2.5 text-on-surface-variant hover:text-primary font-title-md text-body-md transition-colors whitespace-nowrap" href="#case-ledger">Case Records</a>
-              <a className="px-3 py-2.5 text-on-surface-variant hover:text-primary font-title-md text-body-md transition-colors whitespace-nowrap" href="#institutional-framework">Organizations</a>
-              <a className="px-3 py-2.5 text-on-surface-variant hover:text-primary font-title-md text-body-md transition-colors whitespace-nowrap" href="#notices">Notices</a>
-            </div>
-            <div className="hidden lg:flex items-center gap-3 pl-4">
-              <button onClick={() => navigate('/login')} className="inline-flex items-center text-on-surface-variant hover:text-primary font-label-md text-label-md font-semibold whitespace-nowrap">
-                Official Sign-in
-              </button>
-            </div>
-          </div>
-        </nav>
-        <div className="bg-tertiary-fixed text-on-tertiary-fixed py-2 px-4 lg:px-margin">
-          <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 font-body-sm text-body-sm">
-            <div className="flex items-center gap-2">
-              <span className="bg-tertiary-container text-tertiary-fixed font-label-sm text-label-sm font-bold uppercase px-2 py-0.5 rounded-sm tracking-wide">Important Public Notice</span>
-              <span className="font-medium">For injured, abandoned, or distressed animals across municipal & rural jurisdictions, submit a location-enabled emergency report.</span>
-            </div>
-            <a className="font-label-md text-label-md font-bold text-tertiary hover:underline whitespace-nowrap" href="#emergency-form">SUBMIT INCIDENT REPORT →</a>
-          </div>
-        </div>
-      </header>
+<p className="text-body-sm font-body-sm text-on-primary-container dark:text-on-surface-variant max-w-xl mt-2 leading-relaxed">
+          © 2025 PashuSahay National Livestock &amp; Animal Welfare Mission, Department of Animal Husbandry &amp; Dairying, Ministry of Fisheries, Animal Husbandry &amp; Dairying, Government of India. All rights reserved. Toll-Free Emergency: 1962.
+        </p>
+</div>
+{/*  Links Array from JSON  */}
+<div className="flex flex-wrap justify-center md:justify-end gap-x-6 gap-y-2 text-label-sm font-label-sm">
+<a className="text-on-primary-container dark:text-on-surface-variant hover:text-on-primary dark:hover:text-primary transition-colors" href="#">
+          Citizen Charter
+        </a>
+<a className="text-on-primary-container dark:text-on-surface-variant hover:text-on-primary dark:hover:text-primary transition-colors" href="#">
+          State Welfare Boards
+        </a>
+<a className="text-on-primary-container dark:text-on-surface-variant hover:text-on-primary dark:hover:text-primary transition-colors" href="#">
+          Animal Ambulance Directory
+        </a>
+<a className="text-on-primary-container dark:text-on-surface-variant hover:text-on-primary dark:hover:text-primary transition-colors" href="#">
+          Accessibility Statement
+        </a>
+<a className="text-on-primary-container dark:text-on-surface-variant hover:text-on-primary dark:hover:text-primary transition-colors" href="#">
+          Terms of Service
+        </a>
+<a className="text-on-primary-container dark:text-on-surface-variant hover:text-on-primary dark:hover:text-primary transition-colors" href="#">
+          Digital India Compliance
+        </a>
+</div>
+</div>
+{/*  Official Compliance Baseline  */}
+<div className="w-full bg-[#002113] py-2.5 border-t border-white/10 text-center text-[11px] text-white/60">
+<div className="max-w-[1360px] mx-auto px-margin-lg flex flex-col sm:flex-row items-center justify-between gap-2">
+<span>Hosted on National Informatics Centre (NIC) Sovereign Cloud Infrastructure</span>
+<span className="flex items-center gap-2">
+<span>Standard STQC Compliant</span>
+<span>•</span>
+<span>Last Updated: 24 February 2025</span>
+</span>
+</div>
+</div>
+</footer>
 
-      <main className="w-full bg-surface min-h-[614px]" id="main-content">
-        <div className="flex flex-col w-full">
-          {/* Top Sovereign Registry Strip */}
-          <div className="w-full bg-surface-container-low py-2 px-4 lg:px-margin">
-            <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3 text-body-sm text-on-surface-variant font-body-sm">
-              <div className="flex items-center gap-2">
-                <span className="inline-flex items-center justify-center w-2 h-2 rounded-full bg-primary"></span>
-                <span className="font-semibold text-primary">PUBLIC REPOSITORY & DISPATCH NETWORK</span>
-                <span className="opacity-40">•</span>
-                <span>DAHD & SPCA Integrated Interface</span>
-              </div>
-              <div className="flex items-center gap-4 text-label-sm font-label-sm">
-                <span className="flex items-center gap-1 text-secondary font-bold">
-                  <span className="material-symbols-outlined text-[16px]">sensors</span>
-                  SYSTEM ONLINE: 99.98%
-                </span>
-                <span className="opacity-40">|</span>
-                <span className="text-on-surface">Standard Protocol: GIGW-V3 / NIC-VetGov</span>
-              </div>
-            </div>
-          </div>
-
-          {/* SECTION 1: HERO / MAIN SERVICE AREA */}
-          <section className="w-full py-10 lg:py-14 px-4 lg:px-margin bg-surface-container-lowest">
-            <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-              {/* Left Column */}
-              <div className="lg:col-span-7 flex flex-col justify-center space-y-5">
-                <div className="inline-flex items-center gap-2 self-start bg-surface-container px-3 py-1 rounded">
-                  <span className="material-symbols-outlined text-primary text-[18px]">verified</span>
-                  <span className="font-label-sm text-label-sm font-bold tracking-widest text-primary uppercase">PUBLIC SERVICE DIGITAL INFRASTRUCTURE</span>
-                </div>
-                <h1 className="font-display text-display text-primary tracking-tight leading-tight">
-                  Connecting animals in distress with verified rescue squads, veterinary doctors, and district authorities.
-                </h1>
-                <p className="font-body-lg text-body-lg text-on-surface-variant leading-relaxed">
-                  PashuSahay provides a unified digital operational backbone for citizens, animal welfare organizations, licensed BVSc veterinarians, and municipal animal husbandry departments to report, triage, and track animal emergencies and livestock healthcare.
-                </p>
-                <div className="pt-2 flex flex-wrap items-center gap-3">
-                  <a className="inline-flex items-center gap-2 bg-primary text-on-primary px-6 py-3.5 rounded font-label-md text-label-md font-bold tracking-wide hover:bg-primary-container transition-colors shadow-sm" href="#emergency-form">
-                    <span className="material-symbols-outlined text-[20px]">emergency</span>
-                    REPORT AN ANIMAL IN NEED
-                  </a>
-                  <a className="inline-flex items-center gap-2 bg-surface-container-low text-primary px-5 py-3.5 rounded font-label-md text-label-md font-bold hover:bg-surface-container transition-colors" href="#gis-network">
-                    FIND VETERINARY & DISPENSARY SUPPORT →
-                  </a>
-                </div>
-                <div className="p-3 bg-surface-container-low rounded flex items-start gap-3 text-body-sm text-body-sm text-on-surface">
-                  <span className="material-symbols-outlined text-primary text-[20px] shrink-0 mt-0.5">policy</span>
-                  <span>Accessible to all citizens, registered shelters, gaushalas, and accredited veterinary officers across municipal and panchayat jurisdictions under the Prevention of Cruelty to Animals Act, 1960.</span>
-                </div>
-              </div>
-              {/* Right Column */}
-              <div className="lg:col-span-5 flex flex-col">
-                <div className="relative overflow-hidden rounded-lg shadow-md bg-surface-container">
-                  <img alt="Field officer tending to street dog" className="w-full h-[400px] object-cover object-center" src="https://lh3.googleusercontent.com/aida/AEtjO1Uu8vYeH4UipY1zIGPDWSGhRNzOLYjhjiUpbsFXyrGqHXWCybPg1PlckJhmxjjtqIYCVX81a9gIhPEbUEt3hrPxTq1FKyrve7fT6XV_NrnpYEZDl5qscqb5K7kVH4gKW4ylVRaIieveGE8rqMJWJOP45vIsShW4hBpTjwTIB02nZzfMnn2qU8yaWpJb9zxmeBhFt9on01-Z_S0veP_xY11yDGrSy8HvEmyDdF-wsH22Tw8473heBECl-Q" />
-                  <div className="p-4 bg-surface-container-lowest flex flex-col space-y-1">
-                    <div className="flex items-center justify-between text-label-sm font-label-sm text-secondary">
-                      <span className="font-bold flex items-center gap-1">
-                        <span className="material-symbols-outlined text-[16px]">location_on</span>
-                        Kolkata Ward 12 • Field Telemetry Unit
-                      </span>
-                      <span className="bg-surface-container px-2 py-0.5 rounded text-on-surface-variant">Log ID: KOL-2409-R4</span>
-                    </div>
-                    <p className="font-body-sm text-body-sm text-on-surface-variant">
-                      Field Officer tending to stabilized community dog, Kolkata Ward 12. Verified incident logged via digital dispatch. Dressing, anti-septic cover, and rabies prophylactic administered on site.
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          {/* SECTION 3: LIVE OPERATIONAL RESPONSE INFORMATION */}
-          <section className="w-full py-8 px-4 lg:px-margin bg-primary text-on-primary">
-            <div className="max-w-7xl mx-auto flex flex-col space-y-6">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3">
-                <div>
-                  <span className="font-label-sm text-label-sm font-bold tracking-widest text-primary-fixed uppercase">Real-Time Field Telemetry</span>
-                  <h2 className="font-headline-sm text-headline-sm font-bold text-on-primary">Field Response & Incident Telemetry</h2>
-                </div>
-                <div className="flex items-center gap-2 bg-primary-container px-3 py-1.5 rounded text-label-sm font-label-sm text-on-primary-container">
-                  <span className="w-2 h-2 rounded-full bg-secondary-fixed animate-ping"></span>
-                  <span>[DEMO DATA — SYNCHRONIZED WITH STATE HUBS]</span>
-                </div>
-              </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                <div className="p-4 bg-primary-container rounded flex flex-col justify-between">
-                  <span className="font-label-md text-label-md text-on-primary-container">Active Rescue Incidents</span>
-                  <div className="flex items-baseline gap-2 mt-2">
-                    <span className="font-display text-display text-on-primary font-bold">42</span>
-                    <span className="font-body-sm text-body-sm text-secondary-fixed">Live cases</span>
-                  </div>
-                  <span className="font-body-sm text-body-sm text-on-primary-fixed-variant mt-1">Under active field dispatch</span>
-                </div>
-                <div className="p-4 bg-primary-container rounded flex flex-col justify-between">
-                  <span className="font-label-md text-label-md text-on-primary-container">Registered Response Teams</span>
-                  <div className="flex items-baseline gap-2 mt-2">
-                    <span className="font-display text-display text-on-primary font-bold">188</span>
-                    <span className="font-body-sm text-body-sm text-primary-fixed">Active squads</span>
-                  </div>
-                  <span className="font-body-sm text-body-sm text-on-primary-fixed-variant mt-1">Mobile rescue squads & ambulances</span>
-                </div>
-                <div className="p-4 bg-primary-container rounded flex flex-col justify-between">
-                  <span className="font-label-md text-label-md text-on-primary-container">Empanelled Veterinary Centers</span>
-                  <div className="flex items-baseline gap-2 mt-2">
-                    <span className="font-display text-display text-on-primary font-bold">312</span>
-                    <span className="font-body-sm text-body-sm text-primary-fixed">Clinical hubs</span>
-                  </div>
-                  <span className="font-body-sm text-body-sm text-on-primary-fixed-variant mt-1">District clinics & govt dispensaries</span>
-                </div>
-                <div className="p-4 bg-primary-container rounded flex flex-col justify-between">
-                  <span className="font-label-md text-label-md text-on-primary-container">Median Dispatch Time</span>
-                  <div className="flex items-baseline gap-2 mt-2">
-                    <span className="font-display text-display text-on-primary font-bold">14.8</span>
-                    <span className="font-body-sm text-body-sm text-secondary-fixed">Minutes</span>
-                  </div>
-                  <span className="font-body-sm text-body-sm text-on-primary-fixed-variant mt-1">Combined rural & urban intake latency</span>
-                </div>
-              </div>
-              <div className="flex items-center justify-between pt-2 text-body-sm font-body-sm text-primary-fixed-dim">
-                <span>Audited by Animal Welfare Board & State Veterinary Directorates • Synchronized at 10-second intervals</span>
-                <a className="font-label-md text-label-md font-bold text-secondary-fixed hover:underline flex items-center gap-1" href="#case-ledger">
-                  View Operational Network Registry →
-                </a>
-              </div>
-            </div>
-          </section>
-
-          {/* SECTION 2: PUBLIC CITIZEN SERVICES DIRECTORY */}
-          <section className="w-full py-12 px-4 lg:px-margin bg-surface" id="citizen-services">
-            <div className="max-w-7xl mx-auto flex flex-col space-y-8">
-              <div className="flex flex-col space-y-1">
-                <span className="font-label-sm text-label-sm font-bold text-secondary uppercase tracking-widest">Public Service Portals</span>
-                <h2 className="font-headline-lg text-headline-lg font-bold text-primary">Citizen & Public Services</h2>
-                <p className="font-body-md text-body-md text-on-surface-variant">Select an official service below to initiate assistance, request field intervention, or access certified clinical records.</p>
-              </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                <div className="bg-surface-container-lowest p-5 rounded flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow">
-                  <div>
-                    <div className="w-10 h-10 rounded bg-surface-container flex items-center justify-center text-primary mb-3">
-                      <span className="material-symbols-outlined text-[24px]">medical_services</span>
-                    </div>
-                    <h3 className="font-title-lg text-title-lg font-bold text-on-surface mb-2">Report an Injured Animal</h3>
-                    <p className="font-body-sm text-body-sm text-on-surface-variant">Submit immediate geo-tagged incident report with photo upload for street or domestic animals in distress.</p>
-                  </div>
-                  <a className="mt-4 pt-3 inline-flex items-center gap-1 font-label-md text-label-md font-bold text-primary hover:text-secondary transition-colors" href="#emergency-form">
-                    Access Service <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
-                  </a>
-                </div>
-                
-                <div className="bg-surface-container-lowest p-5 rounded flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow">
-                  <div>
-                    <div className="w-10 h-10 rounded bg-surface-container flex items-center justify-center text-primary mb-3">
-                      <span className="material-symbols-outlined text-[24px]">agriculture</span>
-                    </div>
-                    <h3 className="font-title-lg text-title-lg font-bold text-on-surface mb-2">Report Abandoned Livestock</h3>
-                    <p className="font-body-sm text-body-sm text-on-surface-variant">Notify local gaushalas, gram panchayat units, and municipal officers for stranded or abandoned cattle/equines.</p>
-                  </div>
-                  <a className="mt-4 pt-3 inline-flex items-center gap-1 font-label-md text-label-md font-bold text-primary hover:text-secondary transition-colors" href="#emergency-form">
-                    Access Service <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
-                  </a>
-                </div>
-
-                <div className="bg-surface-container-lowest p-5 rounded flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow">
-                  <div>
-                    <div className="w-10 h-10 rounded bg-surface-container flex items-center justify-center text-primary mb-3">
-                      <span className="material-symbols-outlined text-[24px]">local_hospital</span>
-                    </div>
-                    <h3 className="font-title-lg text-title-lg font-bold text-on-surface mb-2">Request Veterinary Assistance</h3>
-                    <p className="font-body-sm text-body-sm text-on-surface-variant">Connect with the nearest government veterinary hospital, mobile clinic, or tele-triage BVSc doctor.</p>
-                  </div>
-                  <a className="mt-4 pt-3 inline-flex items-center gap-1 font-label-md text-label-md font-bold text-primary hover:text-secondary transition-colors" href="#veterinary-network">
-                    Access Service <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
-                  </a>
-                </div>
-
-                <div className="bg-surface-container-lowest p-5 rounded flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow">
-                  <div>
-                    <div className="w-10 h-10 rounded bg-surface-container flex items-center justify-center text-primary mb-3">
-                      <span className="material-symbols-outlined text-[24px]">holiday_village</span>
-                    </div>
-                    <h3 className="font-title-lg text-title-lg font-bold text-on-surface mb-2">Find Nearby Animal Shelter</h3>
-                    <p className="font-body-sm text-body-sm text-on-surface-variant">Search verified shelters, accredited gaushalas, and canine rehabilitation centers by district jurisdiction.</p>
-                  </div>
-                  <a className="mt-4 pt-3 inline-flex items-center gap-1 font-label-md text-label-md font-bold text-primary hover:text-secondary transition-colors" href="#gis-network">
-                    Access Service <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
-                  </a>
-                </div>
-
-                <div className="bg-surface-container-lowest p-5 rounded flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow">
-                  <div>
-                    <div className="w-10 h-10 rounded bg-surface-container flex items-center justify-center text-primary mb-3">
-                      <span className="material-symbols-outlined text-[24px]">manage_search</span>
-                    </div>
-                    <h3 className="font-title-lg text-title-lg font-bold text-on-surface mb-2">Track a Rescue Case</h3>
-                    <p className="font-body-sm text-body-sm text-on-surface-variant">Check real-time clinical triage, admission status, and medical case sheet via your 10-digit Case ID.</p>
-                  </div>
-                  <a className="mt-4 pt-3 inline-flex items-center gap-1 font-label-md text-label-md font-bold text-primary hover:text-secondary transition-colors" href="#case-ledger">
-                    Access Service <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
-                  </a>
-                </div>
-
-                <div className="bg-surface-container-lowest p-5 rounded flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow">
-                  <div>
-                    <div className="w-10 h-10 rounded bg-surface-container flex items-center justify-center text-primary mb-3">
-                      <span className="material-symbols-outlined text-[24px]">vaccines</span>
-                    </div>
-                    <h3 className="font-title-lg text-title-lg font-bold text-on-surface mb-2">Animal Birth Control & Rabies</h3>
-                    <p className="font-body-sm text-body-sm text-on-surface-variant">Information and slot booking for municipal ABC sterilization drives and state anti-rabies vaccination clinics.</p>
-                  </div>
-                  <a className="mt-4 pt-3 inline-flex items-center gap-1 font-label-md text-label-md font-bold text-primary hover:text-secondary transition-colors" href="#health-guidelines">
-                    Access Service <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
-                  </a>
-                </div>
-
-                <div className="bg-surface-container-lowest p-5 rounded flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow">
-                  <div>
-                    <div className="w-10 h-10 rounded bg-surface-container flex items-center justify-center text-primary mb-3">
-                      <span className="material-symbols-outlined text-[24px]">handshake</span>
-                    </div>
-                    <h3 className="font-title-lg text-title-lg font-bold text-on-surface mb-2">Volunteer & Foster Network</h3>
-                    <p className="font-body-sm text-body-sm text-on-surface-variant">Official citizen registration for emergency transport volunteers, foster homes, and community feeder ID cards.</p>
-                  </div>
-                  <a className="mt-4 pt-3 inline-flex items-center gap-1 font-label-md text-label-md font-bold text-primary hover:text-secondary transition-colors" href="#institutional-framework">
-                    Access Service <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
-                  </a>
-                </div>
-
-                <div className="bg-surface-container-lowest p-5 rounded flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow">
-                  <div>
-                    <div className="w-10 h-10 rounded bg-surface-container flex items-center justify-center text-primary mb-3">
-                      <span className="material-symbols-outlined text-[24px]">call</span>
-                    </div>
-                    <h3 className="font-title-lg text-title-lg font-bold text-on-surface mb-2">Emergency Helpline Directory</h3>
-                    <p className="font-body-sm text-body-sm text-on-surface-variant">State-wise 24×7 animal helpline numbers, SPCA nodal officers, and rapid response units across India.</p>
-                  </div>
-                  <a className="mt-4 pt-3 inline-flex items-center gap-1 font-label-md text-label-md font-bold text-primary hover:text-secondary transition-colors" href="#institutional-framework">
-                    Access Service <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
-                  </a>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          {/* SECTION 4: GIS MAP & DISTRICT FINDER */}
-          <section className="w-full py-12 px-4 lg:px-margin bg-surface-container-low" id="gis-network">
-            <div className="max-w-7xl mx-auto flex flex-col space-y-6">
-              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-                <div>
-                  <span className="font-label-sm text-label-sm font-bold text-secondary uppercase tracking-widest">Geographic Spatial Grid</span>
-                  <h2 className="font-headline-lg text-headline-lg font-bold text-primary">Find Animal Support Near You</h2>
-                  <p className="font-body-md text-body-md text-on-surface-variant">Interactive spatial coverage across West Bengal, NCR, Gujarat, Uttar Pradesh, and partner state districts.</p>
-                </div>
-                <div className="flex items-center gap-2">
-                  <span className="w-2.5 h-2.5 rounded-full bg-secondary"></span>
-                  <span className="font-label-sm text-label-sm font-semibold text-on-surface">38 Active Mobile Vans on Patrol</span>
-                </div>
-              </div>
-              <div className="bg-surface-container-lowest p-4 rounded shadow-sm grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
-                <div className="md:col-span-4 relative">
-                  <span className="material-symbols-outlined absolute left-3 top-3 text-outline text-[20px]">search</span>
-                  <input className="w-full pl-10 pr-3 py-2.5 bg-surface rounded text-body-md font-body-md text-on-surface focus:outline-none focus:bg-surface-container-lowest" placeholder="Search by District or City" type="text" />
-                </div>
-                <div className="md:col-span-3 relative">
-                  <span className="material-symbols-outlined absolute left-3 top-3 text-outline text-[20px]">pin_drop</span>
-                  <input className="w-full pl-10 pr-3 py-2.5 bg-surface rounded text-body-md font-body-md text-on-surface focus:outline-none focus:bg-surface-container-lowest" placeholder="Postal PIN Code" type="text" />
-                </div>
-                <div className="md:col-span-3">
-                  <select className="w-full px-3 py-2.5 bg-surface rounded text-body-md font-body-md text-on-surface focus:outline-none">
-                    <option>All Public Facilities</option>
-                    <option>State Veterinary Polyclinic</option>
-                    <option>Registered Gaushala / Sanctuary</option>
-                    <option>Mobile Veterinary Dispensary (MVD)</option>
-                    <option>SPCA Canine Rescue Station</option>
-                  </select>
-                </div>
-                <div className="md:col-span-2">
-                  <button className="w-full bg-primary text-on-primary py-2.5 px-3 rounded font-label-md text-label-md font-bold flex items-center justify-center gap-1 hover:bg-primary-container transition-colors">
-                    <span className="material-symbols-outlined text-[18px]">my_location</span>
-                    Detect GPS
-                  </button>
-                </div>
-              </div>
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-                <div className="lg:col-span-8 bg-surface-container-lowest rounded overflow-hidden shadow-sm flex flex-col">
-                  <div className="w-full h-[420px] bg-cover bg-center relative" style={{backgroundImage: "url('https://lh3.googleusercontent.com/aida-public/AB6AXuBX0uETwFDIXOvEUtnTFTkRuiaRQE8Wh8u9ATQu-cFp898wdyoYzTh-aJhrTRDTi5IULXfMMvs4z6kEPZZBqnBMLD17DjDA4-7zak_tsliOjEIq2BPWS6kpROesTspcoVfUSJhFQSSe8-w4MqM8LoZygHE1NwkWt28h7SM5G0IRHG_rtloM1qixxRkQhJ2HHfguRNm75RBBUx4oRF_cD6swnya4V0dTrfzMuz7Jq_R7hD1nVWOCEsJS')"}}>
-                    <div className="absolute top-4 left-4 bg-surface-container-lowest/90 backdrop-blur-sm p-3 rounded shadow-sm max-w-xs space-y-1">
-                      <span className="font-label-sm text-label-sm font-bold text-primary block">GIS MAP LAYER: ACTIVE VET ASSETS</span>
-                      <p className="font-body-sm text-body-sm text-on-surface-variant">Showing certified facilities within 25 km radius of municipal center.</p>
-                      <div className="flex items-center gap-3 pt-2 text-label-sm font-label-sm text-on-surface">
-                        <span className="flex items-center gap-1"><span className="w-2.5 h-2.5 rounded-full bg-primary inline-block"></span> Hospital</span>
-                        <span className="flex items-center gap-1"><span className="w-2.5 h-2.5 rounded-full bg-secondary inline-block"></span> Shelter</span>
-                        <span className="flex items-center gap-1"><span className="w-2.5 h-2.5 rounded-full bg-tertiary-container inline-block"></span> Ambulance</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                <div className="lg:col-span-4 bg-surface-container-lowest rounded p-6 shadow-sm flex flex-col justify-between space-y-4">
-                  <div className="space-y-4">
-                    <div className="flex items-center justify-between pb-2">
-                      <span className="bg-primary text-on-primary font-label-sm text-label-sm font-bold px-2 py-0.5 rounded">SELECTED RECORD</span>
-                      <span className="font-label-sm text-label-sm text-outline font-mono">UID: WB-VET-0091</span>
-                    </div>
-                    <div>
-                      <h3 className="font-headline-sm text-headline-sm font-bold text-primary">Salt Lake State Veterinary Polyclinic</h3>
-                      <p className="font-body-sm text-body-sm text-secondary font-semibold mt-1">Ward 31, Bidhannagar, North 24 Parganas</p>
-                    </div>
-                    <div className="space-y-2 pt-2 text-body-sm font-body-sm text-on-surface">
-                      <div className="flex items-start gap-2">
-                        <span className="material-symbols-outlined text-primary text-[18px] shrink-0 mt-0.5">schedule</span>
-                        <span><strong>Operating Hours:</strong> 24×7 Trauma & In-patient Facility</span>
-                      </div>
-                      <div className="flex items-start gap-2">
-                        <span className="material-symbols-outlined text-primary text-[18px] shrink-0 mt-0.5">badge</span>
-                        <span><strong>Duty Medical Staff:</strong> 4 On-call Surgeons, 6 Veterinary Technicians</span>
-                      </div>
-                      <div className="flex items-start gap-2">
-                        <span className="material-symbols-outlined text-primary text-[18px] shrink-0 mt-0.5">biotech</span>
-                        <span><strong>Capabilities:</strong> Oxygen Support, Digital X-Ray, Large Animal Hydraulic Hoist</span>
-                      </div>
-                      <div className="flex items-start gap-2">
-                        <span className="material-symbols-outlined text-primary text-[18px] shrink-0 mt-0.5">contact_phone</span>
-                        <span><strong>Emergency Direct:</strong> +91 33 2337 4102 / Ext 14</span>
-                      </div>
-                    </div>
-                  </div>
-                  <div className="space-y-2 pt-4">
-                    <button className="w-full bg-primary text-on-primary py-2.5 rounded font-label-md text-label-md font-bold hover:bg-primary-container transition-colors flex items-center justify-center gap-2">
-                      <span className="material-symbols-outlined text-[18px]">directions</span>
-                      Get Route Navigation
-                    </button>
-                    <button className="w-full bg-surface-container text-on-surface py-2.5 rounded font-label-md text-label-md font-bold hover:bg-surface-container-high transition-colors">
-                      Dispatch Referral Case Here
-                    </button>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          {/* SECTION 5: ANIMAL HEALTH & LIVESTOCK WELFARE */}
-          <section className="w-full py-12 px-4 lg:px-margin bg-surface-container-lowest" id="health-guidelines">
-            <div className="max-w-7xl mx-auto flex flex-col space-y-8">
-              <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-                <div>
-                  <span className="font-label-sm text-label-sm font-bold text-secondary uppercase tracking-widest">Standard Operating Procedures</span>
-                  <h2 className="font-headline-lg text-headline-lg font-bold text-primary">Animal Health & Welfare Guidelines</h2>
-                  <p className="font-body-md text-body-md text-on-surface-variant">Official advisories, first aid standards, and preventive healthcare manuals issued by veterinary councils.</p>
-                </div>
-                <div className="shrink-0">
-                  <span className="font-label-sm text-label-sm font-semibold bg-surface-container-low px-3 py-1.5 rounded text-on-surface">
-                    Directive: AWBI/PUB/2024/77-R
-                  </span>
-                </div>
-              </div>
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                <div className="bg-surface-container-low p-6 rounded flex flex-col justify-between space-y-4">
-                  <div className="space-y-3">
-                    <div className="w-8 h-8 rounded bg-surface-container flex items-center justify-center text-primary font-bold font-mono">01</div>
-                    <h3 className="font-title-lg text-title-lg font-bold text-primary">Street Animal First Aid Protocol</h3>
-                    <ul className="space-y-2 text-body-sm font-body-sm text-on-surface-variant">
-                      <li>• Safe containment: approach in low stance; do not crowd traumatized canines.</li>
-                      <li>• Gentle wound flush: clean surface trauma with sterile saline or Betadine solution.</li>
-                      <li>• Strict prohibition: avoid human NSAIDs (Ibuprofen/Paracetamol is fatal to pets).</li>
-                      <li>• Keep animal insulated and warm; wait for certified field squad arrival.</li>
-                    </ul>
-                  </div>
-                  <a className="font-label-sm text-label-sm font-bold text-primary hover:underline flex items-center gap-1" href="#">
-                    Download SOP Manual (PDF 1.2 MB) →
-                  </a>
-                </div>
-                <div className="bg-surface-container-low p-6 rounded flex flex-col justify-between space-y-4">
-                  <div className="space-y-3">
-                    <div className="w-8 h-8 rounded bg-surface-container flex items-center justify-center text-primary font-bold font-mono">02</div>
-                    <h3 className="font-title-lg text-title-lg font-bold text-primary">Livestock Health & Seasonal Diseases</h3>
-                    <ul className="space-y-2 text-body-sm font-body-sm text-on-surface-variant">
-                      <li>• Lumpy Skin Disease (LSD): daily skin lesion surveillance and vector spraying.</li>
-                      <li>• FMD (Foot & Mouth Disease): adhere strictly to the biannual ring vaccination calendar.</li>
-                      <li>• Milch Cattle Hydration: supply electrolytes during acute heatwave conditions.</li>
-                      <li>• Immediate isolation of bovine livestock displaying nasal discharge or high fever.</li>
-                    </ul>
-                  </div>
-                  <a className="font-label-sm text-label-sm font-bold text-primary hover:underline flex items-center gap-1" href="#">
-                    Vaccination Schedule Chart →
-                  </a>
-                </div>
-                <div className="bg-surface-container-low p-6 rounded flex flex-col justify-between space-y-4">
-                  <div className="space-y-3">
-                    <div className="w-8 h-8 rounded bg-surface-container flex items-center justify-center text-primary font-bold font-mono">03</div>
-                    <h3 className="font-title-lg text-title-lg font-bold text-primary">Canine Anti-Rabies & ABC Protocols</h3>
-                    <ul className="space-y-2 text-body-sm font-body-sm text-on-surface-variant">
-                      <li>• Community dog vaccination: annual booster with ear-notch identification.</li>
-                      <li>• Pre- and post-bite management: scrub wound under running tap with carbolic soap for 15 min.</li>
-                      <li>• Animal Birth Control Rules 2023: mandatory catch-neuter-vaccinate-release to original territory.</li>
-                      <li>• Designated community feeding locations to prevent territorial disputes.</li>
-                    </ul>
-                  </div>
-                  <a className="font-label-sm text-label-sm font-bold text-primary hover:underline flex items-center gap-1" href="#">
-                    ABC Rules 2023 Gazette →
-                  </a>
-                </div>
-                <div className="bg-surface-container-low p-6 rounded flex flex-col justify-between space-y-4">
-                  <div className="space-y-3">
-                    <div className="w-8 h-8 rounded bg-surface-container flex items-center justify-center text-primary font-bold font-mono">04</div>
-                    <h3 className="font-title-lg text-title-lg font-bold text-primary">Emergency Avian & Equine Care</h3>
-                    <ul className="space-y-2 text-body-sm font-body-sm text-on-surface-variant">
-                      <li>• Glass-coated manja injuries: cut kite string without pulling; wrap wings in towel.</li>
-                      <li>• Working equines: restrict heavy load carriage between 11:00 AM – 3:30 PM in summer.</li>
-                      <li>• Hoof hygiene: clean daily to mitigate bacterial hoof rot during monsoon seasons.</li>
-                      <li>• Avian dehydration: offer oral electrolyte drops using a sterile needleless syringe.</li>
-                    </ul>
-                  </div>
-                  <a className="font-label-sm text-label-sm font-bold text-primary hover:underline flex items-center gap-1" href="#">
-                    Equine Care Standards Guide →
-                  </a>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          {/* SECTION 6: RECENT RESCUE & WELFARE CASES */}
-          <section className="w-full py-12 px-4 lg:px-margin bg-surface" id="case-ledger">
-            <div className="max-w-7xl mx-auto flex flex-col space-y-6">
-              <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-                <div>
-                  <span className="font-label-sm text-label-sm font-bold text-secondary uppercase tracking-widest">Public Accountability Ledger</span>
-                  <h2 className="font-headline-lg text-headline-lg font-bold text-primary">Recent Rescue & Welfare Incident Ledger</h2>
-                  <p className="font-body-md text-body-md text-on-surface-variant">Real-time log of public incident reports, field responder assignments, and verified clinical outcomes.</p>
-                </div>
-                <div className="flex items-center gap-2">
-                  <input className="px-3 py-2 bg-surface-container-lowest rounded text-body-sm font-body-sm text-on-surface focus:outline-none" placeholder="Filter by Case ID (e.g. PS-WB-...)" type="text" />
-                  <button className="bg-primary text-on-primary px-4 py-2 rounded font-label-sm text-label-sm font-bold">Search</button>
-                </div>
-              </div>
-              <div className="w-full overflow-x-auto rounded bg-surface-container-lowest shadow-sm">
-                <table className="w-full text-left font-body-sm text-body-sm">
-                  <thead>
-                    <tr className="bg-surface-container-low text-on-surface font-label-md text-label-md">
-                      <th className="py-3 px-4">Case ID</th>
-                      <th className="py-3 px-4">Date & Time</th>
-                      <th className="py-3 px-4">District / Location</th>
-                      <th className="py-3 px-4">Species / Category</th>
-                      <th className="py-3 px-4">Reported Incident</th>
-                      <th className="py-3 px-4">Assigned Team</th>
-                      <th className="py-3 px-4">Clinical Status</th>
-                    </tr>
-                  </thead>
-                  <tbody className="text-on-surface">
-                    <tr className="hover:bg-surface-container-low transition-colors">
-                      <td className="py-3 px-4 font-mono font-bold text-primary">PS-WB-9421</td>
-                      <td className="py-3 px-4 text-on-surface-variant">24 Oct 2024, 09:15</td>
-                      <td className="py-3 px-4 font-medium">Kolkata, Shambazar</td>
-                      <td className="py-3 px-4">Canine (Indie Stray)</td>
-                      <td className="py-3 px-4 text-on-surface-variant">Deep laceration on paw, vehicular trauma</td>
-                      <td className="py-3 px-4">North Kolkata Squad #04</td>
-                      <td className="py-3 px-4">
-                        <span className="inline-flex items-center px-2 py-0.5 rounded text-label-sm font-label-sm bg-secondary-fixed text-on-secondary-fixed font-bold">[ Under Treatment ]</span>
-                      </td>
-                    </tr>
-                    <tr className="hover:bg-surface-container-low transition-colors bg-surface-container-low/30">
-                      <td className="py-3 px-4 font-mono font-bold text-primary">PS-GJ-4401</td>
-                      <td className="py-3 px-4 text-on-surface-variant">24 Oct 2024, 08:30</td>
-                      <td className="py-3 px-4 font-medium">Anand, Rural Gujarat</td>
-                      <td className="py-3 px-4">Desi Gir Calf</td>
-                      <td className="py-3 px-4 text-on-surface-variant">Dehydrated, separated from dam on highway</td>
-                      <td className="py-3 px-4">Kaira District Mobile Vet Unit</td>
-                      <td className="py-3 px-4">
-                        <span className="inline-flex items-center px-2 py-0.5 rounded text-label-sm font-label-sm bg-primary-fixed text-on-primary-fixed font-bold">[ Admitted to Goshala ]</span>
-                      </td>
-                    </tr>
-                    <tr className="hover:bg-surface-container-low transition-colors">
-                      <td className="py-3 px-4 font-mono font-bold text-primary">PS-DL-9182</td>
-                      <td className="py-3 px-4 text-on-surface-variant">23 Oct 2024, 18:40</td>
-                      <td className="py-3 px-4 font-medium">Hauz Khas, New Delhi</td>
-                      <td className="py-3 px-4">Canine (Community Dog)</td>
-                      <td className="py-3 px-4 text-on-surface-variant">Suspected limb fracture, immobile</td>
-                      <td className="py-3 px-4">South Delhi SPCA Unit</td>
-                      <td className="py-3 px-4">
-                        <span className="inline-flex items-center px-2 py-0.5 rounded text-label-sm font-label-sm bg-surface-container text-on-surface font-bold">[ Closed / Rehabilitated ]</span>
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 bg-surface-container-low rounded text-body-sm font-body-sm text-on-surface-variant">
-                <span>Displaying latest active cases currently deployed across state control rooms.</span>
-                <div className="flex items-center gap-4">
-                  <a className="font-label-md text-label-md font-bold text-primary hover:underline flex items-center gap-1" href="#">
-                    <span className="material-symbols-outlined text-[16px]">picture_as_pdf</span>
-                    Download Monthly Case Gazette (PDF)
-                  </a>
-                  <span className="opacity-40">|</span>
-                  <a className="font-label-md text-label-md font-bold text-primary hover:underline" href="#">
-                    Search Public Archive →
-                  </a>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          {/* SECTION 7: VETERINARY NETWORK & CLINICAL TRIAGE */}
-          <section className="w-full py-12 px-4 lg:px-margin bg-surface-container-lowest" id="veterinary-network">
-            <div className="max-w-7xl mx-auto flex flex-col space-y-8">
-              <div className="flex flex-col space-y-1">
-                <span className="font-label-sm text-label-sm font-bold text-secondary uppercase tracking-widest">Clinical Governance</span>
-                <h2 className="font-headline-lg text-headline-lg font-bold text-primary">Accredited Veterinary Support Network</h2>
-                <p className="font-body-md text-body-md text-on-surface-variant">Every reported distress case is overseen by qualified veterinary surgeons registered under the Veterinary Council of India (VCI).</p>
-              </div>
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                <div className="lg:col-span-6 relative rounded overflow-hidden shadow-sm bg-surface-container">
-                  <img alt="Veterinarian examining cattle in rural clinic" className="w-full h-[460px] object-cover object-center" src="https://lh3.googleusercontent.com/aida/AEtjO1XH2g_nH2yg6kdHkMGJTMmHf3eoFOOvBWQBlhGmeJ6N7_bGfUSh9eVZjSRMscf9FxJ9LNzb7dxytK1AEseGdWhIZNk22o6bd3El7WlMxHnfIfOz99SCMF9TX60fize7xC1iZ58duCq19Wzy28me9udVXGIyg030gpJ-JH6g58xC9V-TYLnXGEPX9n_TteXRpdHAa--eKxGGWuE-XvHo2VCuuaSpFIJf_Q7DuqFFUEyOAKd42sEUNJ9B-m4" />
-                  <div className="p-3 bg-surface-container-lowest text-body-sm font-body-sm text-on-surface-variant">
-                    <strong>Field Clinical Protocol:</strong> Registered BVSc officer administering pulmonary auscultation and triage to indigenous cattle at an empanelled rural dispensary.
-                  </div>
-                </div>
-                <div className="lg:col-span-6 flex flex-col space-y-5">
-                  <div className="p-4 bg-surface-container-low rounded space-y-2">
-                    <div className="flex items-center gap-2">
-                      <span className="material-symbols-outlined text-primary text-[22px]">verified_user</span>
-                      <h3 className="font-title-lg text-title-lg font-bold text-primary">Verified BVSc & AH Practitioners</h3>
-                    </div>
-                    <p className="font-body-sm text-body-sm text-on-surface-variant">All clinical interventions, anesthesia approvals, and antibiotic regimens require direct authentication by state-licensed veterinary officers, preventing unqualified quackery.</p>
-                  </div>
-                  <div className="p-4 bg-surface-container-low rounded space-y-2">
-                    <div className="flex items-center gap-2">
-                      <span className="material-symbols-outlined text-primary text-[22px]">receipt_long</span>
-                      <h3 className="font-title-lg text-title-lg font-bold text-primary">Digital Treatment Sheets & Prescriptions</h3>
-                    </div>
-                    <p className="font-body-sm text-body-sm text-on-surface-variant">Complete digitized audit trail for administered anti-serums, rabies vaccines, and controlled pain medications logged to the permanent animal case registry.</p>
-                  </div>
-                  <div className="p-4 bg-surface-container-low rounded space-y-2">
-                    <div className="flex items-center gap-2">
-                      <span className="material-symbols-outlined text-primary text-[22px]">airport_shuttle</span>
-                      <h3 className="font-title-lg text-title-lg font-bold text-primary">Mobile Veterinary Dispensaries (MVD)</h3>
-                    </div>
-                    <p className="font-body-sm text-body-sm text-on-surface-variant">Fleet of government-aligned mobile surgical ambulances equipped with ultrasonic diagnostics, wound debridement kits, and hydraulic recumbent animal stretchers.</p>
-                  </div>
-                  <div className="pt-2">
-                    <button className="bg-primary text-on-primary px-6 py-3 rounded font-label-md text-label-md font-bold tracking-wide hover:bg-primary-container transition-colors shadow-sm">
-                      VETERINARY DIRECTORY & CONSULTATION PROTOCOL →
-                    </button>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          {/* SECTION 8: SANCTUARY & GAUSHALA SPOTLIGHT */}
-          <section className="w-full py-10 px-4 lg:px-margin bg-surface-container-low">
-            <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-              <div className="lg:col-span-5 flex flex-col space-y-3">
-                <span className="font-label-sm text-label-sm font-bold text-secondary uppercase tracking-widest">Sanctuary Capacity Management</span>
-                <h2 className="font-headline-md text-headline-md font-bold text-primary">Ethical Rehabilitation & Bovine Sanctuary Linkage</h2>
-                <p className="font-body-md text-body-md text-on-surface-variant">
-                  PashuSahay maintains continuous telemetry with over 1,400 registered gaushalas across Gujarat, Rajasthan, and Haryana. Recovering indigenous cattle, calves, and retired draft animals receive lifelong dignified pasture care and feed subsidies.
-                </p>
-                <div className="pt-2 flex items-center gap-4 text-body-sm font-body-sm text-on-surface">
-                  <div>
-                    <span className="block font-bold text-headline-sm text-primary">1,420+</span>
-                    <span>Registered Gaushalas</span>
-                  </div>
-                  <div className="h-8 w-px bg-outline-variant"></div>
-                  <div>
-                    <span className="block font-bold text-headline-sm text-primary">48,000+</span>
-                    <span>Cattle Maintained</span>
-                  </div>
-                </div>
-              </div>
-              <div className="lg:col-span-7 overflow-hidden rounded shadow-sm bg-surface-container-lowest">
-                <img alt="Gir cattle sanctuary" className="w-full h-80 object-cover object-center" src="https://lh3.googleusercontent.com/aida/AEtjO1XB3ow5BWlafHYmvW21L4e-kGs36QsaP4joNJuZTTJJlkuUZaKFfkc-RyTatax0m-_LOFv62nZnP3k98lLLn1GtwAVnTKU9W2lEN22bAWAa_Psjz69iYdz8mXpivGaSCBMzE97_aI3-DnCXkfcuTkqfdpW_UDyh5ti_LiBXcOCP0TVoKkAIBupQ9XB4HkGRiZ2MmcWccCKF87oRZNRXxetjxfD1_Ri31dKFwYOp_McNJIJeno2yP7q_MFg" />
-                <div className="p-3 text-label-sm font-label-sm text-on-surface-variant flex items-center justify-between">
-                  <span>Official Gir Sanctuary Unit, Kathiawar Region</span>
-                  <span className="font-mono text-primary font-bold">STATE REG #GJ-AH-2021-99</span>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          {/* SECTION 9: INSTITUTIONAL & GOVERNMENT COORDINATION */}
-          <section className="w-full py-12 px-4 lg:px-margin bg-surface-container-lowest" id="institutional-framework">
-            <div className="max-w-7xl mx-auto flex flex-col space-y-8">
-              <div className="flex flex-col space-y-1">
-                <span className="font-label-sm text-label-sm font-bold text-secondary uppercase tracking-widest">Collaborative Public Governance</span>
-                <h2 className="font-headline-lg text-headline-lg font-bold text-primary">Institutional Coordination Framework</h2>
-                <p className="font-body-md text-body-md text-on-surface-variant">PashuSahay operates in direct synchronization with statutory animal welfare bodies, urban local bodies, and civic entities.</p>
-              </div>
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <div className="p-5 bg-surface rounded flex flex-col justify-between space-y-3">
-                  <div className="space-y-2">
-                    <span className="font-label-sm text-label-sm font-bold px-2 py-0.5 bg-primary text-on-primary rounded inline-block">GOVERNMENT LEVEL</span>
-                    <h3 className="font-title-lg text-title-lg font-bold text-primary">State Animal Husbandry Departments</h3>
-                    <p className="font-body-sm text-body-sm text-on-surface-variant">Statutory policy alignment, integration with district veterinary polyclinics, and disbursement of state livestock vaccination programs.</p>
-                  </div>
-                  <span className="text-label-sm font-label-sm text-primary font-semibold">Jurisdiction: 28 States & 8 UTs</span>
-                </div>
-                <div className="p-5 bg-surface rounded flex flex-col justify-between space-y-3">
-                  <div className="space-y-2">
-                    <span className="font-label-sm text-label-sm font-bold px-2 py-0.5 bg-primary text-on-primary rounded inline-block">MUNICIPAL LEVEL</span>
-                    <h3 className="font-title-lg text-title-lg font-bold text-primary">Urban Local Bodies & Municipalities</h3>
-                    <p className="font-body-sm text-body-sm text-on-surface-variant">Animal Birth Control (ABC) compliance monitoring, urban street animal census data, and coordinated rabies containment zones.</p>
-                  </div>
-                  <span className="text-label-sm font-label-sm text-primary font-semibold">120+ ULBs Synchronized</span>
-                </div>
-                <div className="p-5 bg-surface rounded flex flex-col justify-between space-y-3">
-                  <div className="space-y-2">
-                    <span className="font-label-sm text-label-sm font-bold px-2 py-0.5 bg-secondary text-on-secondary rounded inline-block">STATUTORY SPCA</span>
-                    <h3 className="font-title-lg text-title-lg font-bold text-primary">District SPCAs</h3>
-                    <p className="font-body-sm text-body-sm text-on-surface-variant">Legal cruelty complaint processing under IPC 428/429 & PCA Act, liaison with local police station houses, and rapid animal impoundment.</p>
-                  </div>
-                  <span className="text-label-sm font-label-sm text-primary font-semibold">District Magistrate Chaired</span>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          {/* SECTION 10: OFFICIAL NOTICES, GAZETTES & CIRCULARS */}
-          <section className="w-full py-12 px-4 lg:px-margin bg-surface" id="notices">
-            <div className="max-w-7xl mx-auto flex flex-col space-y-6">
-              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-                <div>
-                  <span className="font-label-sm text-label-sm font-bold text-secondary uppercase tracking-widest">Public Gazette & Notices</span>
-                  <h2 className="font-headline-lg text-headline-lg font-bold text-primary">Official Notices & Circulars</h2>
-                  <p className="font-body-md text-body-md text-on-surface-variant">Statutory regulations, public health advisories, and administrative circulars for open download.</p>
-                </div>
-                <a className="font-label-md text-label-md font-bold text-primary hover:underline" href="#">
-                  View All Gazettes Archive (2020–2024) →
-                </a>
-              </div>
-              <div className="bg-surface-container-lowest rounded shadow-sm">
-                <div className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-surface-container-low transition-colors">
-                  <div className="flex items-start gap-4">
-                    <span className="material-symbols-outlined text-secondary text-[28px] shrink-0 mt-1">description</span>
-                    <div>
-                      <div className="flex items-center gap-2">
-                        <span className="font-label-sm text-label-sm font-bold text-secondary">Circular #08/2024</span>
-                        <span className="text-body-sm text-body-sm text-outline">Date: 22 Oct 2024</span>
-                      </div>
-                      <h4 className="font-title-md text-title-md font-bold text-on-surface">Revised Standard Operating Procedures for Municipal Animal Birth Control (ABC) Implementation</h4>
-                      <p className="font-body-sm text-body-sm text-on-surface-variant">Includes mandatory post-op stay durations, CCTV monitoring in surgical suites, and humane cage transportation criteria.</p>
-                    </div>
-                  </div>
-                  <a className="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 bg-surface-container text-primary rounded font-label-sm text-label-sm font-bold hover:bg-surface-container-high transition-colors" href="#">
-                    <span className="material-symbols-outlined text-[16px]">download</span>
-                    PDF (240 KB)
-                  </a>
-                </div>
-                <div className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-surface-container-low transition-colors border-t border-outline-variant/30">
-                  <div className="flex items-start gap-4">
-                    <span className="material-symbols-outlined text-secondary text-[28px] shrink-0 mt-1">description</span>
-                    <div>
-                      <div className="flex items-center gap-2">
-                        <span className="font-label-sm text-label-sm font-bold text-secondary">Advisory #14/2024</span>
-                        <span className="text-body-sm text-body-sm text-outline">Date: 18 Oct 2024</span>
-                      </div>
-                      <h4 className="font-title-md text-title-md font-bold text-on-surface">State-wide Surveillance and Ring Vaccination Protocol for Bovine Lumpy Skin Disease</h4>
-                      <p className="font-body-sm text-body-sm text-on-surface-variant">Guidelines for cattle movement restrictions, goat pox vaccine dosage, and mandatory biosecurity in dairy clusters.</p>
-                    </div>
-                  </div>
-                  <a className="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 bg-surface-container text-primary rounded font-label-sm text-label-sm font-bold hover:bg-surface-container-high transition-colors" href="#">
-                    <span className="material-symbols-outlined text-[16px]">download</span>
-                    PDF (410 KB)
-                  </a>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          {/* SECTION 11: CITIZEN EMERGENCY INTAKE FORM */}
-          <section className="w-full py-12 px-4 lg:px-margin bg-surface-container-low" id="emergency-form">
-            <div className="max-w-4xl mx-auto flex flex-col space-y-6">
-              <div className="bg-surface-container-lowest p-6 lg:p-8 rounded shadow-sm space-y-6">
-                <div className="space-y-2 pb-4">
-                  <div className="inline-flex items-center gap-2 bg-secondary text-on-secondary px-3 py-1 rounded text-label-sm font-label-sm font-bold uppercase">
-                    <span className="material-symbols-outlined text-[16px]">e911_emergency</span>
-                    EMERGENCY TELEMETRY INTAKE
-                  </div>
-                  <h2 className="font-headline-lg text-headline-lg font-bold text-primary">Submit an Animal Emergency Report</h2>
-                  <p className="font-body-md text-body-md text-on-surface-variant">
-                    Citizens can report injured, diseased, or trapped animals. Submissions are instantly routed to the nearest accredited response squad and logged onto the state triage board.
-                  </p>
-                </div>
-                <form className="space-y-6" onSubmit={(e) => { e.preventDefault(); alert("Incident Report Successfully Transmitted!"); }}>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                    <div className="space-y-1.5">
-                      <label className="block font-label-md text-label-md text-on-surface">Animal Category <span className="text-secondary font-bold">*</span></label>
-                      <select className="w-full h-11 px-3 bg-surface rounded text-body-md font-body-md text-on-surface focus:outline-none focus:bg-surface-container-lowest" required>
-                        <option value="">Select Species / Category</option>
-                        <option>Stray Dog (Indie)</option>
-                        <option>Desi Cow / Bullock</option>
-                        <option>Buffalo</option>
-                        <option>Goat / Sheep</option>
-                        <option>Cat (Feline)</option>
-                        <option>Equine (Horse / Mule / Donkey)</option>
-                        <option>Avian (Bird / Pigeon / Kite)</option>
-                        <option>Wildlife / Non-Domestic (Forest Dept Escalation)</option>
-                      </select>
-                    </div>
-                    <div className="space-y-1.5">
-                      <label className="block font-label-md text-label-md text-on-surface">Emergency Urgency Level <span className="text-secondary font-bold">*</span></label>
-                      <select className="w-full h-11 px-3 bg-surface rounded text-body-md font-body-md text-on-surface focus:outline-none focus:bg-surface-container-lowest" required>
-                        <option value="">Select Clinical Triage State</option>
-                        <option>Critical Trauma / Hit & Run / Unconscious</option>
-                        <option>Limb Fracture / Profuse Bleeding</option>
-                        <option>Severe Maggot Wound / Skin Infection</option>
-                        <option>Abandoned Neonate Pup / Calf without Mother</option>
-                        <option>Trapped in Drain / High-rise / Well</option>
-                        <option>Suspected Rabies / Aggressive Neurological Symptoms</option>
-                      </select>
-                    </div>
-                  </div>
-                  <div className="grid grid-cols-1 md:grid-cols-12 gap-5">
-                    <div className="md:col-span-8 space-y-1.5">
-                      <label className="block font-label-md text-label-md text-on-surface">Incident Location & District <span className="text-secondary font-bold">*</span></label>
-                      <div className="relative">
-                        <input className="w-full h-11 pl-3 pr-28 bg-surface rounded text-body-md font-body-md text-on-surface focus:outline-none focus:bg-surface-container-lowest" placeholder="Street Address, Ward Number, District" required type="text" />
-                        <button className="absolute right-1.5 top-1.5 h-8 px-2.5 bg-surface-container hover:bg-surface-container-high rounded text-label-sm font-label-sm font-bold text-primary flex items-center gap-1 transition-colors" type="button">
-                          <span className="material-symbols-outlined text-[16px]">gps_fixed</span>
-                          Auto-GPS
-                        </button>
-                      </div>
-                    </div>
-                    <div className="md:col-span-4 space-y-1.5">
-                      <label className="block font-label-md text-label-md text-on-surface">PIN Code <span className="text-secondary font-bold">*</span></label>
-                      <input className="w-full h-11 px-3 bg-surface rounded text-body-md font-body-md text-on-surface focus:outline-none focus:bg-surface-container-lowest" placeholder="6-digit PIN" required type="text" />
-                    </div>
-                  </div>
-                  <div className="space-y-1.5">
-                    <label className="block font-label-md text-label-md text-on-surface">Specific Landmark / Nearest Gate or Pole</label>
-                    <input className="w-full h-11 px-3 bg-surface rounded text-body-md font-body-md text-on-surface focus:outline-none focus:bg-surface-container-lowest" placeholder="e.g., Opposite Anand Milk Dairy Gate or Near Shyambazar Metro Gate 3" type="text" />
-                  </div>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                    <div className="space-y-1.5">
-                      <label className="block font-label-md text-label-md text-on-surface">Reporting Citizen Full Name <span className="text-secondary font-bold">*</span></label>
-                      <input className="w-full h-11 px-3 bg-surface rounded text-body-md font-body-md text-on-surface focus:outline-none" placeholder="Full Name" required type="text" />
-                    </div>
-                    <div className="space-y-1.5">
-                      <label className="block font-label-md text-label-md text-on-surface">Mobile Number <span className="text-secondary font-bold">*</span></label>
-                      <input className="w-full h-11 px-3 bg-surface rounded text-body-md font-body-md text-on-surface focus:outline-none" placeholder="10-digit Mobile Number" required type="tel" />
-                    </div>
-                  </div>
-                  <div className="pt-2">
-                    <button className="w-full bg-primary hover:bg-primary-container text-on-primary py-4 px-6 rounded font-title-md text-title-md font-bold tracking-wide transition-colors flex items-center justify-center gap-2 shadow-sm" type="submit">
-                      <span className="material-symbols-outlined text-[22px]">send</span>
-                      DISPATCH EMERGENCY REPORT
-                    </button>
-                  </div>
-                </form>
-              </div>
-            </div>
-          </section>
-        </div>
-      </main>
-
-      <footer className="w-full bg-primary text-on-primary pt-12 pb-8">
-        <div className="max-w-7xl mx-auto px-4 lg:px-margin">
-          <div className="pb-8 mb-8 bg-primary-container p-6 rounded-lg flex flex-col md:flex-row md:items-center justify-between gap-4">
-            <div className="flex flex-col">
-              <span className="font-headline-sm text-headline-sm font-bold text-on-primary">PashuSahay — Digital Animal Welfare Network</span>
-              <span className="font-body-md text-body-md text-on-primary-container">National Animal Welfare, Livestock Health & Emergency Response Digital Infrastructure</span>
-            </div>
-            <div className="flex items-center gap-3">
-              <a className="bg-secondary text-on-secondary px-4 py-2 rounded font-label-md text-label-md font-semibold hover:bg-on-secondary-container transition-colors" href="#emergency-form">Emergency SOS</a>
-              <a className="bg-surface-container-lowest text-primary px-4 py-2 rounded font-label-md text-label-md font-semibold hover:bg-surface-container-low transition-colors" href="#">National Helpdesk</a>
-            </div>
-          </div>
-          <div className="pt-8 mt-4 bg-primary flex flex-col md:flex-row items-center justify-between gap-4 font-body-sm text-body-sm text-primary-fixed-dim">
-            <p>Website content managed by Department of Animal Welfare & Veterinary Infrastructure • Designed for Citizen Accessibility (GIGW Compliant)</p>
-            <p>Portal Version 3.4.1 • Last Updated: 24 October 2024</p>
-          </div>
-        </div>
-      </footer>
     </div>
   );
 }
