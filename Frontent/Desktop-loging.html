@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PashuSahay – Secure Access Portal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0e2a22; --deep:#0b2e25; --green:#0f5a45; --mint:#d9efe4; --lime:#8fe3a5;
+  --paper:#faf8f4; --field:#fff; --line:#d9d6cd; --muted:#5b6660; --rust:#b8481f; --amber:#f0a35e;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--paper);display:flex;flex-direction:column;min-height:100vh}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+
+/* top bars */
+.gov{background:#0a211b;color:#e8efe9;font-size:13px;padding:10px 30px;display:flex;justify-content:space-between;align-items:center}
+.gov span{opacity:.6;margin:0 10px}
+.nav{background:var(--deep);color:#dbe7df;font-size:13px;padding:10px 30px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;border-top:1px solid #163a30}
+.nav .brand{font-family:Outfit;font-weight:600;font-size:17px;color:#fff}
+.nav .pill{background:rgba(143,227,165,.12);color:var(--lime);padding:5px 12px;border-radius:99px;font-size:12px;letter-spacing:.04em;margin-right:auto}
+.nav .tools{display:flex;gap:22px;font-size:12.5px}
+
+/* split */
+main{flex:1;display:grid;grid-template-columns:60% 40%}
+.hero{position:relative;color:#fff;padding:70px 70px 40px;display:flex;flex-direction:column;
+  background:linear-gradient(180deg,rgba(8,36,29,.82),rgba(8,36,29,.94)),
+  radial-gradient(circle at 70% 35%,#3c5a4c 0,#16372d 60%) ;
+  /* Replace with your photo: url('hero.jpg') center/cover */
+}
+.badge{align-self:flex-start;background:rgba(255,255,255,.1);color:var(--lime);padding:9px 18px;border-radius:99px;font-size:13.5px;letter-spacing:.08em;font-weight:500}
+.hero h1.logo{font-family:Outfit;font-size:40px;margin-top:26px;display:flex;align-items:center;gap:12px}
+.ver{font:500 13px "JetBrains Mono",monospace;background:#e9e0b6;color:#4a4020;padding:3px 9px;border-radius:5px}
+.hero .sub{margin-top:8px;max-width:640px;color:#cfdcd3;font-size:16px;line-height:1.4}
+.hero .spacer{flex:1}
+.rule{width:60px;height:4px;background:var(--amber);border-radius:2px;margin-bottom:22px}
+.hero h2{font-family:Outfit;font-size:46px;line-height:1.08;letter-spacing:-.02em;max-width:700px}
+.hero p.lead{margin-top:26px;font-size:21px;line-height:1.45;color:#d3e0d7;max-width:700px;font-weight:300}
+.chips{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
+.chip{background:rgba(0,0,0,.35);padding:9px 16px;border-radius:99px;font-size:15px;display:flex;align-items:center;gap:9px}
+.chip i{width:8px;height:8px;border-radius:50%;background:var(--amber)}
+.chip:nth-child(2) i{background:var(--lime)}
+.status{margin-top:auto;padding-top:90px;display:flex;gap:46px;align-items:center;font-size:15px;color:#d3e0d7}
+.status .live{display:flex;gap:14px;align-items:center;max-width:520px}
+.dot{width:12px;height:12px;border-radius:50%;background:#4cd26f;box-shadow:0 0 0 4px rgba(76,210,111,.2);flex:none}
+.mono{font:400 12.5px "JetBrains Mono",monospace;letter-spacing:.1em;color:#9db0a5}
+
+/* login */
+.panel{background:var(--paper);padding:50px 60px;display:flex;flex-direction:column;justify-content:center}
+.card{max-width:520px;width:100%;margin:0 auto}
+.tag{display:inline-block;background:var(--mint);color:var(--green);padding:8px 16px;border-radius:6px;font-size:13.5px;letter-spacing:.06em;font-weight:500}
+h3{font-family:Outfit;font-size:38px;letter-spacing:-.02em;margin:18px 0 14px}
+.intro{color:#33433b;line-height:1.65;font-size:15px}
+.lbl{display:block;margin:34px 0 10px;font-size:14.5px;letter-spacing:.04em}
+.roles{display:grid;grid-template-columns:repeat(4,1fr);background:#ece9e1;border-radius:10px;padding:5px;gap:4px}
+.roles button{border:0;background:transparent;padding:11px 6px;border-radius:7px;font-size:15px;color:#33433b}
+.roles button[aria-pressed="true"]{background:var(--green);color:#fff;font-weight:500;box-shadow:0 2px 4px rgba(0,0,0,.2)}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:22px}
+.row label{font-weight:500;font-size:15px}
+.hint{font:400 12px "JetBrains Mono",monospace;background:var(--mint);color:var(--green);padding:4px 8px;border-radius:4px}
+.forgot{color:var(--rust);font-size:14px;font-weight:500}
+.input{display:flex;align-items:center;gap:12px;background:var(--field);border-radius:8px;padding:0 18px;height:56px;margin-top:8px;border:1px solid transparent}
+.input:focus-within{border-color:var(--green)}
+.input input{flex:1;border:0;outline:0;background:transparent;font:inherit;font-size:15px;color:var(--ink);height:100%}
+.input input::placeholder{color:#a3a8a3}
+.input svg{width:20px;height:20px;stroke:#6b756f;fill:none;stroke-width:1.6;flex:none}
+.input button{border:0;background:none;display:flex}
+.cta{width:100%;height:55px;margin-top:26px;background:var(--green);color:#fff;border:0;border-radius:8px;font-size:15px;letter-spacing:.06em;font-weight:500}
+.cta:hover{background:#0c4a39}
+.otp{display:block;text-align:center;margin:28px auto 0;color:var(--green);font-weight:500;background:none;border:0;font-size:15px}
+.or{display:flex;align-items:center;gap:18px;margin:26px 0;color:#778;font-size:13px;letter-spacing:.1em}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.signup{text-align:center;font-size:15px;color:#33433b}
+.signup a{color:var(--green);font-weight:600}
+.note{margin-top:26px;background:#eceae2;border-radius:8px;padding:14px 16px;font-size:12.5px;line-height:1.4;color:var(--muted);display:flex;gap:12px}
+.note b{color:#444}
+.urgent{margin-top:20px;background:#f6e9e2;border-radius:10px;padding:16px;display:flex;align-items:center;gap:14px}
+.urgent .ico{width:40px;height:40px;border-radius:50%;background:#fbd9c7;display:grid;place-items:center;flex:none}
+.urgent .t{flex:1;font-size:14px;color:#5b4a42;line-height:1.4}
+.urgent .t b{display:block;color:var(--rust);font-size:15px;margin-bottom:3px}
+.report{background:var(--rust);color:#fff;padding:12px 15px;border-radius:6px;font-size:14px;font-weight:600;letter-spacing:.04em;white-space:nowrap}
+
+footer{background:#0a211b;color:#aab9b0;font-size:13.5px;padding:16px 30px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+footer .l{display:flex;gap:28px;flex-wrap:wrap}
+footer b{color:#f7d9a8;font-weight:500}
+
+@media(max-width:960px){
+  main{grid-template-columns:1fr}
+  .hero{padding:40px 24px}
+  .hero h2{font-size:32px}
+  .status{padding-top:40px;flex-wrap:wrap;gap:20px}
+  .panel{padding:36px 22px}
+  .nav .tools,.gov .r{display:none}
+  .roles{grid-template-columns:repeat(2,1fr)}
+}
+@media(prefers-reduced-motion:no-preference){.cta,.report{transition:background .15s}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="gov">
+    <div>🏛 भारत सरकार <span>|</span> Government of India <span>•</span> <b style="background:#3a3a1f;padding:3px 9px;border-radius:4px;font-weight:500;font-size:12px;color:#f0d98a">National Portal</b></div>
+    <div class="r">हिन्दी <span>|</span> English <span>•</span> Accessibility <span>•</span> Help</div>
+  </div>
+  <div class="nav">
+    <span class="brand">🛡 PashuSahay</span>
+    <span>Animal Welfare • Rescue • Veterinary Support</span>
+    <span class="pill">● NATIONAL CIVIC PORTAL | GOVT COORDINATION PROTOCOL</span>
+    <div class="tools"><span>हिन्दी | English</span><span>Accessibility (A- A A+)</span><span>Helpdesk &amp; Telemetry</span></div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="badge">A PUBLIC-SERVICE DIGITAL INFRASTRUCTURE</div>
+    <h1 class="logo">PashuSahay <span class="ver">v4.2 PROD</span></h1>
+    <p class="sub">Connecting citizens, BVSc veterinarians, Gaushalas, SPCA inspectors, and municipal squads across India.</p>
+    <div class="spacer"></div>
+    <div class="rule"></div>
+    <h2>Connecting people, rescue teams, and veterinary care across India.</h2>
+    <p class="lead">Unified digital telemetry for rapid street animal triage, verified ambulance dispatch, and state-wide livestock healthcare governance under the Prevention of Cruelty to Animals (PCA) Act.</p>
+    <div class="chips">
+      <span class="chip"><i></i>Emergency Response</span>
+      <span class="chip"><i></i>Animal Rescue &amp; Shelter</span>
+      <span class="chip"><i></i>Veterinary Clinical Records</span>
+    </div>
+    <div class="status">
+      <div class="live"><span class="dot"></span><span>Live 24x7 Rapid Animal Dispatch Network • Synchronized across 28 States &amp; 8 UTs</span></div>
+      <div class="mono">LATENCY:<br>18ms</div>
+      <div class="mono">SYS_AUTH:<br>SECURE</div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="card">
+      <span class="tag">🔒 PASHUSAHAY SECURE ACCESS PORTAL</span>
+      <h3>Welcome back</h3>
+      <p class="intro">Sign in to access state casualty queues, clinical registries, shelter admissions, and field telemetry.</p>
+
+      <span class="lbl" id="roleLbl">SELECT INSTITUTIONAL ROLE</span>
+      <div class="roles" role="group" aria-labelledby="roleLbl">
+        <button type="button" aria-pressed="true">Citizen</button>
+        <button type="button" aria-pressed="false">Rescue Org</button>
+        <button type="button" aria-pressed="false">BVSc Vet</button>
+        <button type="button" aria-pressed="false">Authority</button>
+      </div>
+
+      <form onsubmit="event.preventDefault();alert('Demo only – connect to your auth API.')">
+        <div class="row" style="margin-top:28px">
+          <label for="id">Mobile Number or Email</label>
+          <span class="hint">Aadhaar / SPCA / BVSc linked</span>
+        </div>
+        <div class="input">
+          <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16c.5-2 5.5-2 6 0M14 10h4M14 14h4"/></svg>
+          <input id="id" type="text" placeholder="e.g. 98765 43210 or officer@pashu.gov.in" autocomplete="username" required>
+        </div>
+
+        <div class="row">
+          <label for="pw">Password</label>
+          <a class="forgot" href="#">Forgot password?</a>
+        </div>
+        <div class="input">
+          <svg viewBox="0 0 24 24"><circle cx="8" cy="12" r="3.5"/><path d="M11.5 12H21M18 12v3M15 12v2"/></svg>
+          <input id="pw" type="password" placeholder="Enter secure password" autocomplete="current-password" required>
+          <button type="button" id="eye" aria-label="Show password">
+            <svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
+
+        <button class="cta" type="submit">SIGN IN TO TELEMETRY &nbsp;→</button>
+      </form>
+
+      <button class="otp" type="button">📱 Use Secure Instant OTP instead [123]</button>
+      <div class="or">OR</div>
+      <p class="signup">New to PashuSahay platform? <a href="#">Create an account ↗</a></p>
+
+      <div class="note"><span>⚙</span><span><b>Cryptographically Protected:</b> Session secured via SHA-256 state telemetry token. Used strictly for authorized veterinary care, field tracking, and statutory inspections.</span></div>
+
+      <div class="urgent">
+        <div class="ico">📍</div>
+        <div class="t"><b>Need urgent animal assistance?</b>Report an animal in distress without signing in.</div>
+        <a class="report" href="#">REPORT ANIMAL →</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="l"><a href="#">Privacy Policy</a><a href="#">Terms of Use</a><a href="#">Disaster Animal Triage Protocols</a><b>📞 Emergency Toll-Free: 1962 / 1800-425-0012</b></div>
+  <div>Govt of India Guidelines Compliant • © PashuSahay National Welfare Interface</div>
+</footer>
+
+<script>
+// role tabs
+document.querySelectorAll('.roles button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.roles button').forEach(x=>x.setAttribute('aria-pressed','false'));
+  b.setAttribute('aria-pressed','true');
+}));
+// show / hide password
+document.getElementById('eye').addEventListener('click',()=>{
+  const p=document.getElementById('pw');
+  p.type=p.type==='password'?'text':'password';
+});
+</script>
+</body>
+</html>
