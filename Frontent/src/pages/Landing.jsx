@@ -178,7 +178,7 @@ export default function Landing() {
 </div>
 <span className="text-[11px] bg-white/20 px-2 py-0.5 rounded font-mono font-bold">त्वरित आपातकालीन</span>
 </div>
-<form className="p-5 sm:p-6 space-y-4" onsubmit="event.preventDefault(); alert('Emergency distress beacon registered with central 1962 dispatch. Case token generated.');">
+<form className="p-5 sm:p-6 space-y-4" onSubmit={(e) => { e.preventDefault(); alert('Emergency distress beacon registered with central 1962 dispatch. Case token generated.'); }}>
 {/*  Animal Classification  */}
 <div>
 <label className="block text-label-md font-label-md text-on-surface mb-1.5 font-bold">
