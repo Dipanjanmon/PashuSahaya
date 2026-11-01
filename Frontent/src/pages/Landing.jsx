@@ -288,7 +288,7 @@ export default function Landing() {
               Schedule doorstep clinical diagnosis, artificial insemination, and routine vaccinations for bovine and caprine herds in panchayat zones.
             </p>
 </div>
-<a className="inline-flex items-center gap-1.5 text-label-md font-label-md text-[#14452F] font-bold hover:underline" href="#">
+<a className="inline-flex items-center gap-1.5 text-label-md font-label-md text-[#14452F] font-bold hover:underline" href="/veterinary">
 <span>Book Clinic Visit</span>
 <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
 </a>
@@ -305,7 +305,7 @@ export default function Landing() {
               Real-time schedule of municipal sterilization and anti-rabies vaccination (ARV) drives for neighborhood community dogs and cats.
             </p>
 </div>
-<a className="inline-flex items-center gap-1.5 text-label-md font-label-md text-[#14452F] font-bold hover:underline" href="#">
+<a className="inline-flex items-center gap-1.5 text-label-md font-label-md text-[#14452F] font-bold hover:underline" href="/engions">
 <span>View Local Ward Schedule</span>
 <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
 </a>
@@ -322,7 +322,7 @@ export default function Landing() {
               Access the Bharat Pashudhan national database. Validate 12-digit RFID/Barcoded bovine ear tags and download animal health passports.
             </p>
 </div>
-<a className="inline-flex items-center gap-1.5 text-label-md font-label-md text-[#14452F] font-bold hover:underline" href="#">
+<a className="inline-flex items-center gap-1.5 text-label-md font-label-md text-[#14452F] font-bold hover:underline" href="/citizen">
 <span>Verify 12-Digit Pashu Tag</span>
 <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
 </a>
@@ -339,7 +339,7 @@ export default function Landing() {
               Direct police &amp; SPCA escalation under Section 11 of the Prevention of Cruelty to Animals (PCA) Act 1960. Track FIR registrations.
             </p>
 </div>
-<a className="inline-flex items-center gap-1.5 text-label-md font-label-md text-[#BA1A1A] font-bold hover:underline" href="#">
+<a className="inline-flex items-center gap-1.5 text-label-md font-label-md text-[#BA1A1A] font-bold hover:underline" href="/citizen">
 <span>File Legal Grievance</span>
 <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
 </a>

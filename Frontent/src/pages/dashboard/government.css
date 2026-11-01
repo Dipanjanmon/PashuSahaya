@@ -1,0 +1,218 @@
+@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200');
+
+/* Explicit Material Symbols Styling */
+.material-symbols-outlined {
+  font-family: 'Material Symbols Outlined' !important;
+  font-weight: normal;
+  font-style: normal;
+  font-size: 20px;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: 'liga';
+}
+
+/* Scoped palettes for the two merged government views.
+   Tailwind colour/font/spacing utilities read these variables, so the same
+   class name (bg-primary, text-on-surface, ...) resolves to the desktop
+   palette inside .gov-desktop and the mobile palette inside .gov-mobile. */
+.gov-desktop {
+  --e-background: 249 249 255;
+  --e-error: 197 48 48;
+  --e-error-container: 255 245 245;
+  --e-inverse-on-surface: 236 240 255;
+  --e-inverse-primary: 160 209 187;
+  --e-inverse-surface: 42 48 61;
+  --e-on-background: 22 28 39;
+  --e-on-error: 255 255 255;
+  --e-on-error-container: 116 42 42;
+  --e-on-primary: 255 255 255;
+  --e-on-primary-container: 11 45 34;
+  --e-on-primary-fixed: 0 33 22;
+  --e-on-primary-fixed-variant: 32 79 62;
+  --e-on-secondary: 255 255 255;
+  --e-on-secondary-container: 0 71 127;
+  --e-on-secondary-fixed: 0 28 56;
+  --e-on-secondary-fixed-variant: 0 72 129;
+  --e-on-surface: 22 28 39;
+  --e-on-surface-variant: 65 73 68;
+  --e-on-tertiary: 255 255 255;
+  --e-on-tertiary-container: 116 66 16;
+  --e-on-tertiary-fixed: 42 23 0;
+  --e-on-tertiary-fixed-variant: 101 62 0;
+  --e-outline: 220 227 222;
+  --e-outline-variant: 192 200 195;
+  --e-primary: 17 66 50;
+  --e-primary-container: 232 240 236;
+  --e-primary-fixed: 187 237 214;
+  --e-primary-fixed-dim: 160 209 187;
+  --e-secondary: 43 108 176;
+  --e-secondary-container: 125 182 255;
+  --e-secondary-fixed: 211 228 255;
+  --e-secondary-fixed-dim: 162 201 255;
+  --e-surface: 250 249 245;
+  --e-surface-bright: 255 255 255;
+  --e-surface-container: 250 249 245;
+  --e-surface-container-high: 227 232 249;
+  --e-surface-container-highest: 221 226 243;
+  --e-surface-container-low: 245 244 240;
+  --e-surface-container-lowest: 255 255 255;
+  --e-surface-dim: 236 234 228;
+  --e-surface-tint: 57 103 85;
+  --e-surface-variant: 221 226 243;
+  --e-tertiary: 183 121 31;
+  --e-tertiary-container: 255 250 240;
+  --e-tertiary-fixed: 255 221 184;
+  --e-tertiary-fixed-dim: 255 185 95;
+  --e-space-space-xl: 2rem;
+  --e-space-gutter: 1rem;
+  --e-space-margin: 1rem;
+  --e-font-display: Inter, sans-serif;
+  --e-font-body-medium: Inter, sans-serif;
+  --e-font-label: Inter, sans-serif;
+  --e-font-body: Inter, sans-serif;
+  --e-font-title: Inter, sans-serif;
+  --e-font-label-sm: Inter, sans-serif;
+  --e-font-headline: Inter, sans-serif;
+  --e-font-title-sm: Inter, sans-serif;
+}
+
+/* Professional Government Design System Helpers */
+.gov-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.gov-scrollbar::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.03);
+}
+.gov-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(17, 66, 50, 0.2);
+  border-radius: 9999px;
+}
+.gov-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(17, 66, 50, 0.4);
+}
+
+@keyframes govRadar {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-gov-radar {
+  animation: govRadar 8s linear infinite;
+}
+
+@keyframes pulseGlow {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(1.15); }
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 2s ease-in-out infinite;
+}
+
+
+.gov-mobile {
+  --e-background: 249 249 255;
+  --e-error: 197 48 48;
+  --e-error-container: 255 218 214;
+  --e-inverse-on-surface: 236 240 255;
+  --e-inverse-primary: 160 209 187;
+  --e-inverse-surface: 42 48 61;
+  --e-on-background: 22 28 39;
+  --e-on-error: 255 255 255;
+  --e-on-error-container: 147 0 10;
+  --e-on-primary: 255 255 255;
+  --e-on-primary-container: 126 174 153;
+  --e-on-primary-fixed: 0 33 22;
+  --e-on-primary-fixed-variant: 32 79 62;
+  --e-on-secondary: 255 255 255;
+  --e-on-secondary-container: 0 71 127;
+  --e-on-secondary-fixed: 0 28 56;
+  --e-on-secondary-fixed-variant: 0 72 129;
+  --e-on-surface: 26 32 44;
+  --e-on-surface-variant: 74 85 104;
+  --e-on-tertiary: 255 255 255;
+  --e-on-tertiary-container: 116 66 16;
+  --e-on-tertiary-fixed: 42 23 0;
+  --e-on-tertiary-fixed-variant: 101 62 0;
+  --e-outline: 220 227 222;
+  --e-outline-variant: 192 200 195;
+  --e-primary: 17 66 50;
+  --e-primary-container: 17 66 50;
+  --e-primary-fixed: 187 237 214;
+  --e-primary-fixed-dim: 160 209 187;
+  --e-secondary: 43 108 176;
+  --e-secondary-container: 235 248 255;
+  --e-secondary-fixed: 211 228 255;
+  --e-secondary-fixed-dim: 162 201 255;
+  --e-surface: 250 249 245;
+  --e-surface-bright: 255 255 255;
+  --e-surface-container: 250 249 245;
+  --e-surface-container-high: 240 239 234;
+  --e-surface-container-highest: 221 226 243;
+  --e-surface-container-low: 245 244 240;
+  --e-surface-container-lowest: 255 255 255;
+  --e-surface-dim: 236 234 228;
+  --e-surface-tint: 57 103 85;
+  --e-surface-variant: 221 226 243;
+  --e-tertiary: 183 121 31;
+  --e-tertiary-container: 84 51 0;
+  --e-tertiary-fixed: 255 221 184;
+  --e-tertiary-fixed-dim: 255 185 95;
+  --e-space-space-xl: 2rem;
+  --e-space-gutter: 1rem;
+  --e-space-margin: 1rem;
+  --e-font-display: Inter, sans-serif;
+  --e-font-body-medium: Inter, sans-serif;
+  --e-font-label: Inter, sans-serif;
+  --e-font-body: Inter, sans-serif;
+  --e-font-title: Inter, sans-serif;
+  --e-font-label-sm: Inter, sans-serif;
+  --e-font-headline: Inter, sans-serif;
+  --e-font-title-sm: Inter, sans-serif;
+}
+
+/* Professional Government Design System Helpers */
+.gov-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.gov-scrollbar::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.03);
+}
+.gov-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(17, 66, 50, 0.2);
+  border-radius: 9999px;
+}
+.gov-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(17, 66, 50, 0.4);
+}
+
+@keyframes govRadar {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-gov-radar {
+  animation: govRadar 8s linear infinite;
+}
+
+@keyframes pulseGlow {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(1.15); }
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 2s ease-in-out infinite;
+}
+

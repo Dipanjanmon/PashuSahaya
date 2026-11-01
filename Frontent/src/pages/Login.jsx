@@ -27,16 +27,20 @@ export default function Login() {
       setTimeout(() => {
         if (username === 'admin') {
           localStorage.setItem('role', 'ADMIN');
-          showToast('Admin access granted. Connecting to grid...', 'success');
-          setTimeout(() => navigate('/admin'), 1500);
-        } else if (username === 'vet1' || username === 'ngo1') {
-          localStorage.setItem('role', 'NGO');
+          showToast('Admin access granted. Connecting to Government portal...', 'success');
+          setTimeout(() => navigate('/government'), 1200);
+        } else if (username === 'vet1') {
+          localStorage.setItem('role', 'VET');
           showToast('Veterinarian credentials verified.', 'success');
-          setTimeout(() => navigate('/ngo'), 1500);
+          setTimeout(() => navigate('/veterinary'), 1200);
+        } else if (username === 'ngo1') {
+          localStorage.setItem('role', 'NGO');
+          showToast('Rescue Operations credentials verified.', 'success');
+          setTimeout(() => navigate('/engions'), 1200);
         } else if (username === 'farmer1') {
           localStorage.setItem('role', 'FARMER');
-          showToast('Login successful! Welcome back.', 'success');
-          setTimeout(() => navigate('/farmer'), 1500);
+          showToast('Citizen access verified! Welcome to PashuSahay.', 'success');
+          setTimeout(() => navigate('/citizen'), 1200);
         } else {
           showToast('Wrong ID or Password. Please try again.', 'error');
           setLoading(false);
