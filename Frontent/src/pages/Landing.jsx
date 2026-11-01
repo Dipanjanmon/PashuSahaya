@@ -34,11 +34,168 @@ const MOBILE_HTML = "<!DOCTYPE html>\n<html class=\"h-full\" lang=\"en\">\n<head
 const LOGIN_BRIDGE_SCRIPT = `<script>document.addEventListener("click",function(e){var t=e.target.closest("[data-psl-login]");if(t){e.preventDefault();try{parent.postMessage("psl-open-login","*")}catch(_){}}});</script>`;
 const DESKTOP_LOGIN_BUTTON = `<a data-psl-login href="#" class="inline-flex items-center gap-2 bg-primary text-on-primary px-5 py-2.5 rounded font-title-md text-title-md font-semibold shadow-sm transition-colors" style="margin-left:10px"><span class="material-symbols-outlined text-[20px]">login</span>Login</a>`;
 const MOBILE_LOGIN_BUTTON = `<button data-psl-login type="button" class="w-full min-h-[52px] bg-primary text-on-primary font-display font-extrabold text-[15px] rounded-xl shadow-lg flex items-center justify-center gap-2 active:scale-[.98] transition-transform" style="margin-top:10px"><span class="material-symbols-outlined text-[22px]">login</span><span>LOGIN TO PASHUSAHAY</span></button>`;
+const HEADER_INJECT_DESKTOP = `<base href="/">
+<style>
+/* High-End Sovereign Portal Header UX/UI */
+header {
+  position: relative;
+  z-index: 50;
+  box-shadow: 0 4px 20px -2px rgba(15, 74, 60, 0.08);
+}
+.bg-primary.text-on-primary.py-1 {
+  background: linear-gradient(90deg, #07261d 0%, #0e4434 50%, #07261d 100%) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
+  font-size: 12px !important;
+  letter-spacing: 0.02em;
+}
+.bg-primary.text-on-primary.py-1 a:hover,
+.bg-primary.text-on-primary.py-1 button:hover {
+  color: #fde047 !important;
+  text-shadow: 0 0 10px rgba(253, 224, 71, 0.3);
+}
+header img[alt="PashuSahay brand logo"] {
+  height: 60px !important;
+  width: auto !important;
+  padding: 4px;
+  background: #ffffff;
+  border-radius: 12px;
+  border: 1.5px solid #d1fae5;
+  box-shadow: 0 2px 8px rgba(15, 74, 60, 0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+header img[alt="PashuSahay brand logo"]:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(15, 74, 60, 0.15);
+}
+.sm\:flex.flex-col.text-right {
+  background: #fff1f2 !important;
+  border: 1px solid #fecdd3 !important;
+  padding: 6px 14px !important;
+  border-radius: 12px !important;
+  box-shadow: 0 1px 4px rgba(225, 29, 72, 0.06);
+}
+.sm\:flex.flex-col.text-right span:first-child {
+  color: #be123c !important;
+  font-weight: 800 !important;
+  font-size: 10px !important;
+  letter-spacing: 0.08em !important;
+}
+.sm\:flex.flex-col.text-right span:first-child span.animate-pulse {
+  background: #e11d48 !important;
+  box-shadow: 0 0 8px #e11d48;
+}
+.sm\:flex.flex-col.text-right span:last-child {
+  color: #881337 !important;
+  font-weight: 800 !important;
+  font-family: monospace, ui-monospace, sans-serif !important;
+  font-size: 13.5px !important;
+  letter-spacing: -0.01em !important;
+}
+a[data-path="report-an-animal"] {
+  background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%) !important;
+  color: #ffffff !important;
+  border-radius: 10px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.01em !important;
+  padding: 10px 18px !important;
+  box-shadow: 0 2px 6px rgba(220, 38, 38, 0.25) !important;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+a[data-path="report-an-animal"]:hover {
+  background: linear-gradient(135deg, #b91c1c 0%, #991b1b 100%) !important;
+  box-shadow: 0 4px 14px rgba(220, 38, 38, 0.35) !important;
+  transform: translateY(-1px) !important;
+}
+a[data-path="report-an-animal"]:active {
+  transform: scale(0.98) !important;
+}
+a[data-psl-login] {
+  background: linear-gradient(135deg, #0e3823 0%, #14452f 100%) !important;
+  color: #ffffff !important;
+  border-radius: 10px !important;
+  font-weight: 700 !important;
+  padding: 10px 18px !important;
+  box-shadow: 0 2px 6px rgba(14, 56, 35, 0.25) !important;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+a[data-psl-login]:hover {
+  background: linear-gradient(135deg, #14452f 0%, #1a563b 100%) !important;
+  box-shadow: 0 4px 14px rgba(14, 56, 35, 0.35) !important;
+  transform: translateY(-1px) !important;
+}
+nav[data-active-classes] {
+  position: sticky !important;
+  top: 0 !important;
+  background: rgba(255, 255, 255, 0.95) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06) !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02) !important;
+}
+nav[data-active-classes] a {
+  border-radius: 8px !important;
+  margin: 2px 1px !important;
+  padding: 8px 14px !important;
+  font-weight: 600 !important;
+  font-size: 13.5px !important;
+  transition: all 0.15s ease !important;
+}
+nav[data-active-classes] a:hover {
+  background: #f0fdf4 !important;
+  color: #0f4a3c !important;
+}
+nav[data-active-classes] a.bg-surface-container-low {
+  background: #e6f4ee !important;
+  color: #0b3d30 !important;
+  border-bottom: 2px solid #0f4a3c !important;
+}
+.bg-tertiary-fixed.text-on-tertiary-fixed {
+  background: linear-gradient(90deg, #fef3c7 0%, #fef9c3 100%) !important;
+  color: #78350f !important;
+  border-bottom: 1px solid rgba(180, 83, 9, 0.15) !important;
+  font-size: 13px !important;
+}
+.bg-tertiary-container.text-tertiary-fixed {
+  background: #b45309 !important;
+  color: #ffffff !important;
+  font-size: 10px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.06em !important;
+  border-radius: 4px !important;
+}
+a[data-path="report-an-animal"].font-bold.text-tertiary {
+  color: #92400e !important;
+  font-weight: 800 !important;
+}
+a[data-path="report-an-animal"].font-bold.text-tertiary:hover {
+  color: #b45309 !important;
+}
+</style>`;
 const DESKTOP_DOC = DESKTOP_HTML.replace(
+  "<head>",
+  "<head>" + HEADER_INJECT_DESKTOP
+).replace(
   "e911_emergency</span>Report Emergency</a>",
   "$&" + DESKTOP_LOGIN_BUTTON
 ).replace("</body>", LOGIN_BRIDGE_SCRIPT + "</body>");
+const HEADER_INJECT_MOBILE = `<base href="/">
+<style>
+header {
+  box-shadow: 0 2px 14px rgba(10, 51, 42, 0.08);
+}
+.bg-ink.text-white {
+  background: linear-gradient(90deg, #07261d 0%, #0e4434 100%) !important;
+}
+button[data-psl-login] {
+  background: linear-gradient(135deg, #0e3823 0%, #14452f 100%) !important;
+  border-radius: 10px !important;
+  box-shadow: 0 2px 6px rgba(14, 56, 35, 0.25) !important;
+}
+</style>`;
 const MOBILE_DOC = MOBILE_HTML.replace(
+  "<head>",
+  "<head>" + HEADER_INJECT_MOBILE
+).replace(
   "<span>REPORT AN ANIMAL NOW</span>\n        </button>",
   "$&" + MOBILE_LOGIN_BUTTON
 ).replace("</body>", LOGIN_BRIDGE_SCRIPT + "</body>");
