@@ -1,3 +1,4 @@
+import AnikethAIAssistant from '../../components/AnikethAIAssistant';
 import { useEffect, useState, useMemo } from "react";
 import "./veterinary.css";
 import "./ngo.css";
@@ -1885,5 +1886,10 @@ return RescueMobileApp;
 /* =============================== ENTRY ================================ */
 export default function Ngo() {
   const isMobile = useIsMobile();
-  return isMobile ? <MobileNgo /> : <DesktopNgo />;
+  return (
+    <>
+      {isMobile ? <MobileNgo /> : <DesktopNgo />}
+      <AnikethAIAssistant />
+    </>
+  );
 }

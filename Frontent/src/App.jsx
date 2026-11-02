@@ -11,6 +11,7 @@ import AdminMaps from './pages/AdminMaps'
 import AdminResources from './pages/AdminResources'
 import VetVaccines from './pages/VetVaccines'
 import VetLabs from './pages/VetLabs'
+import NotFound from './pages/NotFound'
 
 // ErrorBoundary to catch and show errors gracefully instead of a blank screen
 class ErrorBoundary extends Component {
@@ -68,6 +69,8 @@ function AppRoutes() {
             <Ngo />
           ) : hash === '#government' || hash === '#admin' ? (
             <Government />
+          ) : hash === '#farmer' || hash === '#engions' ? (
+            <NotFound />
           ) : (
             <Landing />
           )
@@ -88,8 +91,14 @@ function AppRoutes() {
       <Route path="/ngo/vaccines" element={<VetVaccines />} />
       <Route path="/ngo/labs" element={<VetLabs />} />
 
-      {/* Catch-all fallback: any deleted or undefined path safely renders Landing */}
-      <Route path="*" element={<Landing />} />
+      {/* Explicitly Deprecated / Removed Paths -> Return 404 Invalid Path */}
+      <Route path="/farmer" element={<NotFound />} />
+      <Route path="/farmer/*" element={<NotFound />} />
+      <Route path="/engions" element={<NotFound />} />
+      <Route path="/engions/*" element={<NotFound />} />
+
+      {/* Catch-all fallback for any invalid or undefined route -> Return 404 Invalid Path */}
+      <Route path="*" element={<NotFound />} />
     </Routes>
   )
 }

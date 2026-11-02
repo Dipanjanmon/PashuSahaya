@@ -18,6 +18,7 @@ export default function LandingDesktop() {
   const [selectedRole, setSelectedRole] = useState('CITIZEN'); // 'CITIZEN' | 'VET' | 'NGO' | 'ADMIN'
   const [loginId, setLoginId] = useState('farmer1');
   const [loginPw, setLoginPw] = useState('farmer123');
+  const [showPw, setShowPw] = useState(false);
   const [loginPhotoIdx, setLoginPhotoIdx] = useState(0);
   const [loginMode, setLoginMode] = useState('signin'); // 'signin' | 'signup'
   const [loginFullName, setLoginFullName] = useState('');

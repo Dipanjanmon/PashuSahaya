@@ -1,3 +1,4 @@
+import AnikethAIAssistant from '../../components/AnikethAIAssistant';
 import { useState, useMemo, useEffect } from "react";
 import {
   LayoutDashboard, ClipboardList, PawPrint, Stethoscope, Syringe, FileText, Pill, FlaskConical, Microscope, Siren, Megaphone, Activity, IdCard, Settings, LogOut, Search, Download, Plus, AlertTriangle, MapPin, Building2, User, CheckCircle2, Clock, CircleDot, ChevronLeft, ChevronRight, ArrowRight, Printer, Snowflake, Bell, Droplets, Truck, CalendarDays, ShieldPlus, Menu, ShieldCheck, ClipboardCheck, ChevronDown, Home, FolderOpen, LayoutGrid, ArrowLeft, Phone, Navigation, X, Radio, Satellite, UserPlus, ShieldAlert, RefreshCw, Mic, Map as MapIcon, List, Hospital, Pencil, Wind, Scan, Users
@@ -2064,5 +2065,10 @@ return VeterinaryMobile;
 /* =============================== ENTRY ================================ */
 export default function Veterinary() {
   const isMobile = useIsMobile();
-  return isMobile ? <MobileVeterinary /> : <DesktopVeterinary />;
+  return (
+    <>
+      {isMobile ? <MobileVeterinary /> : <DesktopVeterinary />}
+      <AnikethAIAssistant />
+    </>
+  );
 }

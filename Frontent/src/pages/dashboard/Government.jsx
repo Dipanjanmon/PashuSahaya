@@ -1,3 +1,4 @@
+import AnikethAIAssistant from '../../components/AnikethAIAssistant';
 import { useEffect, useMemo, useState, useCallback } from "react";
 import "./veterinary.css";
 import "./government.css";
@@ -3584,5 +3585,10 @@ return GovernmentMobileApp;
 /* =============================== ENTRY ================================ */
 export default function Government() {
   const isMobile = useIsMobile();
-  return isMobile ? <MobileGovernment /> : <DesktopGovernment />;
+  return (
+    <>
+      {isMobile ? <MobileGovernment /> : <DesktopGovernment />}
+      <AnikethAIAssistant />
+    </>
+  );
 }

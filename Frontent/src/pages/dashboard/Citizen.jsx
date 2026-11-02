@@ -1,3 +1,4 @@
+import AnikethAIAssistant from '../../components/AnikethAIAssistant';
 import { useState, useEffect, useMemo } from "react";
 import {
   AlertTriangle, Phone, Shield, MapPin, Building2, Clock, CheckCircle2, Search,
@@ -2224,6 +2225,7 @@ export default function Citizen() {
       {/* reset so this page looks right when rendered on its own */}
       <style>{`html,body,#root{margin:0;padding:0;min-height:100%}body{background:#f6f7f9}`}</style>
       {isMobile ? <MobileDashboard /> : <DesktopDashboard />}
+      <AnikethAIAssistant />
     </>
   );
 }
