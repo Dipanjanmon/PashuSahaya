@@ -9,413 +9,751 @@ const SIDE_IMGS = [
 export default function Login() {
   const navigate = useNavigate();
   const [role, setRole] = useState('Citizen'); // 'Citizen' | 'Rescue Org' | 'BVSc Vet' | 'Authority'
-  const [username, setUsername] = useState('farmer1');
-  const [password, setPassword] = useState('farmer123');
+  const [id, setId] = useState('farmer1');
+  const [pw, setPw] = useState('farmer123');
   const [showPw, setShowPw] = useState(false);
   const [photoIdx, setPhotoIdx] = useState(0);
-  const [loading, setLoading] = useState(false);
-  const [toast, setToast] = useState(null);
-  const [mode, setMode] = useState('signin'); // 'signin' | 'signup'
-  const [fullName, setFullName] = useState('');
+  const [isMobile, setIsMobile] = useState(() => typeof window !== 'undefined' && window.innerWidth <= 800);
+  const [mobileLang, setMobileLang] = useState('EN'); // 'EN' | 'BN' | 'HI'
 
-  // Cycle hero background photos
+  // Cross-fade background hero photos
   useEffect(() => {
     const timer = setInterval(() => {
       setPhotoIdx((prev) => (prev + 1) % SIDE_IMGS.length);
-    }, 3500);
+    }, 4000);
     return () => clearInterval(timer);
   }, []);
 
-  const showToast = (message, type = 'success') => {
-    setToast({ message, type });
-    setTimeout(() => setToast(null), 3500);
+  // Screen resize detector for seamless Desktop / Mobile Login
+  useEffect(() => {
+    const onResize = () => {
+      setIsMobile(window.innerWidth <= 800);
+    };
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, []);
+
+  const handleSelectRole = (r) => {
+    setRole(r);
+    if (r === 'Citizen') {
+      setId('farmer1');
+      setPw('farmer123');
+    } else if (r === 'Rescue Org' || r === 'Rescue') {
+      setId('ngo1');
+      setPw('ngo123');
+    } else if (r === 'BVSc Vet' || r === 'Vet Officer') {
+      setId('vet1');
+      setPw('vet123');
+    } else if (r === 'Authority' || r === 'Govt Auth') {
+      setId('admin');
+      setPw('admin123');
+    }
   };
 
-  const handleRoleSelect = (selectedRole) => {
-    setRole(selectedRole);
-    if (selectedRole === 'Citizen') {
-      setUsername('farmer1');
-      setPassword('farmer123');
-    } else if (selectedRole === 'Rescue Org') {
-      setUsername('ngo1');
-      setPassword('ngo123');
-    } else if (selectedRole === 'BVSc Vet') {
-      setUsername('vet1');
-      setPassword('vet123');
-    } else if (selectedRole === 'Authority' || selectedRole === 'Gov') {
-      setUsername('admin');
-      setPassword('admin123');
+  const doNavigate = (targetRole) => {
+    const current = targetRole || role;
+    if (current === 'Citizen') {
+      localStorage.setItem('role', 'CITIZEN');
+      navigate('/citizen');
+    } else if (current === 'Rescue Org' || current === 'Rescue') {
+      localStorage.setItem('role', 'NGO');
+      navigate('/ngo');
+    } else if (current === 'BVSc Vet' || current === 'Vet Officer') {
+      localStorage.setItem('role', 'VET');
+      navigate('/veterinary');
+    } else if (current === 'Authority' || current === 'Govt Auth') {
+      localStorage.setItem('role', 'ADMIN');
+      navigate('/government');
+    } else {
+      navigate('/citizen');
     }
   };
 
   const handleSubmit = (e) => {
     e?.preventDefault();
-    if (mode === 'signup') {
-      showToast(`Account creation request received for ${fullName || username} as ${role}. Connecting to registry...`, 'success');
-      setTimeout(() => {
-        setMode('signin');
-        showToast('Account registered! Please sign in with your credentials.', 'success');
-      }, 1500);
-      return;
-    }
-
-    setLoading(true);
-    setTimeout(() => {
-      if (role === 'Citizen' || username.includes('farmer') || username.includes('citizen')) {
-        localStorage.setItem('role', 'CITIZEN');
-        showToast('Citizen access verified! Welcome to PashuSahay.', 'success');
-        setTimeout(() => navigate('/citizen'), 800);
-      } else if (role === 'Rescue Org' || username.includes('ngo') || username.includes('rescue')) {
-        localStorage.setItem('role', 'NGO');
-        showToast('Rescue Operations credentials verified.', 'success');
-        setTimeout(() => navigate('/ngo'), 800);
-      } else if (role === 'BVSc Vet' || username.includes('vet') || username.includes('doctor')) {
-        localStorage.setItem('role', 'VET');
-        showToast('Veterinary Surgeon access authenticated.', 'success');
-        setTimeout(() => navigate('/veterinary'), 800);
-      } else if (role === 'Authority' || username.includes('admin') || username.includes('gov')) {
-        localStorage.setItem('role', 'ADMIN');
-        showToast('State Command access authorized.', 'success');
-        setTimeout(() => navigate('/government'), 800);
-      } else {
-        // Default smart fallback based on role
-        if (role === 'Rescue Org') navigate('/ngo');
-        else if (role === 'BVSc Vet') navigate('/veterinary');
-        else if (role === 'Authority') navigate('/government');
-        else navigate('/citizen');
-      }
-      setLoading(false);
-    }, 600);
-  };
-
-  const handleInstantDemo = () => {
-    showToast(`Instant demo credentials loaded for ${role}. Signing in...`, 'success');
-    handleSubmit();
+    doNavigate();
   };
 
   return (
-    <div className="min-h-screen flex flex-col font-sans bg-[#FAF8F4] text-[#0E2A22] selection:bg-[#0F5A45] selection:text-white">
-      
-      {/* 1. TOP OFFICIAL GOVERNMENT MASTHEAD */}
-      <header className="w-full flex-shrink-0">
-        <div className="bg-[#0A211B] text-[#E8EFE9] text-[12.5px] px-6 py-2 flex justify-between items-center border-b border-[#163A30]">
-          <div className="flex items-center gap-2">
-            <span>🏛 भारत सरकार</span>
-            <span className="opacity-40">|</span>
-            <span>Government of India</span>
-            <span className="opacity-40">•</span>
-            <span className="bg-[#3A3A1F] text-[#F0D98A] font-semibold text-[11px] px-2 py-0.5 rounded">
-              National Portal
-            </span>
-          </div>
-          <div className="hidden sm:flex items-center gap-3 text-white/70 text-xs">
-            <span>हिन्दी | English</span>
-            <span>•</span>
-            <span>Accessibility (A- A A+)</span>
-            <span>•</span>
-            <a href="/" className="hover:text-white font-medium flex items-center gap-1">
-              ← Return Home
-            </a>
-          </div>
-        </div>
+    <>
+      <style>{`
+        :root {
+          --ink: #0e2a22;
+          --deep: #0b2e25;
+          --green: #0f5a45;
+          --mint: #d9efe4;
+          --lime: #8fe3a5;
+          --paper: #faf8f4;
+          --field: #fff;
+          --line: #d9d6cd;
+          --muted: #5b6660;
+          --rust: #b8481f;
+          --amber: #f0a35e;
+          --bg: #fff5f0;
+          --peach: #fde4d5;
+          --brown: #9a4510;
+          --text: #5a4a40;
+          --white: #fffdfb;
+          --blue: #cfe3fb;
+          --slate: #4a627c;
+        }
 
-        <div className="bg-[#0B2E25] text-[#DBE7DF] text-[13px] px-6 py-2.5 flex items-center justify-between border-t border-[#163A30]">
-          <div className="flex items-center gap-3">
-            <span className="font-bold text-white text-base tracking-wide flex items-center gap-1.5">
-              🛡 PashuSahay
-            </span>
-            <span className="hidden md:inline text-white/50">|</span>
-            <span className="hidden md:inline text-white/80 text-xs">
-              Animal Welfare • Rescue • Veterinary Support
-            </span>
-          </div>
-          <span className="bg-[#8FE3A5]/15 text-[#8FE3A5] font-semibold text-[11.5px] px-3 py-1 rounded-full border border-[#8FE3A5]/30">
-            ● NATIONAL CIVIC PORTAL | GOVT COORDINATION PROTOCOL
-          </span>
-        </div>
-      </header>
+        /* Top Government Bars */
+        .ps-gov {
+          background: #0a211b;
+          color: #e8efe9;
+          font-size: 13px;
+          padding: 10px 30px;
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+        }
+        .ps-gov span { opacity: 0.6; margin: 0 10px; }
+        .ps-nav {
+          background: var(--deep);
+          color: #dbe7df;
+          font-size: 13px;
+          padding: 10px 30px;
+          display: flex;
+          align-items: center;
+          gap: 14px;
+          flex-wrap: wrap;
+          border-top: 1px solid #163a30;
+        }
+        .ps-nav .brand {
+          font-family: 'Outfit', sans-serif;
+          font-weight: 700;
+          font-size: 18px;
+          color: #fff;
+          display: flex;
+          align-items: center;
+          gap: 8px;
+        }
+        .ps-nav .pill {
+          background: rgba(143,227,165,0.12);
+          color: var(--lime);
+          padding: 5px 12px;
+          border-radius: 99px;
+          font-size: 12px;
+          letter-spacing: 0.04em;
+          margin-right: auto;
+          font-weight: 600;
+        }
+        .ps-nav .tools {
+          display: flex;
+          gap: 20px;
+          font-size: 12.5px;
+        }
 
-      {/* 2. SPLIT HERO & LOGIN MAIN SECTION */}
-      <main className="flex-1 grid grid-cols-1 lg:grid-cols-[58%_42%] min-h-0">
+        /* Desktop Split Layout */
+        .ps-main {
+          flex: 1;
+          display: grid;
+          grid-template-columns: 58% 42%;
+          min-height: calc(100vh - 120px);
+        }
+        .ps-hero {
+          position: relative;
+          color: #fff;
+          padding: 60px 65px 40px;
+          display: flex;
+          flex-direction: column;
+          background: #08241d;
+          overflow: hidden;
+        }
+        .ps-hero-bg {
+          position: absolute;
+          inset: 0;
+          background-size: cover;
+          background-position: center;
+          transition: opacity 1.2s ease, transform 1.2s ease;
+        }
+        .ps-hero-overlay {
+          position: absolute;
+          inset: 0;
+          background: linear-gradient(180deg, rgba(8,36,29,0.85) 0%, rgba(8,36,29,0.95) 100%),
+                      radial-gradient(circle at 70% 35%, rgba(60,90,76,0.5) 0%, rgba(22,55,45,0.8) 60%);
+        }
+        .ps-hero-content {
+          position: relative;
+          z-index: 2;
+          display: flex;
+          flex-direction: column;
+          height: 100%;
+        }
+        .ps-badge {
+          align-self: flex-start;
+          background: rgba(255,255,255,0.12);
+          color: var(--lime);
+          padding: 8px 18px;
+          border-radius: 99px;
+          font-size: 13px;
+          letter-spacing: 0.08em;
+          font-weight: 600;
+        }
+        .ps-hero h1.logo {
+          font-family: 'Outfit', sans-serif;
+          font-size: 40px;
+          font-weight: 700;
+          margin-top: 24px;
+          display: flex;
+          align-items: center;
+          gap: 12px;
+        }
+        .ps-ver {
+          font: 600 12px "JetBrains Mono", monospace;
+          background: #e9e0b6;
+          color: #4a4020;
+          padding: 3px 9px;
+          border-radius: 5px;
+        }
+        .ps-hero .sub {
+          margin-top: 8px;
+          max-width: 640px;
+          color: #cfdcd3;
+          font-size: 15.5px;
+          line-height: 1.45;
+        }
+        .ps-spacer { flex: 1; min-height: 24px; }
+        .ps-rule {
+          width: 60px;
+          height: 4px;
+          background: var(--amber);
+          border-radius: 2px;
+          margin-bottom: 20px;
+        }
+        .ps-hero h2 {
+          font-family: 'Outfit', sans-serif;
+          font-size: 44px;
+          font-weight: 700;
+          line-height: 1.1;
+          letter-spacing: -0.02em;
+          max-width: 680px;
+        }
+        .ps-hero p.lead {
+          margin-top: 22px;
+          font-size: 18.5px;
+          line-height: 1.45;
+          color: #d3e0d7;
+          max-width: 680px;
+          font-weight: 300;
+        }
+        .ps-chips {
+          display: flex;
+          gap: 12px;
+          flex-wrap: wrap;
+          margin-top: 28px;
+        }
+        .ps-chip {
+          background: rgba(0,0,0,0.35);
+          padding: 8px 16px;
+          border-radius: 99px;
+          font-size: 14px;
+          display: flex;
+          align-items: center;
+          gap: 9px;
+          color: #fff;
+        }
+        .ps-chip i {
+          width: 8px;
+          height: 8px;
+          border-radius: 50%;
+          background: var(--amber);
+        }
+        .ps-chip:nth-child(2) i { background: var(--lime); }
+        .ps-status {
+          margin-top: auto;
+          padding-top: 45px;
+          display: flex;
+          gap: 36px;
+          align-items: center;
+          font-size: 14px;
+          color: #d3e0d7;
+        }
+        .ps-status .live {
+          display: flex;
+          gap: 12px;
+          align-items: center;
+          max-width: 480px;
+        }
+        .ps-dot {
+          width: 11px;
+          height: 11px;
+          border-radius: 50%;
+          background: #4cd26f;
+          box-shadow: 0 0 0 4px rgba(76,210,111,0.2);
+          flex: none;
+        }
+        .ps-mono {
+          font: 500 12px "JetBrains Mono", monospace;
+          letter-spacing: 0.08em;
+          color: #9db0a5;
+        }
+
+        /* Right Panel */
+        .ps-panel {
+          background: var(--paper);
+          padding: 50px 55px;
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+        }
+        .ps-card {
+          max-width: 480px;
+          width: 100%;
+          margin: 0 auto;
+        }
+        .ps-tag {
+          display: inline-block;
+          background: var(--mint);
+          color: var(--green);
+          padding: 7px 14px;
+          border-radius: 6px;
+          font-size: 12.5px;
+          letter-spacing: 0.06em;
+          font-weight: 700;
+        }
+        .ps-panel h3 {
+          font-family: 'Outfit', sans-serif;
+          font-size: 34px;
+          font-weight: 700;
+          letter-spacing: -0.02em;
+          margin: 16px 0 10px;
+          color: var(--ink);
+        }
+        .ps-intro {
+          color: #33433b;
+          line-height: 1.6;
+          font-size: 14.5px;
+        }
+        .ps-lbl {
+          display: block;
+          margin: 28px 0 10px;
+          font-size: 13.5px;
+          letter-spacing: 0.04em;
+          font-weight: 700;
+          color: var(--muted);
+          text-transform: uppercase;
+        }
+        .ps-roles {
+          display: grid;
+          grid-template-columns: repeat(4, 1fr);
+          background: #ece9e1;
+          border-radius: 10px;
+          padding: 4px;
+          gap: 4px;
+        }
+        .ps-roles button {
+          border: 0;
+          background: transparent;
+          padding: 10px 4px;
+          border-radius: 7px;
+          font-size: 13.5px;
+          font-weight: 600;
+          color: #33433b;
+          cursor: pointer;
+          transition: all 0.15s ease;
+        }
+        .ps-roles button.active {
+          background: var(--green);
+          color: #fff;
+          box-shadow: 0 2px 4px rgba(0,0,0,0.18);
+        }
+        .ps-row {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          margin-top: 20px;
+        }
+        .ps-row label {
+          font-weight: 600;
+          font-size: 14px;
+          color: var(--ink);
+        }
+        .ps-hint {
+          font: 500 11.5px "JetBrains Mono", monospace;
+          background: var(--mint);
+          color: var(--green);
+          padding: 3px 8px;
+          border-radius: 4px;
+        }
+        .ps-forgot {
+          color: var(--rust);
+          font-size: 13.5px;
+          font-weight: 600;
+        }
+        .ps-input {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          background: var(--field);
+          border-radius: 8px;
+          padding: 0 16px;
+          height: 52px;
+          margin-top: 8px;
+          border: 1px solid var(--line);
+          transition: border-color 0.15s ease;
+        }
+        .ps-input:focus-within {
+          border-color: var(--green);
+          box-shadow: 0 0 0 2px rgba(15,90,69,0.15);
+        }
+        .ps-input input {
+          flex: 1;
+          border: 0;
+          outline: 0;
+          background: transparent;
+          font-family: inherit;
+          font-size: 14.5px;
+          color: var(--ink);
+        }
+        .ps-input button {
+          background: none;
+          border: 0;
+          cursor: pointer;
+          font-size: 16px;
+          color: var(--muted);
+        }
+        .ps-cta {
+          width: 100%;
+          height: 52px;
+          margin-top: 22px;
+          background: var(--deep);
+          color: #fff;
+          border: 0;
+          border-radius: 8px;
+          font-weight: 700;
+          font-size: 14.5px;
+          letter-spacing: 0.04em;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 8px;
+          cursor: pointer;
+          transition: background 0.15s ease, transform 0.1s ease;
+        }
+        .ps-cta:hover { background: #061e18; }
+        .ps-cta:active { transform: scale(0.99); }
+        .ps-otp {
+          width: 100%;
+          height: 44px;
+          margin-top: 12px;
+          background: #ece9e1;
+          color: var(--ink);
+          border: 0;
+          border-radius: 8px;
+          font-weight: 600;
+          font-size: 13px;
+          cursor: pointer;
+          transition: background 0.15s ease;
+        }
+        .ps-otp:hover { background: #dedad0; }
+        .ps-or {
+          display: flex;
+          align-items: center;
+          gap: 16px;
+          color: #8a968f;
+          font-size: 12.5px;
+          margin: 18px 0;
+        }
+        .ps-or::before, .ps-or::after {
+          content: "";
+          flex: 1;
+          height: 1px;
+          background: var(--line);
+        }
+        .ps-signup {
+          text-align: center;
+          font-size: 14px;
+          color: var(--muted);
+        }
+        .ps-signup a {
+          color: var(--green);
+          font-weight: 700;
+        }
+        .ps-note {
+          margin-top: 24px;
+          padding: 12px 14px;
+          background: rgba(15,90,69,0.06);
+          border-left: 3px solid var(--green);
+          border-radius: 0 6px 6px 0;
+          font-size: 12px;
+          line-height: 1.5;
+          color: #284338;
+          display: flex;
+          gap: 8px;
+        }
+        .ps-urgent {
+          margin-top: 22px;
+          padding: 14px 18px;
+          background: #faece8;
+          border: 1px solid #f0cfc5;
+          border-radius: 10px;
+          display: flex;
+          align-items: center;
+          gap: 14px;
+        }
+        .ps-urgent .ico { font-size: 20px; }
+        .ps-urgent .t {
+          flex: 1;
+          font-size: 12.5px;
+          line-height: 1.4;
+          color: #4a2215;
+        }
+        .ps-urgent .t b {
+          display: block;
+          font-size: 13.5px;
+          color: #842b10;
+        }
+        .ps-urgent button.report {
+          background: var(--rust);
+          color: #fff;
+          border: 0;
+          padding: 8px 14px;
+          border-radius: 6px;
+          font-weight: 700;
+          font-size: 12px;
+          cursor: pointer;
+          white-space: nowrap;
+        }
+
+        /* Footer */
+        .ps-footer {
+          background: #071c16;
+          color: #94a69b;
+          font-size: 12.5px;
+          padding: 18px 30px;
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          border-top: 1px solid #143329;
+        }
+        .ps-footer a { color: #c7d6cd; margin-right: 18px; }
+        .ps-footer b { color: var(--amber); margin-left: 10px; }
+
+        /* Responsive Mobile Styles */
+        @media(max-width: 900px) {
+          .ps-main { grid-template-columns: 1fr; }
+          .ps-hero { display: none; }
+          .ps-panel { padding: 30px 20px; }
+          .ps-gov { padding: 8px 16px; font-size: 11.5px; }
+          .ps-nav { padding: 10px 16px; }
+          .ps-footer { flex-direction: column; gap: 10px; text-align: center; }
+        }
+      `}</style>
+
+      <div className="min-h-screen flex flex-col font-sans bg-[#FAF8F4] text-[#0E2A22]">
         
-        {/* LEFT HERO SECTION (ANIKETH'S SIGNATURE 60% HERO) */}
-        <section className="relative text-white p-8 sm:p-14 lg:p-16 flex flex-col justify-between overflow-hidden bg-[#08241D]">
+        {/* TOP GOVERNMENT HEADER */}
+        <header className="ps-header">
+          <div className="ps-gov">
+            <div>
+              भारत सरकार <span>|</span> Government of India <span>•</span> National Civic Portal
+            </div>
+            <div className="ps-tools hidden sm:flex items-center gap-3">
+              <span>हिन्दी | English</span>
+              <span>Accessibility (A- A A+)</span>
+              <a href="/" className="hover:text-white font-semibold">← Return Home</a>
+            </div>
+          </div>
+
+          <div className="ps-nav">
+            <div className="brand">
+              <span style={{ fontSize: '20px' }}>🐾</span>
+              <span>PashuSahay</span>
+            </div>
+            <div className="pill">
+              NATIONAL CIVIC PORTAL | GOVT COORDINATION PROTOCOL
+            </div>
+            <div className="tools hidden md:flex items-center gap-4 text-white/70">
+              <span>Toll-Free 24x7: 1962</span>
+              <span>•</span>
+              <span>Tele-Triage System Active</span>
+            </div>
+          </div>
+        </header>
+
+        {/* SPLIT HERO + LOGIN PANEL */}
+        <main className="ps-main">
           
-          {/* Background Crossfading Images */}
-          {SIDE_IMGS.map((src, i) => (
-            <div
-              key={i}
-              className={`absolute inset-0 bg-cover bg-center transition-opacity duration-1000 ${
-                i === photoIdx ? 'opacity-35 scale-100' : 'opacity-0 scale-105'
-              }`}
-              style={{ backgroundImage: `url(${src})` }}
-            />
-          ))}
+          {/* LEFT 58% HERO SECTION (CROSSFADING ANIKETH IMAGERY) */}
+          <section className="ps-hero">
+            {SIDE_IMGS.map((src, i) => (
+              <div
+                key={i}
+                className="ps-hero-bg"
+                style={{
+                  backgroundImage: `url(${src})`,
+                  opacity: i === photoIdx ? 0.38 : 0,
+                  transform: i === photoIdx ? 'scale(1)' : 'scale(1.05)'
+                }}
+              />
+            ))}
+            <div className="ps-hero-overlay" />
 
-          {/* Deep Sovereign Gradient Overlay */}
-          <div className="absolute inset-0 bg-gradient-to-b from-[#08241D]/90 via-[#08241D]/75 to-[#08241D]/95 pointer-events-none" />
-
-          {/* Top Badge & Title */}
-          <div className="relative z-10 space-y-4">
-            <div className="inline-block bg-white/10 text-[#8FE3A5] px-4 py-1.5 rounded-full text-xs font-semibold tracking-wider border border-[#8FE3A5]/30 backdrop-blur-xs">
-              A PUBLIC-SERVICE DIGITAL INFRASTRUCTURE
-            </div>
-
-            <h1 className="text-3xl sm:text-4xl font-black text-white flex items-center gap-3 tracking-tight">
-              PashuSahay 
-              <span className="text-xs font-mono font-bold bg-[#E9E0B6] text-[#4A4020] px-2 py-0.5 rounded shadow-xs">
-                v4.2 PROD
-              </span>
-            </h1>
-
-            <p className="text-[#CFDCD3] text-sm sm:text-base max-w-xl leading-relaxed">
-              Connecting citizens, BVSc veterinarians, Gaushalas, SPCA inspectors, and municipal squads across India.
-            </p>
-          </div>
-
-          {/* Middle Pitch */}
-          <div className="relative z-10 my-10 space-y-5">
-            <div className="w-16 h-1 bg-[#F0A35E] rounded-full" />
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-white leading-tight max-w-xl">
-              Connecting people, rescue teams, and veterinary care across India.
-            </h2>
-            <p className="text-[#D3E0D7] text-sm sm:text-base leading-relaxed max-w-xl font-light">
-              Unified digital telemetry for rapid street animal triage, verified ambulance dispatch, and state-wide livestock healthcare governance under the Prevention of Cruelty to Animals (PCA) Act.
-            </p>
-
-            {/* Chips */}
-            <div className="flex flex-wrap gap-2.5 pt-2">
-              <span className="bg-black/40 backdrop-blur-xs text-[#E8EFEA] border border-white/10 px-3.5 py-1.5 rounded-full text-xs font-semibold flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-[#F0A35E]" /> Emergency Response
-              </span>
-              <span className="bg-black/40 backdrop-blur-xs text-[#E8EFEA] border border-white/10 px-3.5 py-1.5 rounded-full text-xs font-semibold flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-[#8FE3A5]" /> Animal Rescue & Shelter
-              </span>
-              <span className="bg-black/40 backdrop-blur-xs text-[#E8EFEA] border border-white/10 px-3.5 py-1.5 rounded-full text-xs font-semibold flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-blue-400" /> Veterinary Clinical Records
-              </span>
-            </div>
-          </div>
-
-          {/* Bottom Telemetry Ticker */}
-          <div className="relative z-10 pt-6 border-t border-white/15 flex flex-wrap items-center justify-between gap-4 text-xs text-[#D3E0D7]">
-            <div className="flex items-center gap-3">
-              <span className="relative flex h-3 w-3">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                <span className="relative inline-flex rounded-full h-3 w-3 bg-[#4CD26F]" />
-              </span>
-              <span className="font-medium">
-                Live 24x7 Rapid Animal Dispatch Network • Synchronized across 28 States & 8 UTs
-              </span>
-            </div>
-            <div className="flex items-center gap-4 font-mono text-[11px] text-[#9DB0A5]">
-              <span>LATENCY: 18ms</span>
-              <span>SYS_AUTH: SECURE</span>
-            </div>
-          </div>
-        </section>
-
-        {/* RIGHT LOGIN PANEL SECTION */}
-        <section className="bg-[#FAF8F4] p-6 sm:p-12 lg:p-14 flex flex-col justify-center overflow-y-auto">
-          <div className="w-full max-w-[480px] mx-auto space-y-6">
-            
-            {/* Tag & Title */}
-            <div>
-              <span className="inline-block bg-[#D9EFE4] text-[#0F5A45] font-bold text-xs px-3 py-1 rounded tracking-wide">
-                🔒 PASHUSAHAY SECURE ACCESS PORTAL
-              </span>
-              <h3 className="text-3xl font-black text-[#0E2A22] mt-3 mb-1">
-                {mode === 'signup' ? 'Create Account' : 'Welcome back'}
-              </h3>
-              <p className="text-[#5B6660] text-xs sm:text-sm leading-relaxed">
-                {mode === 'signup' 
-                  ? 'Register as an authorized responder, veterinary officer, or citizen caregiver.'
-                  : 'Sign in to access state casualty queues, clinical registries, shelter admissions, and field telemetry.'}
+            <div className="ps-hero-content">
+              <div className="ps-badge">A PUBLIC-SERVICE DIGITAL INFRASTRUCTURE</div>
+              
+              <h1 className="logo">
+                PashuSahay <span className="ps-ver">v4.2 PROD</span>
+              </h1>
+              
+              <p className="sub">
+                Connecting citizens, BVSc veterinarians, Gaushalas, SPCA inspectors, and municipal squads across India.
               </p>
+              
+              <div className="ps-spacer" />
+              <div className="ps-rule" />
+              
+              <h2>Connecting people, rescue teams, and veterinary care across India.</h2>
+              
+              <p className="lead">
+                Unified digital telemetry for rapid street animal triage, verified ambulance dispatch, and state-wide livestock healthcare governance under the Prevention of Cruelty to Animals (PCA) Act.
+              </p>
+              
+              <div className="ps-chips">
+                <span className="ps-chip"><i />Emergency Response</span>
+                <span className="ps-chip"><i />Animal Rescue & Shelter</span>
+                <span className="ps-chip"><i />Veterinary Clinical Records</span>
+              </div>
+              
+              <div className="ps-status">
+                <div className="live">
+                  <span className="ps-dot" />
+                  <span>Live 24x7 Rapid Animal Dispatch Network • Synchronized across 28 States & 8 UTs</span>
+                </div>
+                <div className="ps-mono">LATENCY:<br />18ms</div>
+                <div className="ps-mono">SYS_AUTH:<br />SECURE</div>
+              </div>
             </div>
+          </section>
 
-            {/* Role Switcher Tabs */}
-            <div>
-              <label className="block text-[11.5px] font-bold text-[#5B6660] uppercase tracking-wider mb-2">
-                Select Institutional Role
-              </label>
-              <div className="grid grid-cols-4 bg-[#ECE9E1] p-1 rounded-xl gap-1">
-                {[
-                  { id: 'Citizen', label: 'Citizen' },
-                  { id: 'Rescue Org', label: 'Rescue Org' },
-                  { id: 'BVSc Vet', label: 'BVSc Vet' },
-                  { id: 'Authority', label: 'Authority' }
-                ].map((r) => (
+          {/* RIGHT 42% AUTHENTIC ANIKETH ACCESS PANEL */}
+          <section className="ps-panel">
+            <div className="ps-card">
+              <span className="ps-tag">🔒 PASHUSAHAY SECURE ACCESS PORTAL</span>
+              
+              <h3>Welcome back</h3>
+              <p className="ps-intro">
+                Sign in to access state casualty queues, clinical registries, shelter admissions, and field telemetry.
+              </p>
+
+              <span className="ps-lbl">SELECT INSTITUTIONAL ROLE</span>
+              <div className="ps-roles">
+                {['Citizen', 'Rescue Org', 'BVSc Vet', 'Authority'].map((r) => (
                   <button
-                    key={r.id}
+                    key={r}
                     type="button"
-                    onClick={() => handleRoleSelect(r.id)}
-                    className={`py-2 px-1 text-xs font-bold rounded-lg transition-all text-center ${
-                      role === r.id 
-                        ? 'bg-[#0F5A45] text-white shadow-sm' 
-                        : 'text-[#33433B] hover:text-[#0E2A22] hover:bg-white/50'
-                    }`}
+                    onClick={() => handleSelectRole(r)}
+                    className={role === r ? 'active' : ''}
                   >
-                    {r.label}
+                    {r}
                   </button>
                 ))}
               </div>
-            </div>
 
-            {/* Login Form */}
-            <form onSubmit={handleSubmit} className="space-y-4">
-              
-              {mode === 'signup' && (
-                <div>
-                  <label className="block text-xs font-bold text-[#0E2A22] mb-1">
-                    Full Name & Designation
-                  </label>
+              <form onSubmit={handleSubmit}>
+                <div className="ps-row">
+                  <label htmlFor="uid">Mobile Number or Official ID</label>
+                  <span className="ps-hint">Aadhaar / SPCA / BVSc linked</span>
+                </div>
+                
+                <div className="ps-input">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5B6660" strokeWidth="1.7">
+                    <rect x="3" y="5" width="18" height="14" rx="2" />
+                    <circle cx="9" cy="11" r="2" />
+                    <path d="M6 16c.5-2 5.5-2 6 0M14 10h4M14 14h4" />
+                  </svg>
                   <input
+                    id="uid"
                     type="text"
+                    value={id}
+                    onChange={(e) => setId(e.target.value)}
+                    placeholder="e.g. 98765 43210 or official ID"
                     required
-                    value={fullName}
-                    onChange={(e) => setFullName(e.target.value)}
-                    placeholder="e.g. Dr. Rajesh Bannerjee / Officer Mukherjee"
-                    className="w-full h-12 px-4 rounded-xl border border-[#D9D6CD] bg-white text-[#0E2A22] text-sm focus:border-[#0F5A45] focus:outline-none focus:ring-2 focus:ring-[#0F5A45]/20 shadow-2xs"
                   />
                 </div>
-              )}
 
-              <div>
-                <div className="flex justify-between items-center mb-1">
-                  <label className="text-xs font-bold text-[#0E2A22]">
-                    Mobile Number or Email
-                  </label>
-                  <span className="font-mono text-[10px] bg-[#D9EFE4] text-[#0F5A45] px-2 py-0.5 rounded">
-                    Aadhaar / SPCA / BVSc linked
-                  </span>
+                <div className="ps-row">
+                  <label htmlFor="pw">Access Key / Password</label>
+                  <span className="ps-forgot">Demo Active</span>
                 </div>
-                <div className="relative">
-                  <input
-                    type="text"
-                    required
-                    value={username}
-                    onChange={(e) => setUsername(e.target.value)}
-                    placeholder="e.g. 98765 43210 or officer@pashu.gov.in"
-                    className="w-full h-12 px-4 rounded-xl border border-[#D9D6CD] bg-white text-[#0E2A22] text-sm focus:border-[#0F5A45] focus:outline-none focus:ring-2 focus:ring-[#0F5A45]/20 shadow-2xs"
-                  />
-                </div>
-              </div>
 
-              <div>
-                <div className="flex justify-between items-center mb-1">
-                  <label className="text-xs font-bold text-[#0E2A22]">
-                    Password
-                  </label>
-                  <a href="#" onClick={(e) => { e.preventDefault(); showToast('Password reset link sent to registered email/SMS.', 'info'); }} className="text-[#B8481F] text-xs font-bold hover:underline">
-                    Forgot password?
-                  </a>
-                </div>
-                <div className="relative">
+                <div className="ps-input">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5B6660" strokeWidth="1.7">
+                    <circle cx="8" cy="12" r="3.5" />
+                    <path d="M11.5 12H21M18 12v3M15 12v2" />
+                  </svg>
                   <input
+                    id="pw"
                     type={showPw ? 'text' : 'password'}
-                    required
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
+                    value={pw}
+                    onChange={(e) => setPw(e.target.value)}
                     placeholder="Enter secure password"
-                    className="w-full h-12 pl-4 pr-11 rounded-xl border border-[#D9D6CD] bg-white text-[#0E2A22] text-sm focus:border-[#0F5A45] focus:outline-none focus:ring-2 focus:ring-[#0F5A45]/20 shadow-2xs"
+                    required
                   />
-                  <button
-                    type="button"
-                    onClick={() => setShowPw(!showPw)}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-stone-500 hover:text-stone-800 text-sm p-1"
-                    title={showPw ? "Hide password" : "Show password"}
-                  >
+                  <button type="button" onClick={() => setShowPw(!showPw)}>
                     {showPw ? '🙈' : '👁'}
                   </button>
                 </div>
+
+                <button type="submit" className="ps-cta">
+                  SIGN IN TO TELEMETRY &nbsp;→
+                </button>
+              </form>
+
+              {/* 1-CLICK INSTANT DEMO ACCESS */}
+              <button
+                type="button"
+                onClick={() => doNavigate()}
+                className="ps-otp"
+              >
+                📱 Instant 1-Click Demo Access [{role} Portal]
+              </button>
+
+              <div className="ps-or">OR</div>
+              
+              <p className="ps-signup">
+                New to PashuSahay platform? <a href="#" onClick={(e) => { e.preventDefault(); doNavigate(); }}>Create an account ↗</a>
+              </p>
+
+              <div className="ps-note">
+                <span>⚙</span>
+                <span>
+                  <b>Cryptographically Protected:</b> Session secured via SHA-256 state telemetry token. Used strictly for authorized veterinary care, field tracking, and statutory inspections.
+                </span>
               </div>
 
-              {/* Submit CTA */}
-              <button
-                type="submit"
-                disabled={loading}
-                className="w-full h-12 mt-2 bg-[#0F5A45] hover:bg-[#0C4A39] text-white font-bold text-sm tracking-wider uppercase rounded-xl shadow-sm hover:shadow-md transition-all active:scale-[0.99] flex items-center justify-center gap-2"
-              >
-                {loading ? 'AUTHENTICATING...' : mode === 'signup' ? 'CREATE ACCOUNT →' : 'SIGN IN TO TELEMETRY →'}
-              </button>
-            </form>
-
-            {/* Fast 1-Click Demo Fill / OTP Button */}
-            <button
-              type="button"
-              onClick={handleInstantDemo}
-              className="w-full text-center text-xs font-bold text-[#0F5A45] hover:underline bg-[#ECEAE2] py-2.5 rounded-xl border border-[#D9D6CD] transition-colors"
-            >
-              📱 Use Instant Demo Auto-Fill [{role} credentials]
-            </button>
-
-            {/* Sign in / Sign up toggle */}
-            <p className="text-center text-xs text-[#5B6660]">
-              {mode === 'signup' ? (
-                <>Already registered? <button type="button" onClick={() => setMode('signin')} className="text-[#0F5A45] font-bold hover:underline">Back to Sign In</button></>
-              ) : (
-                <>New to PashuSahay platform? <button type="button" onClick={() => setMode('signup')} className="text-[#0F5A45] font-bold hover:underline">Create an account ↗</button></>
-              )}
-            </p>
-
-            {/* Security Notice */}
-            <div className="bg-[#ECEAE2] p-3.5 rounded-xl text-[11px] text-[#5B6660] flex items-start gap-2.5 leading-relaxed">
-              <span className="text-base">⚙</span>
-              <span>
-                <b>Cryptographically Protected:</b> Session secured via SHA-256 state telemetry token. Used strictly for authorized veterinary care, field tracking, and statutory inspections.
-              </span>
-            </div>
-
-            {/* Urgent Animal Assistance Box */}
-            <div className="bg-[#F6E9E2] border border-[#FBD9C7] p-4 rounded-xl flex items-center justify-between gap-3 shadow-2xs">
-              <div className="flex items-center gap-3 min-w-0">
-                <div className="w-9 h-9 rounded-full bg-[#FBD9C7] text-lg flex items-center justify-center flex-shrink-0">
-                  📍
-                </div>
-                <div className="text-xs text-[#5B4A42] leading-tight">
-                  <b className="block text-[#B8481F] text-[13px] mb-0.5">Need urgent animal assistance?</b>
+              <div className="ps-urgent">
+                <div className="ico">📍</div>
+                <div className="t">
+                  <b>Need urgent animal assistance?</b>
                   Report an animal in distress without signing in.
                 </div>
+                <button
+                  type="button"
+                  onClick={() => navigate('/')}
+                  className="report"
+                >
+                  REPORT ANIMAL →
+                </button>
               </div>
-              <a
-                href="/#quick-report"
-                className="bg-[#B8481F] hover:bg-[#963714] text-white text-xs font-bold px-3.5 py-2 rounded-lg whitespace-nowrap shadow-xs transition-colors flex-shrink-0"
-              >
-                REPORT ANIMAL →
-              </a>
             </div>
+          </section>
+        </main>
 
+        {/* FOOTER */}
+        <footer className="ps-footer">
+          <div>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Use</a>
+            <a href="#">Disaster Animal Triage Protocols</a>
+            <b>📞 Emergency Toll-Free: 1962 / 1800-425-0012</b>
           </div>
-        </section>
-      </main>
+          <div>Govt of India Guidelines Compliant • © PashuSahay National Welfare Interface</div>
+        </footer>
 
-      {/* 3. FOOTER */}
-      <footer className="bg-[#0A211B] text-[#AAB9B0] text-xs px-6 py-4 flex flex-wrap justify-between items-center gap-3 border-t border-[#163A30]">
-        <div className="flex flex-wrap gap-5">
-          <a href="#" className="hover:text-white transition-colors">Privacy Policy</a>
-          <a href="#" className="hover:text-white transition-colors">Terms of Use</a>
-          <a href="#" className="hover:text-white transition-colors">Disaster Animal Triage Protocols</a>
-          <span className="text-[#F7D9A8] font-bold">📞 Emergency Toll-Free: 1962 / 1800-425-0012</span>
-        </div>
-        <div className="text-white/60">
-          Govt of India Guidelines Compliant • © PashuSahay National Welfare Interface
-        </div>
-      </footer>
-
-      {/* Floating System Toast */}
-      {toast && (
-        <div className="fixed top-5 right-5 z-[200] animate-in fade-in slide-in-from-top-4 duration-300">
-          <div className={`px-4 py-3 rounded-xl shadow-2xl flex items-center gap-2.5 text-xs font-bold ${
-            toast.type === 'error' ? 'bg-red-600 text-white' :
-            toast.type === 'info' ? 'bg-blue-600 text-white' :
-            'bg-[#0F5A45] text-white border border-emerald-400/40'
-          }`}>
-            <span>{toast.message}</span>
-          </div>
-        </div>
-      )}
-
-    </div>
+      </div>
+    </>
   );
 }
