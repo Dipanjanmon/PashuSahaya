@@ -386,11 +386,6 @@ PashuSahay is designed in direct compliance with Indian federal and state animal
 
 **PashuSahay (PashuRaksha)** is architected and maintained with pride by **Team Neural Knights** (Smart India Hackathon 2026).
 
-```
-Lead Architect & Full-Stack Engineer:  Dipanjan Mukherjee
-AI/ML Vision & Tele-Triage Engineering: Neural Knights Research Group
-```
-
 <div align="center">
   <br/>
   <b>Dedicated to the welfare of animals and the prosperity of rural farming communities.</b>
