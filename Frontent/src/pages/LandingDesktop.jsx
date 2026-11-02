@@ -1,6 +1,12 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { translations, getTranslation, guidelinesSOP, aiKnowledgeBase } from '../locales/translations';
+import AIHelpDesk from '../components/AIHelpDesk';
+
+const SIDE_IMGS = [
+  '/images/landing/landing_loging.jpg',
+  '/images/landing/landing_loging2.jpg'
+];
 
 export default function LandingDesktop() {
   const navigate = useNavigate();
@@ -12,6 +18,9 @@ export default function LandingDesktop() {
   const [selectedRole, setSelectedRole] = useState('CITIZEN'); // 'CITIZEN' | 'VET' | 'NGO' | 'ADMIN'
   const [loginId, setLoginId] = useState('farmer1');
   const [loginPw, setLoginPw] = useState('farmer123');
+  const [loginPhotoIdx, setLoginPhotoIdx] = useState(0);
+  const [loginMode, setLoginMode] = useState('signin'); // 'signin' | 'signup'
+  const [loginFullName, setLoginFullName] = useState('');
   const [toast, setToast] = useState(null); // { message, type }
   const [aiChatOpen, setAiChatOpen] = useState(false);
   
@@ -23,6 +32,14 @@ export default function LandingDesktop() {
     { sender: 'bot', text: getTranslation('en', 'ai', 'default_msg') }
   ]);
   const [aiInput, setAiInput] = useState('');
+
+  // Cycle hero photos in login modal
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setLoginPhotoIdx((prev) => (prev + 1) % SIDE_IMGS.length);
+    }, 3000);
+    return () => clearInterval(timer);
+  }, []);
 
   // Update AI greeting when language changes
   useEffect(() => {
@@ -1351,191 +1368,219 @@ export default function LandingDesktop() {
       </footer>
 
       {/* ======================================================== */}
-      {/* 10. FLOATING AI ASSISTANT & WHATSAPP SOS WIDGETS         */}
+      {/* 10. FLOATING AI ASSISTANT & REAL WHATSAPP SOS WIDGETS */}
       {/* ======================================================== */}
-      {/* Floating Buttons */}
-      <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end space-y-3">
-        {/* WhatsApp SOS */}
-        <a
-          href="https://wa.me/919876543210?text=EMERGENCY%3A%20I%20need%20animal%20rescue%20assistance"
-          target="_blank"
-          rel="noreferrer"
-          className="w-12 h-12 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white shadow-lg flex items-center justify-center hover:scale-110 transition-transform"
-          title="WhatsApp Emergency Help"
-        >
-          <span className="material-symbols-outlined text-[24px]">chat</span>
-        </a>
+      {/* Authentic Official Floating WhatsApp Button (Real Logo, Above Chatbot) */}
+      <a 
+        href="https://wa.me/919876543210?text=Hello%20PashuSahay%20Animal%20Distress%20Emergency" 
+        target="_blank" 
+        rel="noreferrer"
+        className="fixed bottom-[96px] right-6 sm:bottom-[100px] sm:right-6 z-[100] bg-[#25D366] hover:bg-[#20ba5a] text-white p-3.5 rounded-full shadow-[0_8px_25px_rgba(37,211,102,0.5)] hover:scale-110 transition-transform duration-300 flex items-center justify-center group"
+        title="Chat on WhatsApp (Official 24/7 AI Bot)"
+      >
+        <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" className="group-hover:animate-pulse">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+        </svg>
+        <span className="absolute right-14 bg-white text-slate-800 text-xs font-bold px-3 py-1.5 rounded-lg shadow-xl opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none border border-slate-200">
+          Chat with us on WhatsApp (Official 24/7 Bot)
+        </span>
+      </a>
 
-        {/* AI Assistant Toggle */}
-        <button
-          onClick={() => setAiChatOpen(!aiChatOpen)}
-          className="w-14 h-14 rounded-full bg-[#08291F] hover:bg-[#14452F] text-white shadow-xl flex items-center justify-center hover:scale-105 transition-transform border-2 border-amber-300"
-          title="PashuAI Emergency Assistant"
-        >
-          <span className="material-symbols-outlined text-[28px]">smart_toy</span>
-        </button>
-      </div>
-
-      {/* Expandable AI Chat Modal */}
-      {aiChatOpen && (
-        <div className="fixed bottom-24 right-6 z-50 w-[90vw] sm:w-[380px] h-[480px] bg-white rounded-2xl border border-[#DCD9D0] shadow-2xl flex flex-col overflow-hidden">
-          {/* Header */}
-          <div className="bg-[#08291F] text-white p-3.5 flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              <span className="material-symbols-outlined text-[20px] text-amber-300">smart_toy</span>
-              <div>
-                <h4 className="text-[14px] font-black">{t('ai', 'title')}</h4>
-                <p className="text-[10.5px] text-emerald-300 font-semibold">{t('ai', 'status')}</p>
-              </div>
-            </div>
-            <button onClick={() => setAiChatOpen(false)} className="text-white/70 hover:text-white">
-              <span className="material-symbols-outlined text-[20px]">close</span>
-            </button>
-          </div>
-
-          {/* Messages Body */}
-          <div className="flex-1 p-3.5 overflow-y-auto space-y-2.5 text-[12.5px] bg-[#FAF9F5]">
-            {aiMessages.map((m, i) => (
-              <div key={i} className={`flex ${m.sender === 'user' ? 'justify-end' : 'justify-start'}`}>
-                <div className={`p-2.5 rounded-xl max-w-[85%] whitespace-pre-line leading-relaxed ${
-                  m.sender === 'user' 
-                    ? 'bg-[#14452F] text-white' 
-                    : 'bg-white border border-[#DCD9D0] text-[#08291F] shadow-2xs'
-                }`}>
-                  {m.text}
-                </div>
-              </div>
-            ))}
-          </div>
-
-          {/* Quick Query Suggestions */}
-          <div className="px-3 py-1.5 bg-slate-50 border-t border-[#DCD9D0] flex flex-wrap gap-1.5 text-[11px]">
-            {[
-              { label: t('ai', 'quick_trauma'), q: 'trauma' },
-              { label: t('ai', 'quick_heat'), q: 'heatstroke' },
-              { label: t('ai', 'quick_bite'), q: 'dog bite' },
-              { label: t('ai', 'quick_poison'), q: 'poison' }
-            ].map((chip) => (
-              <button
-                key={chip.q}
-                type="button"
-                onClick={() => {
-                  setAiInput(chip.label);
-                  setTimeout(() => {
-                    const fakeE = { preventDefault: () => {} };
-                    handleSendAi(fakeE);
-                  }, 100);
-                }}
-                className="px-2 py-0.5 rounded bg-white hover:bg-[#E8EFEA] border border-[#DCD9D0] text-[#08291F] font-semibold transition-colors"
-              >
-                {chip.label}
-              </button>
-            ))}
-          </div>
-
-          {/* Input Form */}
-          <form onSubmit={handleSendAi} className="p-2.5 border-t border-[#DCD9D0] bg-white flex items-center gap-2">
-            <input
-              type="text"
-              value={aiInput}
-              onChange={(e) => setAiInput(e.target.value)}
-              placeholder={t('ai', 'placeholder')}
-              className="flex-1 text-[12.5px] px-3 py-2 rounded-xl border border-[#DCD9D0] bg-[#FAF9F5] focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#14452F]"
-            />
-            <button
-              type="submit"
-              className="bg-[#08291F] hover:bg-[#14452F] text-white p-2 rounded-xl flex items-center justify-center transition-colors"
-            >
-              <span className="material-symbols-outlined text-[18px]">send</span>
-            </button>
-          </form>
-        </div>
-      )}
+      {/* Real Floating AI Assistant from Aniketh's Architecture */}
+      <AIHelpDesk />
 
       {/* ======================================================== */}
-      {/* 11. PORTAL LOGIN / ROLE ACCESS MODAL                    */}
+      {/* 11. ANIKETH'S BEAUTIFUL SIGNATURE LOGIN MODAL            */}
       {/* ======================================================== */}
       {loginModalOpen && (
-        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl max-w-md w-full border border-[#DCD9D0] shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-200">
-            <div className="bg-[#08291F] text-white p-5 flex items-center justify-between">
-              <div>
-                <h3 className="text-[17px] font-black">{t('modal', 'title')}</h3>
-                <p className="text-[12px] text-white/70">{t('modal', 'subtitle')}</p>
+        <div 
+          className="fixed inset-0 z-[150] bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 animate-in fade-in duration-200"
+          onClick={() => setLoginModalOpen(false)}
+        >
+          <div 
+            className="relative w-full max-w-[740px] max-h-[calc(100dvh-32px)] overflow-hidden bg-white rounded-2xl border border-[#D7E3DD] shadow-2xl flex flex-col md:flex-row font-sans text-[#16211D]"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Close Button */}
+            <button 
+              onClick={() => setLoginModalOpen(false)}
+              className="absolute top-3 right-3 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-stone-600 hover:text-stone-900 flex items-center justify-center text-xl font-bold transition-colors z-20"
+              aria-label="Close"
+            >
+              ×
+            </button>
+
+            {/* Left Hero Sidebar (Aniketh's Signature Cycling Photos) */}
+            <div className="relative flex-shrink-0 md:w-[270px] bg-[#0B352A] text-white p-6 flex flex-col justify-between overflow-hidden">
+              {/* Cycling Images */}
+              {SIDE_IMGS.map((src, i) => (
+                <div 
+                  key={i} 
+                  className={`absolute inset-0 bg-cover bg-center transition-opacity duration-1000 ${i === loginPhotoIdx ? 'opacity-40 scale-100' : 'opacity-0 scale-105'}`}
+                  style={{ backgroundImage: `url(${src})` }} 
+                />
+              ))}
+
+              <div className="absolute inset-0 bg-gradient-to-b from-[#0B352A]/90 via-[#0B352A]/60 to-[#08231B]/95 pointer-events-none" />
+
+              {/* Sidebar Content */}
+              <div className="relative z-10 space-y-3">
+                <span className="inline-block text-[10px] font-bold tracking-wider text-[#FFE9C4] bg-[#B8791A]/30 border border-[#FFDC96]/45 px-2.5 py-1 rounded-full uppercase">
+                  भारत सरकार | Govt of India
+                </span>
+                <h3 className="text-2xl font-black text-white leading-tight">
+                  Welcome Back
+                </h3>
+                <div className="w-12 h-1 bg-gradient-to-r from-[#B8791A] to-[#F0D48A] rounded-full" />
+                <p className="text-xs text-[#E6F3EC] leading-relaxed">
+                  Street veterinary care, rescue dispatch & shelter care — live across India.
+                </p>
               </div>
-              <button onClick={() => setLoginModalOpen(false)} className="text-white/70 hover:text-white">
-                <span className="material-symbols-outlined text-[20px]">close</span>
-              </button>
+
+              {/* Bottom Telemetry Status */}
+              <div className="relative z-10 pt-6 mt-8 border-t border-white/15 flex items-center gap-2 text-xs font-semibold text-white">
+                <span className="relative flex h-2.5 w-2.5">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                  <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#4CD26F]" />
+                </span>
+                <span>24×7 Rapid Dispatch • 1962</span>
+              </div>
             </div>
 
-            <form onSubmit={handleDoLogin} className="p-6 space-y-4">
+            {/* Right Main Form Content */}
+            <div className="flex-1 p-6 sm:p-7 overflow-y-auto space-y-4">
               <div>
-                <label className="block text-[11.5px] font-bold text-[#555C56] uppercase tracking-wider mb-2">
-                  Select User Role
-                </label>
-                <div className="grid grid-cols-2 gap-2">
-                  {[
-                    { role: 'CITIZEN', title: t('modal', 'role_citizen') },
-                    { role: 'VET', title: t('modal', 'role_vet') },
-                    { role: 'NGO', title: t('modal', 'role_ngo') },
-                    { role: 'ADMIN', title: t('modal', 'role_govt') }
-                  ].map((r) => (
-                    <button
-                      key={r.role}
-                      type="button"
-                      onClick={() => handleSelectRole(r.role)}
-                      className={`p-2.5 rounded-xl border text-[12px] font-bold text-left transition-all ${
-                        selectedRole === r.role 
-                          ? 'border-[#08291F] bg-[#08291F] text-white shadow-xs' 
-                          : 'border-[#DCD9D0] bg-[#FAF9F5] text-[#08291F] hover:bg-[#E8EFEA]'
-                      }`}
-                    >
-                      {r.title}
-                    </button>
-                  ))}
+                <span className="text-[10px] font-bold tracking-wider text-[#0F4A3C] uppercase block">
+                  भारत सरकार | Government of India
+                </span>
+                <h2 className="text-xl font-black text-[#0F4A3C] tracking-tight">
+                  PashuSahay <span className="text-sm font-normal text-stone-500">/ पशुसहाय</span>
+                </h2>
+                <p className="text-xs text-[#64786F]">
+                  Digital Animal Welfare & Emergency Response Platform
+                </p>
+              </div>
+
+              {/* Role Selection Tabs */}
+              <div className="grid grid-cols-4 bg-[#E6F3EC] p-1 rounded-xl gap-1">
+                {[
+                  { role: 'CITIZEN', label: 'Citizen' },
+                  { role: 'NGO', label: 'Rescue Org' },
+                  { role: 'VET', label: 'BVSc Vet' },
+                  { role: 'ADMIN', label: 'Authority' }
+                ].map((r) => (
+                  <button
+                    key={r.role}
+                    type="button"
+                    onClick={() => handleSelectRole(r.role)}
+                    className={`py-1.5 px-1 text-xs font-bold rounded-lg transition-all text-center ${
+                      selectedRole === r.role
+                        ? 'bg-[#0F4A3C] text-white shadow-xs'
+                        : 'text-[#3E4F49] hover:bg-white/60'
+                    }`}
+                  >
+                    {r.label}
+                  </button>
+                ))}
+              </div>
+
+              {/* Login Form */}
+              <form onSubmit={handleDoLogin} className="space-y-3">
+                {loginMode === 'signup' && (
+                  <div>
+                    <label className="block text-xs font-bold text-[#16211D] mb-1">Full Name</label>
+                    <input
+                      type="text"
+                      required
+                      value={loginFullName}
+                      onChange={(e) => setLoginFullName(e.target.value)}
+                      placeholder="e.g. Dr. Rajesh Bannerjee"
+                      className="w-full h-10 px-3.5 rounded-lg border border-[#CFE6DC] text-xs font-medium text-[#16211D] focus:border-[#0F4A3C] focus:outline-none focus:ring-2 focus:ring-[#0F4A3C]/15"
+                    />
+                  </div>
+                )}
+
+                <div>
+                  <div className="flex justify-between items-center mb-1">
+                    <label className="text-xs font-bold text-[#16211D]">Mobile Number or Email</label>
+                    <span className="text-[10px] text-[#64786F]">Aadhaar / SPCA / BVSc linked</span>
+                  </div>
+                  <input
+                    type="text"
+                    required
+                    value={loginId}
+                    onChange={(e) => setLoginId(e.target.value)}
+                    placeholder="e.g. 98765 43210 or user@pashu.gov.in"
+                    className="w-full h-10 px-3.5 rounded-lg border border-[#CFE6DC] text-xs font-medium text-[#16211D] focus:border-[#0F4A3C] focus:outline-none focus:ring-2 focus:ring-[#0F4A3C]/15"
+                  />
                 </div>
-              </div>
 
-              <div>
-                <label className="block text-[11.5px] font-bold text-[#555C56] uppercase tracking-wider mb-1">
-                  User ID / Registration No.
-                </label>
-                <input
-                  type="text"
-                  value={loginId}
-                  onChange={(e) => setLoginId(e.target.value)}
-                  className="w-full text-[13px] px-3.5 py-2.5 rounded-xl border border-[#DCD9D0] bg-[#FAF9F5] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#14452F]"
-                />
-              </div>
+                <div>
+                  <div className="flex justify-between items-center mb-1">
+                    <label className="text-xs font-bold text-[#16211D]">Password</label>
+                    <a href="#" onClick={(e) => { e.preventDefault(); showToast('Password reset link sent to registered email/SMS.', 'info'); }} className="text-[#B8791A] text-xs font-bold hover:underline">
+                      Forgot password?
+                    </a>
+                  </div>
+                  <div className="relative">
+                    <input
+                      type={showPw ? 'text' : 'password'}
+                      required
+                      value={loginPw}
+                      onChange={(e) => setLoginPw(e.target.value)}
+                      placeholder="Enter secure password"
+                      className="w-full h-10 pl-3.5 pr-10 rounded-lg border border-[#CFE6DC] text-xs font-medium text-[#16211D] focus:border-[#0F4A3C] focus:outline-none focus:ring-2 focus:ring-[#0F4A3C]/15"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setShowPw(!showPw)}
+                      className="absolute right-2.5 top-1/2 -translate-y-1/2 text-stone-500 hover:text-stone-800 text-sm p-1"
+                    >
+                      {showPw ? '🙈' : '👁'}
+                    </button>
+                  </div>
+                </div>
 
-              <div>
-                <label className="block text-[11.5px] font-bold text-[#555C56] uppercase tracking-wider mb-1">
-                  Access Key / Password
-                </label>
-                <input
-                  type="password"
-                  value={loginPw}
-                  onChange={(e) => setLoginPw(e.target.value)}
-                  className="w-full text-[13px] px-3.5 py-2.5 rounded-xl border border-[#DCD9D0] bg-[#FAF9F5] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#14452F]"
-                />
-              </div>
-
-              <div className="pt-2 flex items-center gap-3">
-                <button
-                  type="button"
-                  onClick={() => setLoginModalOpen(false)}
-                  className="flex-1 py-2.5 px-4 rounded-xl border border-[#DCD9D0] text-[#555C56] hover:bg-[#FAF9F5] font-bold text-[13px] transition-colors"
-                >
-                  {t('modal', 'btn_cancel')}
-                </button>
+                {/* Submit Action Button */}
                 <button
                   type="submit"
-                  className="flex-1 py-2.5 px-4 rounded-xl bg-[#08291F] hover:bg-[#14452F] text-white font-bold text-[13px] transition-colors shadow-sm"
+                  className="w-full h-11 bg-[#0F4A3C] hover:bg-[#0B352A] text-white font-black text-xs tracking-wider uppercase rounded-lg shadow-sm hover:shadow transition-all active:scale-[0.99] flex items-center justify-center gap-1.5"
                 >
-                  {t('modal', 'btn_enter')}
+                  {loginMode === 'signup' ? 'CREATE ACCOUNT →' : 'SIGN IN TO TELEMETRY →'}
                 </button>
+              </form>
+
+              {/* Fast 1-Click Demo Fill Button */}
+              <button
+                type="button"
+                onClick={() => {
+                  showToast(`Instant credentials loaded for ${selectedRole}. Connecting...`, 'success');
+                  setTimeout(() => {
+                    if (selectedRole === 'CITIZEN') navigate('/citizen');
+                    else if (selectedRole === 'NGO') navigate('/ngo');
+                    else if (selectedRole === 'VET') navigate('/veterinary');
+                    else if (selectedRole === 'ADMIN') navigate('/government');
+                  }, 400);
+                }}
+                className="w-full text-center text-xs font-bold text-[#0F4A3C] hover:underline bg-[#F0F7F3] py-2 rounded-lg border border-[#CFE6DC] transition-colors"
+              >
+                📱 Instant 1-Click Auto-Fill [{selectedRole} Portal]
+              </button>
+
+              {/* Mode Toggle */}
+              <div className="text-center text-xs text-[#3E4F49]">
+                {loginMode === 'signup' ? (
+                  <span>Already registered? <button type="button" onClick={() => setLoginMode('signin')} className="text-[#0F4A3C] font-bold hover:underline">Back to Sign In</button></span>
+                ) : (
+                  <span>New to PashuSahay? <button type="button" onClick={() => setLoginMode('signup')} className="text-[#0F4A3C] font-bold hover:underline">Create an account ↗</button></span>
+                )}
               </div>
-            </form>
+
+              {/* Emergency Notice */}
+              <div className="text-center text-[11px] text-[#64786F] pt-1 border-t border-slate-100">
+                Emergency? Call <b className="text-[#B8791A]">1962 / 1800-425-0012</b> — no login needed.
+              </div>
+            </div>
           </div>
         </div>
       )}
