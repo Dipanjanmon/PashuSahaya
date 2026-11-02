@@ -47,9 +47,9 @@ export default function GovtLayout({ children, role, title }) {
       ];
     } else {
       return [
-        { name: 'My Dashboard', path: '/farmer' },
-        { name: 'Report Disease', path: '/farmer' },
-        { name: 'AI Vet Assistant', path: '/farmer' },
+        { name: 'My Dashboard', path: '/citizen' },
+        { name: 'Report Disease', path: '/citizen' },
+        { name: 'AI Vet Assistant', path: '/citizen' },
       ];
     }
   };

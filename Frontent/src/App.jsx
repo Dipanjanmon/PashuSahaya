@@ -45,7 +45,7 @@ class ErrorBoundary extends Component {
   }
 }
 
-// Helper component to handle both URL routes and hash routes (#citizen, #veterinary, #engions, #government)
+// Helper component to handle both URL routes and hash routes (#citizen, #veterinary, #ngo, #government)
 function AppRoutes() {
   const [hash, setHash] = useState(() => window.location.hash)
 
@@ -60,11 +60,11 @@ function AppRoutes() {
       <Route
         path="/"
         element={
-          hash === '#citizen' || hash === '#farmer' ? (
+          hash === '#citizen' ? (
             <Citizen />
           ) : hash === '#veterinary' || hash === '#vet' ? (
             <Veterinary />
-          ) : hash === '#ngo' || hash === '#engions' || hash === '#ngeo' || hash === '#rescue' ? (
+          ) : hash === '#ngo' ? (
             <Ngo />
           ) : hash === '#government' || hash === '#admin' ? (
             <Government />
@@ -73,17 +73,11 @@ function AppRoutes() {
           )
         }
       />
-      {/* Direct routes to all new UI/UX Dashboards */}
+      {/* Primary Clean Dashboards */}
       <Route path="/citizen" element={<Citizen />} />
-      <Route path="/farmer" element={<Citizen />} />
       <Route path="/veterinary" element={<Veterinary />} />
       <Route path="/vet" element={<Veterinary />} />
       <Route path="/ngo" element={<Ngo />} />
-      <Route path="/engions" element={<Ngo />} />
-      <Route path="/ngeo" element={<Ngo />} />
-      <Route path="/rescue" element={<Ngo />} />
-      <Route path="/ngo-dashboard" element={<Ngo />} />
-      <Route path="/ngodashboard" element={<Ngo />} />
       <Route path="/government" element={<Government />} />
       <Route path="/admin" element={<Government />} />
 
@@ -94,7 +88,7 @@ function AppRoutes() {
       <Route path="/ngo/vaccines" element={<VetVaccines />} />
       <Route path="/ngo/labs" element={<VetLabs />} />
 
-      {/* Catch-all fallback so no URL ever shows 'page not found' */}
+      {/* Catch-all fallback: any deleted or undefined path safely renders Landing */}
       <Route path="*" element={<Landing />} />
     </Routes>
   )
