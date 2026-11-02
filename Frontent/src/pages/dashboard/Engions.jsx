@@ -48,56 +48,21 @@ const DesktopEngions = (() => {
 
 /* ------------------------------- helpers ------------------------------- */
 const Icon = ({ n, c = "" }) => <span className={`material-symbols-outlined select-none ${c}`}>{n}</span>;
-const Pill = ({ c = "bg-surface-container-high text-on-surface-variant", children }) => (
-  <span className={`px-2 py-0.5 rounded font-label-sm text-[11px] font-bold ${c}`}>{children}</span>
-);
-const Card = ({ className = "", children }) => (
-  <section className={`bg-white rounded-xl border border-stone-200/90 shadow-xs ${className}`}>{children}</section>
-);
-const Tabs = ({ items, active, onPick }) => (
-  <div className="flex items-center gap-1 bg-stone-100 p-1 rounded-lg">
-    {items.map((t) => (
-      <button
-        key={t}
-        type="button"
-        onClick={() => onPick?.(t)}
-        className={`px-3 py-1 rounded text-xs transition-all ${
-          active === t
-            ? "bg-white text-stone-900 font-bold shadow-xs"
-            : "text-stone-500 hover:text-stone-900 font-medium"
-        }`}
-      >
-        {t}
-      </button>
-    ))}
-  </div>
-);
-const Th = ({ list, p = "py-3 px-4" }) => (
-  <thead>
-    <tr className="bg-stone-50 border-b border-stone-200 text-stone-400 font-semibold uppercase tracking-wider text-[10px]">
-      {list.map((h, i) => (
-        <th key={h} className={`${p} ${i === list.length - 1 && /Action|Comms|Elapsed/.test(h) ? "text-right" : ""}`}>
-          {h}
-        </th>
-      ))}
-    </tr>
-  </thead>
-);
 
 const PRI_COLORS = {
-  EMERGENCY: "bg-red-100 text-red-800 border border-red-200 font-bold",
-  URGENT: "bg-amber-100 text-amber-800 border border-amber-200 font-bold",
-  NORMAL: "bg-stone-100 text-stone-700 font-medium",
+  EMERGENCY: "bg-red-50 text-red-800 border border-red-300 font-bold",
+  URGENT: "bg-amber-50 text-amber-900 border border-amber-300 font-bold",
+  NORMAL: "bg-[#E8EFEA] text-[#14452F] border border-[#14452F]/20 font-semibold",
 };
 
 /* -------------------------------- Initial Data -------------------------------- */
 const INITIAL_METRICS = [
-  { label: "Incoming Cases", val: "12", sub: "+3 since 09:00", tag: "3 Critical Triage", tagCls: "bg-red-100 text-red-800" },
-  { label: "Active Rescues", val: "07", sub: "In Transit: 4", tag: "3 Units On-Site", tagCls: "bg-blue-100 text-blue-800" },
-  { label: "Field Teams Ready", val: "05", sub: "5 of 8 On Duty", tag: "3 On Live Mission", tagCls: "bg-emerald-100 text-emerald-800" },
-  { label: "Rescue Vehicles", val: "03", sub: "2 Amb, 1 Hydraulic", tag: "Fleet Operational", tagCls: "bg-emerald-100 text-emerald-800" },
-  { label: "Hospital Referrals", val: "04", sub: "Belgachia / Salt Lake", tag: "2 ICU Beds Booked", tagCls: "bg-indigo-100 text-indigo-800" },
-  { label: "Completed Today", val: "18", sub: "94% SLA Met", tag: "Avg Response 22m", tagCls: "bg-stone-100 text-stone-700" },
+  { label: "Incoming Cases", val: "12", sub: "+3 since 09:00", tag: "3 Critical Triage", tagCls: "bg-red-50 text-red-800 border border-red-200" },
+  { label: "Active Rescues", val: "07", sub: "In Transit: 4", tag: "3 Units On-Site", tagCls: "bg-blue-50 text-blue-800 border border-blue-200" },
+  { label: "Field Teams Ready", val: "05", sub: "5 of 8 On Duty", tag: "3 On Live Mission", tagCls: "bg-[#E8EFEA] text-[#14452F] border border-[#14452F]/30" },
+  { label: "Rescue Vehicles", val: "03", sub: "2 Amb, 1 Hydraulic", tag: "Fleet Operational", tagCls: "bg-[#E8EFEA] text-[#14452F] border border-[#14452F]/30" },
+  { label: "Hospital Referrals", val: "04", sub: "Belgachia / Salt Lake", tag: "2 ICU Beds Booked", tagCls: "bg-indigo-50 text-indigo-800 border border-indigo-200" },
+  { label: "Completed Today", val: "18", sub: "94% SLA Met", tag: "Avg Response 22m", tagCls: "bg-stone-100 text-stone-700 border border-stone-200" },
 ];
 
 const INITIAL_INCOMING = [
@@ -109,17 +74,17 @@ const INITIAL_INCOMING = [
 ];
 
 const INITIAL_TEAMS = [
-  { name: "Arjun Mukherjee", role: "Lead Para-Vet", area: "Shyambazar 5-Point", status: "En Route", stCls: "bg-amber-100 text-amber-800", veh: "AMB-03 (Trauma Alpha)", upd: "2m ago", lat: "22.6028° N", lng: "88.3719° E" },
-  { name: "Rajesh Karmakar", role: "Restraint Specialist", area: "Kestopur Bridge", status: "At Location", stCls: "bg-blue-100 text-blue-800", veh: "Van 01 (Heavy Hydraulic)", upd: "4m ago", lat: "22.5851° N", lng: "88.4052° E" },
-  { name: "Priya Mondal", role: "Avian Specialist", area: "Salt Lake Base Depot", status: "Available", stCls: "bg-emerald-100 text-emerald-800", veh: "Bike 02 (Rapid Net Kit)", upd: "12m ago", lat: "22.5726° N", lng: "88.3639° E" },
-  { name: "Subhashish Roy", role: "Bovine Crane Operator", area: "Rajarhat Depot", status: "Available", stCls: "bg-emerald-100 text-emerald-800", veh: "Hydraulic 01 (3-Ton Hoist)", upd: "18m ago", lat: "22.6210° N", lng: "88.4610° E" },
+  { name: "Arjun Mukherjee", role: "Lead Para-Vet", area: "Shyambazar 5-Point", status: "En Route", stCls: "bg-amber-50 text-amber-900 border border-amber-300 font-bold", veh: "AMB-03 (Trauma Alpha)", upd: "2m ago", lat: "22.6028° N", lng: "88.3719° E" },
+  { name: "Rajesh Karmakar", role: "Restraint Specialist", area: "Kestopur Bridge", status: "At Location", stCls: "bg-blue-50 text-blue-900 border border-blue-300 font-bold", veh: "Van 01 (Heavy Hydraulic)", upd: "4m ago", lat: "22.5851° N", lng: "88.4052° E" },
+  { name: "Priya Mondal", role: "Avian Specialist", area: "Salt Lake Base Depot", status: "Available", stCls: "bg-[#E8EFEA] text-[#14452F] border border-[#14452F]/30 font-bold", veh: "Bike 02 (Rapid Net Kit)", upd: "12m ago", lat: "22.5726° N", lng: "88.3639° E" },
+  { name: "Subhashish Roy", role: "Bovine Crane Operator", area: "Rajarhat Depot", status: "Available", stCls: "bg-[#E8EFEA] text-[#14452F] border border-[#14452F]/30 font-bold", veh: "Hydraulic 01 (3-Ton Hoist)", upd: "18m ago", lat: "22.6210° N", lng: "88.4610° E" },
 ];
 
 const INITIAL_RESCUES = [
-  { id: "RO-2026-00482", sp: "Canine", loc: "Shyambazar 5-Point", stage: "Animal Secured & Dressing", status: "In Progress", stCls: "bg-amber-100 text-amber-800", el: "34m", hot: true, linkedCase: "PS-2026-01482" },
-  { id: "RO-2026-00481", sp: "Bovine", loc: "Howrah Foreshore", stage: "Hydraulic Hoist Loading", status: "Dispatched", stCls: "bg-blue-100 text-blue-800", el: "20m", hot: false, linkedCase: "PS-2026-01479" },
-  { id: "RO-2026-00478", sp: "Feline", loc: "Park Circus", stage: "Vet Transfer to ICU", status: "In Transit", stCls: "bg-amber-100 text-amber-800", el: "65m", hot: false, linkedCase: "PS-2026-01470" },
-  { id: "RO-2026-00475", sp: "Caprine", loc: "Rajarhat Expressway", stage: "Reunited with Guardian", status: "Completed", stCls: "bg-emerald-100 text-emerald-800", el: "2h 5m", hot: false, linkedCase: "PS-2026-01460" },
+  { id: "RO-2026-00482", sp: "Canine", loc: "Shyambazar 5-Point", stage: "Animal Secured & Dressing", status: "In Progress", stCls: "bg-amber-50 text-amber-900 border border-amber-300", el: "34m", hot: true, linkedCase: "PS-2026-01482" },
+  { id: "RO-2026-00481", sp: "Bovine", loc: "Howrah Foreshore", stage: "Hydraulic Hoist Loading", status: "Dispatched", stCls: "bg-blue-50 text-blue-900 border border-blue-300", el: "20m", hot: false, linkedCase: "PS-2026-01479" },
+  { id: "RO-2026-00478", sp: "Feline", loc: "Park Circus", stage: "Vet Transfer to ICU", status: "In Transit", stCls: "bg-amber-50 text-amber-900 border border-amber-300", el: "65m", hot: false, linkedCase: "PS-2026-01470" },
+  { id: "RO-2026-00475", sp: "Caprine", loc: "Rajarhat Expressway", stage: "Reunited with Guardian", status: "Completed", stCls: "bg-[#E8EFEA] text-[#14452F] border border-[#14452F]/30", el: "2h 5m", hot: false, linkedCase: "PS-2026-01460" },
 ];
 
 const VETS_LIST = [
@@ -129,22 +94,22 @@ const VETS_LIST = [
 ];
 
 const SHELTERS_LIST = [
-  { name: "PashuSahay Central Holding Shelter", cap: "94 / 120 (78%)", pct: 78, bar: "bg-emerald-600", sub: "26 slots available • 8 medical isolation units", phone: "033-2574-8890" },
+  { name: "PashuSahay Central Holding Shelter", cap: "94 / 120 (78%)", pct: 78, bar: "bg-[#14452F]", sub: "26 slots available • 8 medical isolation units", phone: "033-2574-8890" },
   { name: "North Suburban Foster Gaushala", cap: "52 / 60 (86%)", pct: 86, bar: "bg-amber-600", sub: "8 slots available • 4 bovine quarantine stalls", phone: "033-2590-7711" },
   { name: "Avian Wildlife Recovery Aviary", cap: "18 / 35 (51%)", pct: 51, bar: "bg-blue-600", sub: "17 slots available • 3 manja-care cages", phone: "033-2335-5201" },
 ];
 
 const FLEET_LIST = [
-  { id: "AMB-03", type: "Trauma Canine Ambulance", loc: "Sector 2 • En Route (#PS-01482)", driver: "Tapan Pal", kit: "Trauma Kit Alpha (O2, Splints)", status: "On Mission", stCls: "bg-amber-100 text-amber-800" },
-  { id: "AMB-01", type: "Rapid Animal Ambulance", loc: "Central Base Depot", driver: "Bikas Ghosh", kit: "Standard Resuscitation", status: "Ready", stCls: "bg-emerald-100 text-emerald-800" },
-  { id: "Van 01", type: "Heavy Hydraulic Crane Van", loc: "Kestopur Bridge Incline", driver: "Subhashish Roy", kit: "3-Ton Hydraulic Hoist & Sling", status: "At Location", stCls: "bg-blue-100 text-blue-800" },
-  { id: "Bike 02", type: "Rapid Para-Vet First Aid", loc: "Salt Lake Base Depot", driver: "Priya Mondal", kit: "Netting & Anti-Venom Pack", status: "Ready", stCls: "bg-emerald-100 text-emerald-800" },
+  { id: "AMB-03", type: "Trauma Canine Ambulance", loc: "Sector 2 • En Route (#PS-01482)", driver: "Tapan Pal", kit: "Trauma Kit Alpha (O2, Splints)", status: "On Mission", stCls: "bg-amber-50 text-amber-900 border border-amber-300" },
+  { id: "AMB-01", type: "Rapid Animal Ambulance", loc: "Central Base Depot", driver: "Bikas Ghosh", kit: "Standard Resuscitation", status: "Ready", stCls: "bg-[#E8EFEA] text-[#14452F] border border-[#14452F]/30" },
+  { id: "Van 01", type: "Heavy Hydraulic Crane Van", loc: "Kestopur Bridge Incline", driver: "Subhashish Roy", kit: "3-Ton Hydraulic Hoist & Sling", status: "At Location", stCls: "bg-blue-50 text-blue-900 border border-blue-300" },
+  { id: "Bike 02", type: "Rapid Para-Vet First Aid", loc: "Salt Lake Base Depot", driver: "Priya Mondal", kit: "Netting & Anti-Venom Pack", status: "Ready", stCls: "bg-[#E8EFEA] text-[#14452F] border border-[#14452F]/30" },
 ];
 
 const LEDGER_LIST = [
-  { id: "REP-2026-0941", op: "RO-00475", sp: "Caprine (Goat)", loc: "Rajarhat Main Rd", outcome: "Superficial laceration cleansed & dressed; returned to verified guardian", disp: "Closed", dispCls: "bg-emerald-100 text-emerald-800" },
-  { id: "REP-2026-0940", op: "RO-00470", sp: "Canine (Stray Indie)", loc: "Maniktala Crossing", outcome: "Fractured right carpals set in fiberglass cast; admitted to ward 4", disp: "Hospitalized", dispCls: "bg-blue-100 text-blue-800" },
-  { id: "REP-2026-0938", op: "RO-00468", sp: "Avian (Black Kite)", loc: "Sector V Tech Zone", outcome: "Nylon manja thread disentangled; electrolytes administered; transferred to aviary", disp: "Sheltered", dispCls: "bg-amber-100 text-amber-800" },
+  { id: "REP-2026-0941", op: "RO-00475", sp: "Caprine (Goat)", loc: "Rajarhat Main Rd", outcome: "Superficial laceration cleansed & dressed; returned to verified guardian", disp: "Closed", dispCls: "bg-[#E8EFEA] text-[#14452F] border border-[#14452F]/30" },
+  { id: "REP-2026-0940", op: "RO-00470", sp: "Canine (Stray Indie)", loc: "Maniktala Crossing", outcome: "Fractured right carpals set in fiberglass cast; admitted to ward 4", disp: "Hospitalized", dispCls: "bg-blue-50 text-blue-900 border border-blue-300" },
+  { id: "REP-2026-0938", op: "RO-00468", sp: "Avian (Black Kite)", loc: "Sector V Tech Zone", outcome: "Nylon manja thread disentangled; electrolytes administered; transferred to aviary", disp: "Sheltered", dispCls: "bg-amber-50 text-amber-900 border border-amber-300" },
 ];
 
 /* -------------------------------- Main Component -------------------------------- */
@@ -220,74 +185,73 @@ function RescueOperationsDashboard() {
   }, [incomingList, incomingTab, searchQuery]);
 
   return (
-    <div className="min-h-screen bg-[#F4F6F8] text-[#1E293B] font-sans antialiased flex flex-col selection:bg-emerald-500/20">
+    <div className="min-h-screen bg-[#FAF9F5] text-[#1B1C19] font-sans antialiased flex flex-col selection:bg-[#14452F] selection:text-white">
       
       {/* 1. NATIONAL SOVEREIGN TRICOLOR RIBBON */}
       <div className="h-1.5 w-full bg-gradient-to-r from-[#FF9933] via-white to-[#138808] sticky top-0 z-[60]" />
 
-      {/* 2. OFFICIAL GOVERNMENT & NGO MASTHEAD */}
-      <header className="bg-white border-b border-stone-200 sticky top-1.5 z-50 shadow-xs">
-        <div className="max-w-[1440px] mx-auto px-6 py-2.5 flex items-center justify-between gap-4">
+      {/* 2. OFFICIAL SOVEREIGN MASTHEAD (MATCHING LANDING PAGE) */}
+      <header className="bg-[#08291F] text-[#E8EFEA] border-b border-[#14452F]/70 sticky top-1.5 z-50 shadow-sm">
+        <div className="max-w-[1920px] mx-auto px-4 sm:px-8 h-12 flex items-center justify-between text-xs font-medium tracking-wide">
           
-          {/* Left: Emblem & NGO Title */}
-          <div className="flex items-center gap-3.5">
-            <div className="w-10 h-10 rounded-xl bg-[#0B2D22] text-emerald-400 flex items-center justify-center font-bold text-lg shadow-sm border border-[#164436]">
-              <Icon n="pets" c="text-[20px]" />
+          {/* Left: Sovereign Identity & Node */}
+          <div className="flex items-center space-x-3.5">
+            <div className="w-8 h-8 rounded-lg bg-[#14452F] text-amber-300 flex items-center justify-center font-bold shadow-xs border border-white/10">
+              <Icon n="pets" c="text-[18px]" />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <span className="text-[10px] font-bold tracking-widest text-emerald-800 uppercase bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
+                <span className="text-[10px] font-bold text-amber-300 uppercase tracking-widest">
                   MoFAHD Empaneled Node • #WB-NGO-0412
                 </span>
-                <span className="text-[10px] text-stone-500 font-medium">
+                <span className="hidden md:inline text-white/30">|</span>
+                <span className="hidden md:inline text-white/80 font-semibold">
                   ABC Animal Welfare Org
                 </span>
               </div>
-              <h1 className="text-base font-bold text-stone-900 leading-tight">
-                PashuSahay <span className="text-emerald-700 font-semibold text-xs tracking-normal">• Rescue Operations Command Center</span>
+              <h1 className="text-sm font-bold text-white leading-tight">
+                PashuSahay <span className="text-emerald-300/80 font-normal text-xs">• NGO Rescue Operations Command</span>
               </h1>
             </div>
           </div>
 
           {/* Center: Live Sync & Clock */}
-          <div className="hidden xl:flex items-center gap-4 bg-stone-50 border border-stone-200 rounded-lg px-3.5 py-1.5 text-xs">
-            <div className="flex items-center gap-2">
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-600" />
-              </span>
-              <span className="font-semibold text-stone-700">Network Live (10s GPS Sync)</span>
-              <span className="text-stone-400">|</span>
-              <span className="text-stone-600 font-mono">
-                {currentTime.toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" })} • {currentTime.toLocaleTimeString("en-IN")} IST
-              </span>
-            </div>
+          <div className="hidden xl:flex items-center gap-3 bg-[#14452F]/60 border border-white/10 rounded-full px-3.5 py-1 text-xs">
+            <span className="relative flex h-2 w-2">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
+            </span>
+            <span className="font-semibold text-white">Network Live (10s Telemetry Sync)</span>
+            <span className="text-white/30">•</span>
+            <span className="text-emerald-200 font-mono text-[11px]">
+              {currentTime.toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" })} • {currentTime.toLocaleTimeString("en-IN")} IST
+            </span>
           </div>
 
           {/* Right: Actions, Return to Portal & Profile */}
           <div className="flex items-center gap-3">
             <a
               href="/"
-              className="px-3 py-1.5 rounded-lg border border-stone-200 bg-white hover:bg-stone-50 text-stone-700 text-xs font-semibold flex items-center gap-1.5 transition-all shadow-xs"
+              className="px-3 py-1.5 rounded-lg border border-white/15 bg-white/10 hover:bg-white/20 text-white text-xs font-semibold flex items-center gap-1.5 transition-all shadow-xs"
             >
               <Icon n="arrow_back" c="text-[14px]" /> Return to Portal
             </a>
 
             <button
-              onClick={() => showToast("Connecting to State Control Room (1962)...", "success")}
-              className="px-3.5 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm transition-all"
+              onClick={() => showToast("Connecting to National Animal Emergency Hotline (1962)...", "success")}
+              className="px-3.5 py-1.5 rounded-lg bg-[#DC2626] hover:bg-[#B91C1C] text-white text-xs font-black flex items-center gap-1.5 shadow-sm transition-all"
             >
               <Icon n="call" c="text-[14px]" /> SOS 1962
             </button>
 
             {/* Operator Pill */}
-            <div className="flex items-center gap-2 pl-2 border-l border-stone-200">
-              <div className="w-8 h-8 rounded-full bg-[#0B2D22] text-emerald-300 flex items-center justify-center font-bold text-xs border border-emerald-950">
+            <div className="flex items-center gap-2 pl-2 border-l border-white/15">
+              <div className="w-7 h-7 rounded-full bg-amber-400 text-[#08291F] flex items-center justify-center font-black text-xs">
                 AM
               </div>
               <div className="hidden lg:block text-left text-xs leading-tight">
-                <b className="block text-stone-900">Arjun Mukherjee</b>
-                <span className="text-[10px] text-emerald-700 font-medium">Lead Rescue Dispatcher</span>
+                <b className="block text-white">Arjun Mukherjee</b>
+                <span className="text-[10px] text-emerald-300">Lead Dispatcher</span>
               </div>
             </div>
           </div>
@@ -296,18 +260,18 @@ function RescueOperationsDashboard() {
       </header>
 
       {/* 3. MAIN WORKSPACE CONTAINER */}
-      <div className="max-w-[1440px] w-full mx-auto px-6 py-6 flex-1 grid grid-cols-1 lg:grid-cols-[250px_minmax(0,1fr)] gap-6 items-start">
+      <div className="max-w-[1920px] w-full mx-auto px-4 sm:px-8 py-6 flex-1 grid grid-cols-1 lg:grid-cols-[250px_minmax(0,1fr)] gap-6 items-start">
         
         {/* SIDEBAR NAVIGATION */}
-        <aside className="bg-white border border-stone-200 rounded-xl p-3 shadow-xs sticky top-20 flex flex-col justify-between">
+        <aside className="bg-white border border-[#E2E8E4] rounded-2xl p-3 shadow-xs sticky top-20 flex flex-col justify-between">
           <div className="space-y-1">
             <div className="px-3 py-2 text-[10px] font-bold text-stone-400 uppercase tracking-wider">
-              Rescue Command
+              Rescue Command Navigation
             </div>
 
             {[
-              { id: "dashboard", label: "Operations Console", icon: "dashboard", badge: "Live Grid", badgeCls: "bg-emerald-100 text-emerald-800 font-bold" },
-              { id: "incoming", label: "Incoming Cases", icon: "inbox", badge: "12 New", badgeCls: "bg-red-100 text-red-800 font-bold animate-pulse" },
+              { id: "dashboard", label: "Operations Console", icon: "dashboard", badge: "Live Grid", badgeCls: "bg-[#E8EFEA] text-[#14452F] font-bold" },
+              { id: "incoming", label: "Incoming Cases", icon: "inbox", badge: "12 New", badgeCls: "bg-red-50 text-red-800 border border-red-300 font-bold animate-pulse" },
               { id: "field", label: "Field Teams & Fleet", icon: "local_shipping", badge: "5 Ready" },
               { id: "network", label: "Hospitals & Shelters", icon: "local_hospital", badge: "3 Hubs" },
               { id: "ledger", label: "Official Action Ledger", icon: "receipt_long", badge: "18 Done" },
@@ -317,18 +281,18 @@ function RescueOperationsDashboard() {
                 <button
                   key={nav.id}
                   onClick={() => setActiveNav(nav.id)}
-                  className={`w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-xs font-semibold transition-all ${
+                  className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold transition-all ${
                     isActive
-                      ? "bg-[#0B2D22] text-white shadow-xs"
-                      : "text-stone-600 hover:bg-stone-50 hover:text-stone-900"
+                      ? "bg-[#14452F] text-white font-bold shadow-xs"
+                      : "text-stone-600 hover:bg-[#F1F5F9] hover:text-[#08291F]"
                   }`}
                 >
                   <div className="flex items-center gap-2.5">
-                    <Icon n={nav.icon} c={`text-[16px] ${isActive ? "text-emerald-400" : "text-stone-500"}`} />
+                    <Icon n={nav.icon} c={`text-[16px] ${isActive ? "text-amber-300" : "text-stone-500"}`} />
                     <span>{nav.label}</span>
                   </div>
                   {nav.badge && (
-                    <span className={`text-[10px] px-1.5 py-0.5 rounded font-bold ${nav.badgeCls || (isActive ? "bg-emerald-800 text-white" : "bg-stone-100 text-stone-600")}`}>
+                    <span className={`text-[10px] px-2 py-0.5 rounded-full font-bold ${nav.badgeCls || (isActive ? "bg-[#08291F] text-amber-300" : "bg-stone-100 text-stone-600")}`}>
                       {nav.badge}
                     </span>
                   )}
@@ -338,18 +302,18 @@ function RescueOperationsDashboard() {
           </div>
 
           {/* Quick Dispatch Box */}
-          <div className="mt-6 pt-4 border-t border-stone-200">
-            <div className="bg-emerald-50/70 border border-emerald-200 rounded-xl p-3 text-left">
-              <div className="flex items-center gap-2 text-emerald-950 font-bold text-xs mb-1">
-                <Icon n="emergency" c="text-[16px] text-emerald-700" /> Rapid Triage Unit
+          <div className="mt-6 pt-4 border-t border-[#E2E8E4]">
+            <div className="bg-[#E8EFEA]/80 border border-[#14452F]/20 rounded-xl p-3 text-left">
+              <div className="flex items-center gap-2 text-[#08291F] font-bold text-xs mb-1">
+                <Icon n="emergency" c="text-[16px] text-[#14452F]" /> Rapid Response Unit
               </div>
-              <p className="text-[11px] text-emerald-800 leading-snug mb-2">
+              <p className="text-[11px] text-[#14452F]/90 leading-snug mb-2.5">
                 Ambulance AMB-03 en route to Shyambazar.<br />
                 Hydraulic Crane Van on standby.
               </p>
               <button
                 onClick={() => setDispatchModalCase(incomingList[1])}
-                className="w-full py-1.5 bg-[#0B2D22] hover:bg-emerald-950 text-white rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 shadow-xs"
+                className="w-full py-2 bg-[#14452F] hover:bg-[#08291F] text-white rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 shadow-xs transition-colors"
               >
                 <Icon n="send" c="text-[14px]" /> Quick Dispatch Squad
               </button>
@@ -369,14 +333,56 @@ function RescueOperationsDashboard() {
           {activeNav === "dashboard" && (
             <div className="space-y-6 animate-in fade-in duration-200">
               
+              {/* TOP HERO BANNER (MATCHING LANDING PAGE AESTHETIC) */}
+              <div className="bg-gradient-to-br from-[#08291F] via-[#103D2E] to-[#14452F] text-white rounded-2xl p-6 sm:p-8 shadow-md border border-[#14452F]/60 relative overflow-hidden">
+                <div className="absolute right-0 top-0 bottom-0 w-1/3 opacity-10 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px] pointer-events-none" />
+                
+                <div className="relative z-10 max-w-3xl">
+                  <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-white/10 text-emerald-300 border border-white/15 mb-3">
+                    <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                    State Animal Rescue & Ambulance Fleet Command
+                  </span>
+                  <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-white mb-2">
+                    Unified NGO Rescue Grid & Real-Time Telemetry
+                  </h2>
+                  <p className="text-emerald-100/80 text-xs sm:text-sm leading-relaxed mb-6 max-w-2xl">
+                    Coordinating rapid field animal rescue, hydraulic heavy transport, on-ground stabilization, and direct referral handovers to State Veterinary Polyclinics across West Bengal.
+                  </p>
+
+                  <div className="flex flex-wrap items-center gap-3">
+                    <button
+                      onClick={() => setDispatchModalCase(incomingList[1])}
+                      className="px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-[#08291F] font-black text-xs flex items-center gap-2 shadow-sm transition-all"
+                    >
+                      <Icon n="send" c="text-[16px]" />
+                      <span>Dispatch Response Squad</span>
+                    </button>
+                    <button
+                      onClick={() => setRadioModalTeam(teams[0])}
+                      className="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-xs border border-white/20 flex items-center gap-2 transition-all"
+                    >
+                      <Icon n="radio" c="text-[16px]" />
+                      <span>Live Comms Radio</span>
+                    </button>
+                    <button
+                      onClick={() => setReferralModalFacility(VETS_LIST[0])}
+                      className="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-xs border border-white/20 flex items-center gap-2 transition-all"
+                    >
+                      <Icon n="local_hospital" c="text-[16px]" />
+                      <span>Book Hospital ICU</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
               {/* METRICS ROW */}
               <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-3">
                 {INITIAL_METRICS.map((m) => (
-                  <div key={m.label} className="bg-white border border-stone-200 rounded-xl p-3.5 shadow-xs space-y-1">
+                  <div key={m.label} className="bg-white border border-[#E2E8E4] rounded-2xl p-4 shadow-xs space-y-1 hover:border-[#14452F]/40 transition-colors">
                     <div className="text-[11px] text-stone-500 font-medium truncate">{m.label}</div>
-                    <div className="text-2xl font-bold text-stone-900 leading-none">{m.val}</div>
+                    <div className="text-2xl font-black text-[#08291F] leading-none">{m.val}</div>
                     <div className="text-[10px] text-stone-400 truncate">{m.sub}</div>
-                    <span className={`inline-block text-[9px] font-bold px-1.5 py-0.2 rounded ${m.tagCls}`}>
+                    <span className={`inline-block text-[9px] font-bold px-2 py-0.5 rounded-full ${m.tagCls}`}>
                       {m.tag}
                     </span>
                   </div>
@@ -387,25 +393,25 @@ function RescueOperationsDashboard() {
               <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
                 
                 {/* TACTICAL MAP PANEL (7 Cols) */}
-                <div className="xl:col-span-7 bg-white border border-stone-200 rounded-xl overflow-hidden shadow-xs flex flex-col">
-                  <div className="p-4 border-b border-stone-200 flex flex-wrap items-center justify-between gap-3 bg-stone-50/50">
+                <div className="xl:col-span-7 bg-white border border-[#E2E8E4] rounded-2xl overflow-hidden shadow-xs flex flex-col">
+                  <div className="p-4 border-b border-[#E2E8E4] flex flex-wrap items-center justify-between gap-3 bg-[#FAF9F5]">
                     <div className="flex items-center gap-2">
-                      <h3 className="text-sm font-bold text-stone-900">GIS Tactical Operations Radar</h3>
-                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
+                      <h3 className="text-sm font-black text-[#08291F]">GIS Tactical Operations Radar</h3>
+                      <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-[#E8EFEA] text-[#14452F] border border-[#14452F]/30">
                         7 Active Missions
                       </span>
                     </div>
 
-                    <div className="flex items-center gap-1 text-xs">
+                    <div className="flex items-center gap-1.5 text-xs">
                       <button
                         onClick={() => showToast("Map layers toggled: Ambulance GPS / Polyclinics / Incident Hotspots", "success")}
-                        className="px-2.5 py-1 bg-white border border-stone-300 rounded font-semibold text-stone-700 shadow-xs hover:bg-stone-50"
+                        className="px-3 py-1 bg-white border border-[#CBD5E1] rounded-lg font-bold text-[#08291F] shadow-xs hover:bg-[#F1F5F9]"
                       >
                         Layers
                       </button>
                       <button
                         onClick={() => showToast("Radar focused on North Kolkata sector", "success")}
-                        className="px-2.5 py-1 bg-white border border-stone-300 rounded font-semibold text-stone-700 shadow-xs hover:bg-stone-50"
+                        className="px-3 py-1 bg-white border border-[#CBD5E1] rounded-lg font-bold text-[#08291F] shadow-xs hover:bg-[#F1F5F9]"
                       >
                         Center Grid
                       </button>
@@ -413,7 +419,7 @@ function RescueOperationsDashboard() {
                   </div>
 
                   {/* MAP CANVAS WITH PINS */}
-                  <div className="relative w-full h-[400px] bg-[#E8EFEA] overflow-hidden select-none">
+                  <div className="relative w-full h-[410px] bg-[#E8EFEA] overflow-hidden select-none">
                     <svg className="absolute inset-0 w-full h-full" xmlns="http://www.w3.org/2000/svg">
                       <defs>
                         <pattern id="roadGrid" width="60" height="60" patternUnits="userSpaceOnUse">
@@ -426,7 +432,7 @@ function RescueOperationsDashboard() {
                       <path d="M 120,40 L 380,120 L 580,140 L 720,260" stroke="#FFFFFF" strokeWidth="8" fill="none" />
                       <path d="M 210,0 L 210,420" stroke="#FFFFFF" strokeWidth="7" fill="none" />
                       <path d="M 380,120 L 410,260 L 390,420" stroke="#CBD5E0" strokeWidth="5" fill="none" />
-                      <path d="M 160,110 L 210,135" stroke="#2B6CB0" strokeWidth="3" strokeDasharray="4,4" fill="none" />
+                      <path d="M 160,110 L 210,135" stroke="#14452F" strokeWidth="3" strokeDasharray="4,4" fill="none" />
                     </svg>
 
                     {/* Area labels */}
@@ -441,7 +447,7 @@ function RescueOperationsDashboard() {
                       className="absolute top-24 left-24 cursor-pointer transform -translate-x-1/2 -translate-y-1/2 hover:scale-105 transition-transform"
                       title="Click to inspect"
                     >
-                      <div className="bg-red-600 text-white px-2 py-1 rounded shadow-md text-[10px] font-bold flex items-center gap-1 animate-pulse">
+                      <div className="bg-[#DC2626] text-white px-2.5 py-1 rounded-full shadow-md text-[10px] font-black flex items-center gap-1 animate-pulse">
                         <Icon n="warning" c="text-[12px]" />
                         <span>#PS-01479 (Cow Downer)</span>
                       </div>
@@ -452,7 +458,7 @@ function RescueOperationsDashboard() {
                       className="absolute top-36 left-48 cursor-pointer transform -translate-x-1/2 -translate-y-1/2 hover:scale-105 transition-transform"
                       title="Click to track"
                     >
-                      <div className="bg-amber-600 text-white px-2.5 py-1 rounded-full shadow-md text-[10px] font-bold flex items-center gap-1.5 ring-2 ring-white">
+                      <div className="bg-amber-500 text-slate-950 px-3 py-1 rounded-full shadow-md text-[10px] font-black flex items-center gap-1.5 ring-2 ring-white">
                         <span className="w-2 h-2 rounded-full bg-white animate-ping" />
                         <span>#PS-01482 (Dog Fracture)</span>
                       </div>
@@ -462,41 +468,41 @@ function RescueOperationsDashboard() {
                       onClick={() => setRadioModalTeam(teams[0])}
                       className="absolute top-32 left-36 cursor-pointer transform -translate-x-1/2 -translate-y-1/2"
                     >
-                      <div className="bg-blue-700 text-white px-2 py-0.5 rounded shadow-sm text-[9px] font-bold flex items-center gap-1">
+                      <div className="bg-[#14452F] text-white px-2.5 py-1 rounded-full shadow-sm text-[9px] font-bold flex items-center gap-1">
                         <Icon n="local_shipping" c="text-[11px]" />
                         <span>AMB-03 (En Route)</span>
                       </div>
                     </div>
 
                     <div className="absolute top-20 right-28">
-                      <div className="bg-white text-emerald-800 border border-emerald-700 px-2 py-0.5 rounded shadow-xs text-[9px] font-bold flex items-center gap-1">
-                        <Icon n="local_hospital" c="text-[11px] text-emerald-700" />
+                      <div className="bg-white text-[#14452F] border border-[#14452F] px-2.5 py-1 rounded-full shadow-xs text-[9px] font-bold flex items-center gap-1">
+                        <Icon n="local_hospital" c="text-[11px] text-[#14452F]" />
                         <span>Salt Lake State Polyclinic</span>
                       </div>
                     </div>
 
-                    <div className="absolute bottom-3 left-3 bg-white/90 backdrop-blur-xs px-2 py-1 rounded text-stone-600 font-mono text-[9px] font-bold shadow-xs">
+                    <div className="absolute bottom-3 left-3 bg-white/95 backdrop-blur-xs px-3 py-1.5 rounded-lg text-[#08291F] font-mono text-[9px] font-bold shadow-xs border border-stone-200">
                       22.5726° N, 88.3639° E • Kolkata Metro Dispatch
                     </div>
                   </div>
 
-                  <div className="p-3 bg-stone-50 border-t border-stone-200 flex flex-wrap items-center justify-between text-xs text-stone-500">
+                  <div className="p-3 bg-[#FAF9F5] border-t border-[#E2E8E4] flex flex-wrap items-center justify-between text-xs text-stone-500">
                     <div className="flex items-center gap-4 text-[11px]">
-                      <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-red-600" /> Emergency Case</span>
-                      <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-xs bg-blue-700" /> Active Ambulance</span>
-                      <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-emerald-600" /> Vet Polyclinic</span>
+                      <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-full bg-[#DC2626]" /> Emergency Case</span>
+                      <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-full bg-[#14452F]" /> Active Ambulance</span>
+                      <span className="flex items-center gap-1.5"><span className="w-2.5 h-2.5 rounded-full bg-emerald-600" /> Vet Polyclinic</span>
                     </div>
-                    <span className="font-mono text-[10px] text-emerald-800 font-bold">Telemetry Refresh: 10s</span>
+                    <span className="font-mono text-[10px] text-[#14452F] font-bold">Telemetry Refresh: 10s</span>
                   </div>
                 </div>
 
                 {/* PRIORITY CASE DOSSIER (5 Cols) */}
-                <div className="xl:col-span-5 bg-white border border-stone-200 rounded-xl p-5 shadow-xs space-y-4">
-                  <div className="flex items-center justify-between pb-3 border-b border-stone-200">
+                <div className="xl:col-span-5 bg-white border border-[#E2E8E4] rounded-2xl p-5 shadow-xs space-y-4">
+                  <div className="flex items-center justify-between pb-3 border-b border-[#E2E8E4]">
                     <div>
                       <div className="flex items-center gap-2">
-                        <h3 className="text-sm font-bold text-stone-900">Active Operation RO-2026-00482</h3>
-                        <span className="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold">
+                        <h3 className="text-sm font-black text-[#08291F]">Active Operation RO-2026-00482</h3>
+                        <span className="px-2 py-0.5 rounded-full bg-amber-50 text-amber-900 border border-amber-300 text-[10px] font-bold">
                           In Progress
                         </span>
                       </div>
@@ -505,38 +511,38 @@ function RescueOperationsDashboard() {
 
                     <button
                       onClick={() => setRadioModalTeam(teams[0])}
-                      className="px-2.5 py-1 bg-blue-600 hover:bg-blue-700 text-white rounded text-xs font-bold flex items-center gap-1 shadow-xs"
+                      className="px-2.5 py-1 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-xs font-bold flex items-center gap-1 shadow-xs"
                     >
                       <Icon n="radio" c="text-[13px]" /> Comms Radio
                     </button>
                   </div>
 
                   {/* Operation Specs Table */}
-                  <div className="grid grid-cols-2 gap-2 text-xs bg-stone-50 p-3 rounded-lg border border-stone-200 text-stone-600">
-                    <div><span className="text-[10px] text-stone-400 block font-bold">ANIMAL SUBJECT</span><b>Canine (Indie Male, ~18kg)</b></div>
-                    <div><span className="text-[10px] text-stone-400 block font-bold">EXACT SPOT</span><b>Shyambazar Metro Gate 3</b></div>
-                    <div><span className="text-[10px] text-stone-400 block font-bold">ASSIGNED SQUAD</span><b>Field Unit 04 (Arjun M.)</b></div>
-                    <div><span className="text-[10px] text-stone-400 block font-bold">VEHICLE UNIT</span><b>AMB-03 (Trauma Kit Alpha)</b></div>
-                    <div className="col-span-2"><span className="text-[10px] text-stone-400 block font-bold">TARGET HOSPITAL</span><b>Belgachia Apex Veterinary Polyclinic</b></div>
+                  <div className="grid grid-cols-2 gap-2 text-xs bg-[#FAF9F5] p-3 rounded-xl border border-[#E2E8E4] text-stone-600">
+                    <div><span className="text-[10px] text-stone-400 block font-bold">ANIMAL SUBJECT</span><b className="text-[#08291F]">Canine (Indie Male, ~18kg)</b></div>
+                    <div><span className="text-[10px] text-stone-400 block font-bold">EXACT SPOT</span><b className="text-[#08291F]">Shyambazar Metro Gate 3</b></div>
+                    <div><span className="text-[10px] text-stone-400 block font-bold">ASSIGNED SQUAD</span><b className="text-[#08291F]">Field Unit 04 (Arjun M.)</b></div>
+                    <div><span className="text-[10px] text-stone-400 block font-bold">VEHICLE UNIT</span><b className="text-[#08291F]">AMB-03 (Trauma Kit Alpha)</b></div>
+                    <div className="col-span-2"><span className="text-[10px] text-stone-400 block font-bold">TARGET HOSPITAL</span><b className="text-[#14452F]">Belgachia Apex Veterinary Polyclinic</b></div>
                   </div>
 
                   {/* Quick Action Grid */}
                   <div className="grid grid-cols-3 gap-2">
                     <button
                       onClick={() => setRadioModalTeam(teams[0])}
-                      className="py-2 bg-stone-100 hover:bg-stone-200 text-stone-800 rounded-lg text-xs font-semibold flex items-center justify-center gap-1"
+                      className="py-2 bg-white border border-[#CBD5E1] hover:bg-[#F1F5F9] text-[#08291F] rounded-xl text-xs font-bold flex items-center justify-center gap-1 shadow-xs"
                     >
                       <Icon n="call" c="text-[14px]" /> Call Driver
                     </button>
                     <button
                       onClick={() => showToast("Navigating to Belgachia State Hospital Bay...", "success")}
-                      className="py-2 bg-stone-100 hover:bg-stone-200 text-stone-800 rounded-lg text-xs font-semibold flex items-center justify-center gap-1"
+                      className="py-2 bg-white border border-[#CBD5E1] hover:bg-[#F1F5F9] text-[#08291F] rounded-xl text-xs font-bold flex items-center justify-center gap-1 shadow-xs"
                     >
                       <Icon n="navigation" c="text-[14px]" /> Route Nav
                     </button>
                     <button
                       onClick={() => setReferralModalFacility(VETS_LIST[0])}
-                      className="py-2 bg-[#0B2D22] hover:bg-emerald-950 text-white rounded-lg text-xs font-bold flex items-center justify-center gap-1 shadow-xs"
+                      className="py-2 bg-[#14452F] hover:bg-[#08291F] text-white rounded-xl text-xs font-bold flex items-center justify-center gap-1 shadow-xs"
                     >
                       <Icon n="local_hospital" c="text-[14px]" /> Book ICU
                     </button>
@@ -548,7 +554,7 @@ function RescueOperationsDashboard() {
                       Tactical Milestones
                     </span>
 
-                    <div className="space-y-2.5 relative before:content-[''] before:absolute before:left-2 before:top-2 before:bottom-2 before:w-0.5 before:bg-stone-200">
+                    <div className="space-y-2.5 relative before:content-[''] before:absolute before:left-2 before:top-2 before:bottom-2 before:w-0.5 before:bg-[#E2E8E4]">
                       {[
                         { title: "Citizen Report Received", time: "09:42 AM", note: "Geo-verified photo + GPS logged", done: true },
                         { title: "Triage Reviewed", time: "09:47 AM", note: "Severity Grade 1 approved by Dr. Sen", done: true },
@@ -560,16 +566,16 @@ function RescueOperationsDashboard() {
                           <span
                             className={`absolute left-0.5 top-0.5 w-3.5 h-3.5 rounded-full flex items-center justify-center text-[8px] font-bold ${
                               st.active
-                                ? "bg-amber-600 text-white animate-pulse ring-2 ring-amber-200"
+                                ? "bg-amber-500 text-white animate-pulse ring-2 ring-amber-200"
                                 : st.done
-                                ? "bg-emerald-700 text-white"
+                                ? "bg-[#14452F] text-white"
                                 : "bg-stone-300 text-stone-600"
                             }`}
                           >
                             {st.done ? "✓" : i + 1}
                           </span>
                           <div className="flex items-center justify-between">
-                            <b className={st.active ? "text-amber-900" : "text-stone-900"}>{st.title}</b>
+                            <b className={st.active ? "text-amber-900" : "text-[#08291F]"}>{st.title}</b>
                             <span className="font-mono text-[10px] text-stone-400">{st.time}</span>
                           </div>
                           <div className="text-[11px] text-stone-500">{st.note}</div>
@@ -583,24 +589,35 @@ function RescueOperationsDashboard() {
               </div>
 
               {/* INCOMING CASES SUMMARY */}
-              <div className="bg-white border border-stone-200 rounded-xl p-5 shadow-xs space-y-4">
-                <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-stone-200">
+              <div className="bg-white border border-[#E2E8E4] rounded-2xl p-5 shadow-xs space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[#E2E8E4]">
                   <div className="flex items-center gap-2">
-                    <h3 className="text-sm font-bold text-stone-900">Incoming Citizen Distress Inquiries</h3>
-                    <span className="px-2 py-0.5 bg-red-100 text-red-800 rounded-full font-bold text-xs">
+                    <h3 className="text-sm font-black text-[#08291F]">Incoming Citizen Distress Inquiries</h3>
+                    <span className="px-2.5 py-0.5 bg-red-50 text-red-800 border border-red-300 rounded-full font-bold text-xs">
                       12 Unassigned
                     </span>
                   </div>
 
                   <div className="flex items-center gap-2">
-                    <Tabs
-                      items={["All (12)", "Emergency (3)", "Urgent (6)", "Normal (3)"]}
-                      active={incomingTab}
-                      onPick={setIncomingTab}
-                    />
+                    <div className="flex items-center gap-1 bg-[#FAF9F5] p-1 rounded-xl border border-[#E2E8E4]">
+                      {["All (12)", "Emergency (3)", "Urgent (6)", "Normal (3)"].map((tab) => (
+                        <button
+                          key={tab}
+                          onClick={() => setIncomingTab(tab)}
+                          className={`px-3 py-1 rounded-lg text-xs font-bold transition-all ${
+                            incomingTab === tab
+                              ? "bg-[#14452F] text-white shadow-xs"
+                              : "text-stone-600 hover:text-[#08291F]"
+                          }`}
+                        >
+                          {tab}
+                        </button>
+                      ))}
+                    </div>
+
                     <button
                       onClick={() => setActiveNav("incoming")}
-                      className="text-xs font-semibold text-emerald-800 hover:underline flex items-center gap-1"
+                      className="text-xs font-bold text-[#14452F] hover:underline flex items-center gap-1 ml-2"
                     >
                       View All Queue <Icon n="arrow_forward" c="text-[13px]" />
                     </button>
@@ -609,36 +626,48 @@ function RescueOperationsDashboard() {
 
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-xs">
-                    <Th list={["Case ID", "Reported", "Animal Subject", "Condition & Pathology", "Location", "Distance", "Priority", "Status", "Action"]} />
-                    <tbody className="divide-y divide-stone-100 text-stone-700">
+                    <thead>
+                      <tr className="bg-[#FAF9F5] border-b border-[#E2E8E4] text-stone-400 font-semibold uppercase tracking-wider text-[10px]">
+                        <th className="py-3 px-4">Case ID</th>
+                        <th className="py-3 px-4">Reported</th>
+                        <th className="py-3 px-4">Animal Subject</th>
+                        <th className="py-3 px-4">Condition & Pathology</th>
+                        <th className="py-3 px-4">Location</th>
+                        <th className="py-3 px-4">Distance</th>
+                        <th className="py-3 px-4">Priority</th>
+                        <th className="py-3 px-4">Status</th>
+                        <th className="py-3 px-4 text-right">Action</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-[#E2E8E4] text-stone-700">
                       {filteredIncoming.slice(0, 4).map((c) => (
-                        <tr key={c.id} className="hover:bg-stone-50 transition-colors">
-                          <td className="py-3 px-4 font-mono font-bold text-stone-900">{c.id}</td>
+                        <tr key={c.id} className="hover:bg-[#FAF9F5] transition-colors">
+                          <td className="py-3 px-4 font-mono font-bold text-[#08291F]">{c.id}</td>
                           <td className="py-3 px-4 text-stone-500 font-mono text-[11px]">{c.ago}</td>
                           <td className="py-3 px-4">
-                            <div className="font-bold text-stone-900">{c.sp}</div>
+                            <div className="font-bold text-[#08291F]">{c.sp}</div>
                             <div className="text-[11px] text-stone-500">{c.sub}</div>
                           </td>
-                          <td className={`py-3 px-4 ${c.hot ? "text-red-700 font-semibold" : "text-stone-800"}`}>
+                          <td className={`py-3 px-4 ${c.hot ? "text-red-700 font-bold" : "text-stone-800"}`}>
                             {c.cond}
                           </td>
                           <td className="py-3 px-4 text-stone-600">{c.loc}</td>
                           <td className="py-3 px-4 font-mono text-stone-500 text-[11px]">{c.dist}</td>
                           <td className="py-3 px-4">
-                            <span className={`px-2 py-0.5 rounded text-[10px] ${PRI_COLORS[c.pri]}`}>
+                            <span className={`px-2 py-0.5 rounded-full text-[10px] ${PRI_COLORS[c.pri]}`}>
                               {c.pri}
                             </span>
                           </td>
                           <td className="py-3 px-4">
-                            <span className="font-semibold text-stone-800 text-[11px]">{c.status}</span>
+                            <span className="font-bold text-stone-800 text-[11px]">{c.status}</span>
                           </td>
                           <td className="py-3 px-4 text-right">
                             <button
                               onClick={() => setDispatchModalCase(c)}
-                              className={`px-3 py-1 rounded text-xs font-bold transition-colors shadow-xs ${
+                              className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all shadow-xs ${
                                 c.hot
-                                  ? "bg-red-600 hover:bg-red-700 text-white"
-                                  : "bg-[#0B2D22] hover:bg-emerald-950 text-white"
+                                  ? "bg-[#DC2626] hover:bg-[#B91C1C] text-white"
+                                  : "bg-[#14452F] hover:bg-[#08291F] text-white"
                               }`}
                             >
                               Dispatch Squad
@@ -656,21 +685,31 @@ function RescueOperationsDashboard() {
 
           {/* ===================== VIEW 2: INCOMING CASES QUEUE ===================== */}
           {activeNav === "incoming" && (
-            <div className="bg-white border border-stone-200 rounded-xl p-6 shadow-xs animate-in fade-in duration-200 space-y-5">
+            <div className="bg-white border border-[#E2E8E4] rounded-2xl p-6 shadow-xs animate-in fade-in duration-200 space-y-5">
               
-              <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-stone-200">
+              <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[#E2E8E4]">
                 <div>
-                  <h2 className="text-xl font-bold text-stone-900">Incoming Rescue Requests & Dispatch Queue</h2>
+                  <h2 className="text-xl font-black text-[#08291F]">Incoming Rescue Requests & Dispatch Queue</h2>
                   <p className="text-xs text-stone-500">
                     Live tickets lodged via citizen portal and Dial-1962. Assign mobile units with one-click dispatch.
                   </p>
                 </div>
 
-                <Tabs
-                  items={["All (12)", "Emergency (3)", "Urgent (6)", "Normal (3)"]}
-                  active={incomingTab}
-                  onPick={setIncomingTab}
-                />
+                <div className="flex items-center gap-1 bg-[#FAF9F5] p-1 rounded-xl border border-[#E2E8E4]">
+                  {["All (12)", "Emergency (3)", "Urgent (6)", "Normal (3)"].map((tab) => (
+                    <button
+                      key={tab}
+                      onClick={() => setIncomingTab(tab)}
+                      className={`px-3 py-1 rounded-lg text-xs font-bold transition-all ${
+                        incomingTab === tab
+                          ? "bg-[#14452F] text-white shadow-xs"
+                          : "text-stone-600 hover:text-[#08291F]"
+                      }`}
+                    >
+                      {tab}
+                    </button>
+                  ))}
+                </div>
               </div>
 
               {/* SEARCH */}
@@ -681,43 +720,55 @@ function RescueOperationsDashboard() {
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search by ID, species, symptoms, or location..."
-                  className="w-full pl-9 pr-3 py-1.5 bg-stone-50 border border-stone-200 rounded-lg text-xs focus:outline-none focus:ring-1 focus:ring-emerald-600"
+                  className="w-full pl-9 pr-3 py-2 bg-[#FAF9F5] border border-[#E2E8E4] rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-[#14452F]"
                 />
               </div>
 
               {/* TABLE */}
-              <div className="overflow-x-auto border border-stone-200 rounded-lg">
+              <div className="overflow-x-auto border border-[#E2E8E4] rounded-xl">
                 <table className="w-full text-left text-xs">
-                  <Th list={["Case ID", "Reported", "Animal Subject", "Condition / Pathology", "Location", "Dist.", "Priority", "Status", "Action"]} />
-                  <tbody className="divide-y divide-stone-100 text-stone-700">
+                  <thead>
+                    <tr className="bg-[#FAF9F5] border-b border-[#E2E8E4] text-stone-400 font-semibold uppercase tracking-wider text-[10px]">
+                      <th className="py-3 px-4">Case ID</th>
+                      <th className="py-3 px-4">Reported</th>
+                      <th className="py-3 px-4">Animal Subject</th>
+                      <th className="py-3 px-4">Condition / Pathology</th>
+                      <th className="py-3 px-4">Location</th>
+                      <th className="py-3 px-4">Distance</th>
+                      <th className="py-3 px-4">Priority</th>
+                      <th className="py-3 px-4">Status</th>
+                      <th className="py-3 px-4 text-right">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[#E2E8E4] text-stone-700">
                     {filteredIncoming.map((c) => (
-                      <tr key={c.id} className="hover:bg-stone-50 transition-colors">
-                        <td className="py-3 px-4 font-mono font-bold text-stone-900">{c.id}</td>
+                      <tr key={c.id} className="hover:bg-[#FAF9F5] transition-colors">
+                        <td className="py-3 px-4 font-mono font-bold text-[#08291F]">{c.id}</td>
                         <td className="py-3 px-4 text-stone-500 font-mono text-[11px]">{c.ago}</td>
                         <td className="py-3 px-4">
-                          <div className="font-bold text-stone-900">{c.sp}</div>
+                          <div className="font-bold text-[#08291F]">{c.sp}</div>
                           <div className="text-[11px] text-stone-500">{c.sub}</div>
                         </td>
-                        <td className={`py-3 px-4 ${c.hot ? "text-red-700 font-semibold" : "text-stone-800"}`}>
+                        <td className={`py-3 px-4 ${c.hot ? "text-red-700 font-bold" : "text-stone-800"}`}>
                           {c.cond}
                         </td>
                         <td className="py-3 px-4 text-stone-600">{c.loc}</td>
                         <td className="py-3 px-4 font-mono text-stone-500 text-[11px]">{c.dist}</td>
                         <td className="py-3 px-4">
-                          <span className={`px-2 py-0.5 rounded text-[10px] ${PRI_COLORS[c.pri]}`}>
+                          <span className={`px-2 py-0.5 rounded-full text-[10px] ${PRI_COLORS[c.pri]}`}>
                             {c.pri}
                           </span>
                         </td>
                         <td className="py-3 px-4">
-                          <span className="font-semibold text-stone-800 text-[11px]">{c.status}</span>
+                          <span className="font-bold text-stone-800 text-[11px]">{c.status}</span>
                         </td>
                         <td className="py-3 px-4 text-right">
                           <button
                             onClick={() => setDispatchModalCase(c)}
-                            className={`px-3 py-1 rounded text-xs font-bold transition-colors shadow-xs ${
+                            className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all shadow-xs ${
                               c.hot
-                                ? "bg-red-600 hover:bg-red-700 text-white"
-                                : "bg-[#0B2D22] hover:bg-emerald-950 text-white"
+                                ? "bg-[#DC2626] hover:bg-[#B91C1C] text-white"
+                                : "bg-[#14452F] hover:bg-[#08291F] text-white"
                             }`}
                           >
                             Dispatch Squad
@@ -737,28 +788,28 @@ function RescueOperationsDashboard() {
             <div className="space-y-6 animate-in fade-in duration-200">
               
               {/* FIELD TEAMS */}
-              <div className="bg-white border border-stone-200 rounded-xl p-5 shadow-xs space-y-4">
-                <div className="flex items-center justify-between pb-3 border-b border-stone-200">
-                  <h3 className="text-sm font-bold text-stone-900 flex items-center gap-1.5">
-                    <Icon n="groups" c="text-[18px] text-emerald-800" /> Field Response Responders (5 of 8 Active)
+              <div className="bg-white border border-[#E2E8E4] rounded-2xl p-5 shadow-xs space-y-4">
+                <div className="flex items-center justify-between pb-3 border-b border-[#E2E8E4]">
+                  <h3 className="text-sm font-black text-[#08291F] flex items-center gap-1.5">
+                    <Icon n="groups" c="text-[18px] text-[#14452F]" /> Field Response Responders (5 of 8 Active)
                   </h3>
                   <span className="text-xs text-stone-500">Live GPS Status</span>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   {teams.map((t) => (
-                    <div key={t.name} className="p-4 bg-stone-50 border border-stone-200 rounded-xl space-y-2">
+                    <div key={t.name} className="p-4 bg-[#FAF9F5] border border-[#E2E8E4] rounded-2xl space-y-2.5">
                       <div className="flex items-center justify-between">
                         <div>
-                          <div className="text-sm font-bold text-stone-900">{t.name}</div>
-                          <div className="text-xs text-emerald-800 font-semibold">{t.role}</div>
+                          <div className="text-sm font-black text-[#08291F]">{t.name}</div>
+                          <div className="text-xs text-[#14452F] font-bold">{t.role}</div>
                         </div>
-                        <span className={`text-[10px] font-bold px-2 py-0.5 rounded ${t.stCls}`}>
+                        <span className={`text-[10px] px-2.5 py-0.5 rounded-full ${t.stCls}`}>
                           {t.status}
                         </span>
                       </div>
 
-                      <div className="bg-white p-2.5 rounded-lg border border-stone-200 text-xs text-stone-600 space-y-0.5">
+                      <div className="bg-white p-3 rounded-xl border border-[#E2E8E4] text-xs text-stone-600 space-y-1">
                         <div><b>Assigned Sector:</b> {t.area}</div>
                         <div><b>Vehicle Unit:</b> {t.veh}</div>
                         <div className="font-mono text-[11px] text-stone-400">Coordinates: {t.lat}, {t.lng} • Updated {t.upd}</div>
@@ -767,13 +818,13 @@ function RescueOperationsDashboard() {
                       <div className="pt-1 flex items-center justify-between">
                         <button
                           onClick={() => setRadioModalTeam(t)}
-                          className="px-3 py-1.5 bg-[#0B2D22] hover:bg-emerald-950 text-white rounded text-xs font-bold flex items-center gap-1 shadow-xs"
+                          className="px-3.5 py-1.5 bg-[#14452F] hover:bg-[#08291F] text-white rounded-xl text-xs font-bold flex items-center gap-1 shadow-xs transition-colors"
                         >
                           <Icon n="radio" c="text-[13px]" /> Comms Radio
                         </button>
                         <button
                           onClick={() => showToast(`GPS Ping sent to ${t.name} (Unit ${t.veh})`, "success")}
-                          className="px-3 py-1.5 bg-white border border-stone-300 hover:bg-stone-50 text-stone-700 rounded text-xs font-semibold"
+                          className="px-3.5 py-1.5 bg-white border border-[#CBD5E1] hover:bg-[#F1F5F9] text-[#08291F] rounded-xl text-xs font-bold"
                         >
                           Ping GPS
                         </button>
@@ -784,27 +835,36 @@ function RescueOperationsDashboard() {
               </div>
 
               {/* FLEET STATUS */}
-              <div className="bg-white border border-stone-200 rounded-xl p-5 shadow-xs space-y-4">
-                <div className="flex items-center justify-between pb-3 border-b border-stone-200">
-                  <h3 className="text-sm font-bold text-stone-900 flex items-center gap-1.5">
-                    <Icon n="local_shipping" c="text-[18px] text-emerald-800" /> Transport Fleet Telematics & Roster
+              <div className="bg-white border border-[#E2E8E4] rounded-2xl p-5 shadow-xs space-y-4">
+                <div className="flex items-center justify-between pb-3 border-b border-[#E2E8E4]">
+                  <h3 className="text-sm font-black text-[#08291F] flex items-center gap-1.5">
+                    <Icon n="local_shipping" c="text-[18px] text-[#14452F]" /> Transport Fleet Telematics & Roster
                   </h3>
                   <span className="text-xs text-stone-500">4 Operational Units</span>
                 </div>
 
-                <div className="overflow-x-auto border border-stone-200 rounded-lg">
+                <div className="overflow-x-auto border border-[#E2E8E4] rounded-xl">
                   <table className="w-full text-left text-xs">
-                    <Th list={["Unit Callsign", "Vehicle Classification", "Current Deployment / Location", "Assigned Driver", "On-Board Medical Equipment", "Fleet Status"]} />
-                    <tbody className="divide-y divide-stone-100 text-stone-700">
+                    <thead>
+                      <tr className="bg-[#FAF9F5] border-b border-[#E2E8E4] text-stone-400 font-semibold uppercase tracking-wider text-[10px]">
+                        <th className="py-3 px-4">Unit Callsign</th>
+                        <th className="py-3 px-4">Vehicle Classification</th>
+                        <th className="py-3 px-4">Current Deployment / Location</th>
+                        <th className="py-3 px-4">Assigned Driver</th>
+                        <th className="py-3 px-4">On-Board Medical Equipment</th>
+                        <th className="py-3 px-4">Fleet Status</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-[#E2E8E4] text-stone-700">
                       {FLEET_LIST.map((veh) => (
-                        <tr key={veh.id} className="hover:bg-stone-50 transition-colors">
-                          <td className="py-3 px-4 font-mono font-bold text-stone-900">{veh.id}</td>
-                          <td className="py-3 px-4 font-semibold text-stone-900">{veh.type}</td>
+                        <tr key={veh.id} className="hover:bg-[#FAF9F5] transition-colors">
+                          <td className="py-3 px-4 font-mono font-bold text-[#08291F]">{veh.id}</td>
+                          <td className="py-3 px-4 font-bold text-[#08291F]">{veh.type}</td>
                           <td className="py-3 px-4 text-stone-600">{veh.loc}</td>
                           <td className="py-3 px-4 text-stone-700">{veh.driver}</td>
                           <td className="py-3 px-4 text-stone-500 text-[11px]">{veh.kit}</td>
                           <td className="py-3 px-4">
-                            <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${veh.stCls}`}>
+                            <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold ${veh.stCls}`}>
                               {veh.status}
                             </span>
                           </td>
@@ -823,34 +883,34 @@ function RescueOperationsDashboard() {
             <div className="space-y-6 animate-in fade-in duration-200">
               
               {/* HOSPITALS */}
-              <div className="bg-white border border-stone-200 rounded-xl p-5 shadow-xs space-y-4">
-                <div className="flex items-center justify-between pb-3 border-b border-stone-200">
-                  <h3 className="text-sm font-bold text-stone-900 flex items-center gap-1.5">
-                    <Icon n="local_hospital" c="text-[18px] text-emerald-800" /> Veterinary Hospitals & Poly-Clinics
+              <div className="bg-white border border-[#E2E8E4] rounded-2xl p-5 shadow-xs space-y-4">
+                <div className="flex items-center justify-between pb-3 border-b border-[#E2E8E4]">
+                  <h3 className="text-sm font-black text-[#08291F] flex items-center gap-1.5">
+                    <Icon n="local_hospital" c="text-[18px] text-[#14452F]" /> Veterinary Hospitals & Poly-Clinics
                   </h3>
                   <span className="text-xs text-stone-500">Emergency Handover Network</span>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                   {VETS_LIST.map((v) => (
-                    <div key={v.name} className="p-4 bg-stone-50 border border-stone-200 rounded-xl space-y-2 flex flex-col justify-between">
+                    <div key={v.name} className="p-4 bg-[#FAF9F5] border border-[#E2E8E4] rounded-2xl space-y-2.5 flex flex-col justify-between">
                       <div>
                         <div className="flex items-center justify-between">
-                          <span className="text-[10px] font-bold text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded">
+                          <span className="text-[10px] font-bold text-[#14452F] bg-[#E8EFEA] border border-[#14452F]/20 px-2 py-0.5 rounded-full">
                             {v.dist}
                           </span>
                           <span className="text-[10px] font-semibold text-stone-500">{v.status}</span>
                         </div>
-                        <h4 className="text-sm font-bold text-stone-900 mt-1">{v.name}</h4>
+                        <h4 className="text-sm font-black text-[#08291F] mt-1.5">{v.name}</h4>
                         <p className="text-xs text-stone-600 mt-0.5">Surgeon on Duty: {v.doc}</p>
                         <div className="text-[11px] text-stone-500 mt-1">{v.beds}</div>
                       </div>
 
-                      <div className="pt-2 flex items-center justify-between border-t border-stone-200">
-                        <span className="font-mono text-xs text-stone-600 font-bold">{v.phone}</span>
+                      <div className="pt-2 flex items-center justify-between border-t border-[#E2E8E4]">
+                        <span className="font-mono text-xs text-[#08291F] font-bold">{v.phone}</span>
                         <button
                           onClick={() => setReferralModalFacility(v)}
-                          className="px-3 py-1 bg-[#0B2D22] hover:bg-emerald-950 text-white rounded text-xs font-bold shadow-xs"
+                          className="px-3.5 py-1.5 bg-[#14452F] hover:bg-[#08291F] text-white rounded-xl text-xs font-bold shadow-xs transition-colors"
                         >
                           Book Admission
                         </button>
@@ -861,19 +921,19 @@ function RescueOperationsDashboard() {
               </div>
 
               {/* SHELTERS */}
-              <div className="bg-white border border-stone-200 rounded-xl p-5 shadow-xs space-y-4">
-                <div className="flex items-center justify-between pb-3 border-b border-stone-200">
-                  <h3 className="text-sm font-bold text-stone-900 flex items-center gap-1.5">
-                    <Icon n="roofing" c="text-[18px] text-emerald-800" /> Registered Holding Shelters & Foster Kennels
+              <div className="bg-white border border-[#E2E8E4] rounded-2xl p-5 shadow-xs space-y-4">
+                <div className="flex items-center justify-between pb-3 border-b border-[#E2E8E4]">
+                  <h3 className="text-sm font-black text-[#08291F] flex items-center gap-1.5">
+                    <Icon n="roofing" c="text-[18px] text-[#14452F]" /> Registered Holding Shelters & Foster Kennels
                   </h3>
                   <span className="text-xs text-stone-500">Live Capacity Ledger</span>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                   {SHELTERS_LIST.map((sh) => (
-                    <div key={sh.name} className="p-4 bg-stone-50 border border-stone-200 rounded-xl space-y-3 flex flex-col justify-between">
+                    <div key={sh.name} className="p-4 bg-[#FAF9F5] border border-[#E2E8E4] rounded-2xl space-y-3 flex flex-col justify-between">
                       <div>
-                        <div className="flex items-center justify-between font-bold text-xs text-stone-900">
+                        <div className="flex items-center justify-between font-bold text-xs text-[#08291F]">
                           <span>{sh.name}</span>
                           <span>{sh.cap}</span>
                         </div>
@@ -883,11 +943,11 @@ function RescueOperationsDashboard() {
                         <p className="text-xs text-stone-500 mt-2">{sh.sub}</p>
                       </div>
 
-                      <div className="pt-2 flex items-center justify-between border-t border-stone-200">
-                        <span className="font-mono text-xs text-stone-600 font-bold">{sh.phone}</span>
+                      <div className="pt-2 flex items-center justify-between border-t border-[#E2E8E4]">
+                        <span className="font-mono text-xs text-[#08291F] font-bold">{sh.phone}</span>
                         <button
                           onClick={() => setShelterModal(sh)}
-                          className="px-3 py-1 bg-stone-100 hover:bg-stone-200 text-stone-800 border border-stone-300 rounded text-xs font-semibold"
+                          className="px-3 py-1.5 bg-white hover:bg-[#F1F5F9] text-[#08291F] border border-[#CBD5E1] rounded-xl text-xs font-bold transition-colors"
                         >
                           Reserve Stall
                         </button>
@@ -902,39 +962,58 @@ function RescueOperationsDashboard() {
 
           {/* ===================== VIEW 5: OFFICIAL ACTION LEDGER ===================== */}
           {activeNav === "ledger" && (
-            <div className="bg-white border border-stone-200 rounded-xl p-6 shadow-xs animate-in fade-in duration-200 space-y-5">
+            <div className="bg-white border border-[#E2E8E4] rounded-2xl p-6 shadow-xs animate-in fade-in duration-200 space-y-5">
               
-              <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-stone-200">
+              <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[#E2E8E4]">
                 <div>
-                  <h2 className="text-xl font-bold text-stone-900">Official Rescue Action Records & PDF Reports</h2>
+                  <h2 className="text-xl font-black text-[#08291F]">Official Rescue Action Records & PDF Reports</h2>
                   <p className="text-xs text-stone-500">
                     Statutory completed rescue dossiers verified under the Animal Birth Control (ABC) and PCA Act.
                   </p>
                 </div>
 
-                <Tabs items={["Today (18)", "7 Days (114)", "30 Days (482)"]} active="Today (18)" />
+                <div className="flex items-center gap-1 bg-[#FAF9F5] p-1 rounded-xl border border-[#E2E8E4]">
+                  {["Today (18)", "7 Days (114)", "30 Days (482)"].map((tab) => (
+                    <button
+                      key={tab}
+                      className="px-3 py-1 rounded-lg text-xs font-bold text-stone-600 hover:text-[#08291F] first:bg-[#14452F] first:text-white"
+                    >
+                      {tab}
+                    </button>
+                  ))}
+                </div>
               </div>
 
-              <div className="overflow-x-auto border border-stone-200 rounded-lg">
+              <div className="overflow-x-auto border border-[#E2E8E4] rounded-xl">
                 <table className="w-full text-left text-xs">
-                  <Th list={["Report Docket", "Operation ID", "Animal Subject", "Rescue Location", "Clinical Outcome & Disposition", "Final Status", "Official PDF"]} />
-                  <tbody className="divide-y divide-stone-100 text-stone-700">
+                  <thead>
+                    <tr className="bg-[#FAF9F5] border-b border-[#E2E8E4] text-stone-400 font-semibold uppercase tracking-wider text-[10px]">
+                      <th className="py-3 px-4">Report Docket</th>
+                      <th className="py-3 px-4">Operation ID</th>
+                      <th className="py-3 px-4">Animal Subject</th>
+                      <th className="py-3 px-4">Rescue Location</th>
+                      <th className="py-3 px-4">Clinical Outcome & Disposition</th>
+                      <th className="py-3 px-4">Final Status</th>
+                      <th className="py-3 px-4 text-right">Official PDF</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[#E2E8E4] text-stone-700">
                     {ledger.map((rep) => (
-                      <tr key={rep.id} className="hover:bg-stone-50 transition-colors">
-                        <td className="py-3.5 px-4 font-mono font-bold text-stone-900">{rep.id}</td>
-                        <td className="py-3.5 px-4 font-mono text-emerald-800 font-bold">{rep.op}</td>
-                        <td className="py-3.5 px-4 font-semibold text-stone-900">{rep.sp}</td>
+                      <tr key={rep.id} className="hover:bg-[#FAF9F5] transition-colors">
+                        <td className="py-3.5 px-4 font-mono font-bold text-[#08291F]">{rep.id}</td>
+                        <td className="py-3.5 px-4 font-mono text-[#14452F] font-bold">{rep.op}</td>
+                        <td className="py-3.5 px-4 font-bold text-[#08291F]">{rep.sp}</td>
                         <td className="py-3.5 px-4 text-stone-600">{rep.loc}</td>
                         <td className="py-3.5 px-4 text-stone-800">{rep.outcome}</td>
                         <td className="py-3.5 px-4">
-                          <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${rep.dispCls}`}>
+                          <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold ${rep.dispCls}`}>
                             {rep.disp}
                           </span>
                         </td>
                         <td className="py-3.5 px-4 text-right">
                           <button
                             onClick={() => handleDownloadPDF(rep.id)}
-                            className="px-2.5 py-1 bg-stone-100 hover:bg-stone-200 text-stone-800 border border-stone-300 rounded text-xs font-semibold flex items-center gap-1 ml-auto"
+                            className="px-3 py-1 bg-white hover:bg-[#F1F5F9] text-[#08291F] border border-[#CBD5E1] rounded-lg text-xs font-bold flex items-center gap-1 ml-auto shadow-xs"
                           >
                             <Icon n="picture_as_pdf" c="text-[13px]" /> Download PDF
                           </button>
@@ -957,9 +1036,9 @@ function RescueOperationsDashboard() {
         <div className="fixed inset-0 bg-black/60 backdrop-blur-xs z-[100] flex items-center justify-center p-4 animate-in fade-in duration-200">
           <div className="bg-white rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl border border-stone-300">
             
-            <div className="bg-[#0B2D22] text-white p-5 flex items-center justify-between">
+            <div className="bg-[#08291F] text-white p-5 flex items-center justify-between border-b border-[#14452F]">
               <div>
-                <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-300">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-amber-300">
                   Emergency Dispatch Directive
                 </span>
                 <h3 className="text-base font-bold text-white mt-0.5">
@@ -975,18 +1054,18 @@ function RescueOperationsDashboard() {
             </div>
 
             <form onSubmit={handleConfirmDispatch} className="p-6 space-y-4 text-xs">
-              <div className="bg-stone-50 p-3 rounded-lg border border-stone-200 space-y-1">
+              <div className="bg-[#FAF9F5] p-3.5 rounded-xl border border-[#E2E8E4] space-y-1">
                 <div><b>Incident Subject:</b> {dispatchModalCase.sp} ({dispatchModalCase.sub})</div>
                 <div><b>Condition:</b> {dispatchModalCase.cond}</div>
                 <div><b>Location:</b> {dispatchModalCase.loc} ({dispatchModalCase.dist} away)</div>
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-stone-700 mb-1">Select Responding Paravet Squad</label>
+                <label className="block text-xs font-bold text-[#08291F] mb-1">Select Responding Paravet Squad</label>
                 <select
                   value={assignedTeamName}
                   onChange={(e) => setAssignedTeamName(e.target.value)}
-                  className="w-full p-2.5 bg-stone-50 border border-stone-300 rounded-lg text-xs"
+                  className="w-full p-2.5 bg-[#FAF9F5] border border-[#CBD5E1] rounded-xl text-xs font-medium"
                 >
                   <option value="Arjun Mukherjee (Lead Para-Vet)">Arjun Mukherjee (Lead Para-Vet) • Unit 04</option>
                   <option value="Rajesh Karmakar (Restraint Specialist)">Rajesh Karmakar (Restraint Specialist) • Van 01</option>
@@ -996,11 +1075,11 @@ function RescueOperationsDashboard() {
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-stone-700 mb-1">Select Dispatch Vehicle</label>
+                <label className="block text-xs font-bold text-[#08291F] mb-1">Select Dispatch Vehicle</label>
                 <select
                   value={assignedVehicle}
                   onChange={(e) => setAssignedVehicle(e.target.value)}
-                  className="w-full p-2.5 bg-stone-50 border border-stone-300 rounded-lg text-xs"
+                  className="w-full p-2.5 bg-[#FAF9F5] border border-[#CBD5E1] rounded-xl text-xs font-medium"
                 >
                   <option value="AMB-03 (Trauma Alpha)">AMB-03 (Rapid Canine Trauma Ambulance)</option>
                   <option value="AMB-01 (Rapid General)">AMB-01 (Rapid Animal Ambulance)</option>
@@ -1010,11 +1089,11 @@ function RescueOperationsDashboard() {
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-stone-700 mb-1">Pre-Alert Target Veterinary Facility</label>
+                <label className="block text-xs font-bold text-[#08291F] mb-1">Pre-Alert Target Veterinary Facility</label>
                 <select
                   value={assignedHospital}
                   onChange={(e) => setAssignedHospital(e.target.value)}
-                  className="w-full p-2.5 bg-stone-50 border border-stone-300 rounded-lg text-xs"
+                  className="w-full p-2.5 bg-[#FAF9F5] border border-[#CBD5E1] rounded-xl text-xs font-medium"
                 >
                   <option value="WBUAFS Belgachia Apex Veterinary Hospital">WBUAFS Belgachia Apex Veterinary Hospital (Surgery Bay)</option>
                   <option value="Salt Lake State Veterinary Polyclinic">Salt Lake State Veterinary Polyclinic (24x7 ICU)</option>
@@ -1022,17 +1101,17 @@ function RescueOperationsDashboard() {
                 </select>
               </div>
 
-              <div className="pt-3 border-t border-stone-200 flex justify-end gap-2">
+              <div className="pt-3 border-t border-[#E2E8E4] flex justify-end gap-2">
                 <button
                   type="button"
                   onClick={() => setDispatchModalCase(null)}
-                  className="px-4 py-2 border border-stone-300 rounded-lg text-stone-700 hover:bg-stone-50 font-semibold"
+                  className="px-4 py-2 border border-[#CBD5E1] rounded-xl text-stone-700 hover:bg-[#F1F5F9] font-bold"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 bg-[#0B2D22] hover:bg-emerald-950 text-white rounded-lg font-bold shadow-xs flex items-center gap-1.5"
+                  className="px-5 py-2 bg-[#14452F] hover:bg-[#08291F] text-white rounded-xl font-bold shadow-xs flex items-center gap-1.5 transition-colors"
                 >
                   <Icon n="send" c="text-[14px]" /> Transmit Dispatch Order
                 </button>
@@ -1046,27 +1125,27 @@ function RescueOperationsDashboard() {
       {/* ===================== MODAL: COMMS RADIO ===================== */}
       {radioModalTeam && (
         <div className="fixed inset-0 bg-black/70 backdrop-blur-xs z-[100] flex items-center justify-center p-4 animate-in fade-in duration-200">
-          <div className="bg-slate-900 text-white rounded-2xl max-w-sm w-full p-6 text-center space-y-4 shadow-2xl border border-slate-800">
-            <div className="w-16 h-16 rounded-full bg-blue-500/20 text-blue-400 border border-blue-500/40 flex items-center justify-center mx-auto text-2xl animate-pulse">
+          <div className="bg-[#08291F] text-white rounded-2xl max-w-sm w-full p-6 text-center space-y-4 shadow-2xl border border-[#14452F]">
+            <div className="w-16 h-16 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 flex items-center justify-center mx-auto text-2xl animate-pulse">
               <Icon n="radio" c="text-[28px]" />
             </div>
 
             <div>
-              <span className="text-[10px] font-bold text-blue-400 uppercase tracking-widest block mb-1">
+              <span className="text-[10px] font-bold text-amber-300 uppercase tracking-widest block mb-1">
                 Active Tactical Radio Channel
               </span>
-              <h3 className="text-lg font-bold text-white">{radioModalTeam.name}</h3>
-              <p className="font-mono text-xs text-slate-300 mt-1">{radioModalTeam.veh} • {radioModalTeam.area}</p>
+              <h3 className="text-lg font-black text-white">{radioModalTeam.name}</h3>
+              <p className="font-mono text-xs text-emerald-200 mt-1">{radioModalTeam.veh} • {radioModalTeam.area}</p>
             </div>
 
-            <div className="p-3 bg-slate-800/80 rounded-xl border border-slate-700 text-xs text-slate-300 text-left font-mono space-y-1">
-              <div className="text-[10px] text-emerald-400">DISPATCH: Unit 04, proceed via Bidhan Sarani lane 2.</div>
-              <div className="text-[10px] text-amber-300">FIELD: Copy that, on-site in 4 minutes. Animal is secured.</div>
+            <div className="p-3 bg-[#0c382a] rounded-xl border border-[#14452F] text-xs text-emerald-100 text-left font-mono space-y-1">
+              <div className="text-[10px] text-amber-300">DISPATCH: Unit 04, proceed via Bidhan Sarani lane 2.</div>
+              <div className="text-[10px] text-emerald-200">FIELD: Copy that, on-site in 4 minutes. Animal is secured.</div>
             </div>
 
             <button
               onClick={() => setRadioModalTeam(null)}
-              className="w-full py-2 bg-red-600 hover:bg-red-700 text-white font-bold text-xs rounded-xl shadow-lg transition-colors"
+              className="w-full py-2.5 bg-[#DC2626] hover:bg-[#B91C1C] text-white font-bold text-xs rounded-xl shadow-lg transition-colors"
             >
               Close Radio Frequency
             </button>
@@ -1078,13 +1157,13 @@ function RescueOperationsDashboard() {
       {referralModalFacility && (
         <div className="fixed inset-0 bg-black/60 backdrop-blur-xs z-[100] flex items-center justify-center p-4 animate-in fade-in duration-200">
           <div className="bg-white rounded-2xl max-w-md w-full p-6 space-y-4 shadow-2xl border border-stone-300 text-xs">
-            <div className="flex items-center justify-between pb-3 border-b border-stone-200">
-              <h3 className="text-base font-bold text-stone-900">Hospital Referral Handover</h3>
+            <div className="flex items-center justify-between pb-3 border-b border-[#E2E8E4]">
+              <h3 className="text-base font-black text-[#08291F]">Hospital Referral Handover</h3>
               <button onClick={() => setReferralModalFacility(null)}><Icon n="close" c="text-[18px]" /></button>
             </div>
 
-            <div className="bg-stone-50 p-3 rounded-lg border border-stone-200 space-y-1">
-              <div className="font-bold text-sm text-stone-900">{referralModalFacility.name}</div>
+            <div className="bg-[#FAF9F5] p-3.5 rounded-xl border border-[#E2E8E4] space-y-1">
+              <div className="font-bold text-sm text-[#08291F]">{referralModalFacility.name}</div>
               <div>Attending Officer: {referralModalFacility.doc}</div>
               <div>Desk Phone: {referralModalFacility.phone}</div>
             </div>
@@ -1094,13 +1173,13 @@ function RescueOperationsDashboard() {
             </p>
 
             <div className="pt-2 flex justify-end gap-2">
-              <button onClick={() => setReferralModalFacility(null)} className="px-3.5 py-1.5 border border-stone-300 rounded font-semibold text-stone-700">Cancel</button>
+              <button onClick={() => setReferralModalFacility(null)} className="px-3.5 py-1.5 border border-[#CBD5E1] rounded-xl font-bold text-stone-700">Cancel</button>
               <button
                 onClick={() => {
                   showToast(`Admission booked at ${referralModalFacility.name}!`, "success");
                   setReferralModalFacility(null);
                 }}
-                className="px-4 py-1.5 bg-[#0B2D22] text-white rounded font-bold"
+                className="px-4 py-1.5 bg-[#14452F] text-white rounded-xl font-bold shadow-xs hover:bg-[#08291F]"
               >
                 Confirm Admission Hold
               </button>
@@ -1113,13 +1192,13 @@ function RescueOperationsDashboard() {
       {shelterModal && (
         <div className="fixed inset-0 bg-black/60 backdrop-blur-xs z-[100] flex items-center justify-center p-4 animate-in fade-in duration-200">
           <div className="bg-white rounded-2xl max-w-md w-full p-6 space-y-4 shadow-2xl border border-stone-300 text-xs">
-            <div className="flex items-center justify-between pb-3 border-b border-stone-200">
-              <h3 className="text-base font-bold text-stone-900">Reserve Shelter Isolation Stall</h3>
+            <div className="flex items-center justify-between pb-3 border-b border-[#E2E8E4]">
+              <h3 className="text-base font-black text-[#08291F]">Reserve Shelter Isolation Stall</h3>
               <button onClick={() => setShelterModal(null)}><Icon n="close" c="text-[18px]" /></button>
             </div>
 
-            <div className="bg-stone-50 p-3 rounded-lg border border-stone-200 space-y-1">
-              <div className="font-bold text-sm text-stone-900">{shelterModal.name}</div>
+            <div className="bg-[#FAF9F5] p-3.5 rounded-xl border border-[#E2E8E4] space-y-1">
+              <div className="font-bold text-sm text-[#08291F]">{shelterModal.name}</div>
               <div>Current Occupancy: {shelterModal.cap}</div>
               <div>Desk Phone: {shelterModal.phone}</div>
             </div>
@@ -1129,13 +1208,13 @@ function RescueOperationsDashboard() {
             </p>
 
             <div className="pt-2 flex justify-end gap-2">
-              <button onClick={() => setShelterModal(null)} className="px-3.5 py-1.5 border border-stone-300 rounded font-semibold text-stone-700">Cancel</button>
+              <button onClick={() => setShelterModal(null)} className="px-3.5 py-1.5 border border-[#CBD5E1] rounded-xl font-bold text-stone-700">Cancel</button>
               <button
                 onClick={() => {
                   showToast(`Holding stall reserved at ${shelterModal.name}!`, "success");
                   setShelterModal(null);
                 }}
-                className="px-4 py-1.5 bg-[#0B2D22] text-white rounded font-bold"
+                className="px-4 py-1.5 bg-[#14452F] text-white rounded-xl font-bold shadow-xs hover:bg-[#08291F]"
               >
                 Confirm Stall Reservation
               </button>
@@ -1147,10 +1226,10 @@ function RescueOperationsDashboard() {
       {/* ===================== TOAST NOTIFICATIONS ===================== */}
       {toast && (
         <div className="fixed bottom-6 right-6 z-[120] animate-in slide-in-from-bottom-5 fade-in duration-300">
-          <div className="bg-slate-900 text-white px-4 py-3 rounded-xl shadow-2xl border border-slate-700 flex items-center gap-3 text-xs">
+          <div className="bg-[#08291F] text-white px-4 py-3 rounded-xl shadow-2xl border border-[#14452F] flex items-center gap-3 text-xs">
             <span className="w-2 h-2 rounded-full bg-emerald-400" />
             <span className="font-medium">{toast.message}</span>
-            <button onClick={() => setToast(null)} className="text-slate-400 hover:text-white ml-2">
+            <button onClick={() => setToast(null)} className="text-emerald-300 hover:text-white ml-2">
               <Icon n="close" c="text-[14px]" />
             </button>
           </div>

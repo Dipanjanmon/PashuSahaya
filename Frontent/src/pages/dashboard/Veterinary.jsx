@@ -245,26 +245,26 @@ function VeterinaryDashboard() {
   }, [cases, caseFilter, searchQuery]);
 
   return (
-    <div className="min-h-screen bg-[#F4F6F8] text-[#1E293B] font-sans antialiased flex flex-col selection:bg-emerald-500/20">
+    <div className="min-h-screen bg-[#FAF9F5] text-[#1B1C19] font-sans antialiased flex flex-col selection:bg-emerald-500/20">
       
       {/* 1. NATIONAL SOVEREIGN TRICOLOR RIBBON */}
       <div className="h-1.5 w-full bg-gradient-to-r from-[#FF9933] via-white to-[#138808] sticky top-0 z-[60]" />
 
       {/* 2. OFFICIAL VETERINARY MASTHEAD */}
-      <header className="bg-white border-b border-stone-200 sticky top-1.5 z-50 shadow-xs">
+      <header className="bg-[#08291F] text-[#E8EFEA] border-b border-[#14452F]/70 sticky top-1.5 z-50 shadow-sm">
         <div className="max-w-[1440px] mx-auto px-6 py-2.5 flex items-center justify-between gap-4">
           
           {/* Left: VCI Emblem & Hospital Title */}
           <div className="flex items-center gap-3.5">
-            <div className="w-10 h-10 rounded-xl bg-[#164430] text-white flex items-center justify-center font-bold text-lg shadow-sm border border-emerald-950">
+            <div className="w-9 h-9 rounded-xl bg-[#14452F] text-amber-300 border border-white/10 flex items-center justify-center font-bold text-lg shadow-xs">
               <Stethoscope size={20} />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <span className="text-[10px] font-bold tracking-widest text-emerald-800 uppercase bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
+                <span className="text-[10px] font-bold tracking-widest text-amber-300 uppercase bg-[#14452F] px-2 py-0.5 rounded border border-white/10 font-bold">
                   Veterinary Council of India • ARDD
                 </span>
-                <span className="text-[10px] text-stone-500 font-medium">
+                <span className="text-[10px] text-emerald-200/80 font-medium">
                   VCI Reg #WB-VET-8491
                 </span>
               </div>
@@ -275,15 +275,15 @@ function VeterinaryDashboard() {
           </div>
 
           {/* Center: Live Clinic Status & Clock */}
-          <div className="hidden xl:flex items-center gap-4 bg-stone-50 border border-stone-200 rounded-lg px-3.5 py-1.5 text-xs">
+          <div className="hidden xl:flex items-center gap-4 bg-[#14452F]/60 border border-white/10 rounded-full px-3.5 py-1 text-xs">
             <div className="flex items-center gap-2">
               <span className="relative flex h-2 w-2">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-600" />
               </span>
-              <span className="font-semibold text-stone-700">Polyclinic Trauma Bay Active</span>
-              <span className="text-stone-400">|</span>
-              <span className="text-stone-600 font-mono">
+              <span className="font-semibold text-white">Polyclinic Trauma Bay Active</span>
+              <span className="text-white/30">•</span>
+              <span className="text-emerald-200 font-mono">
                 {currentTime.toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" })} • {currentTime.toLocaleTimeString("en-IN")} IST
               </span>
             </div>
@@ -293,26 +293,26 @@ function VeterinaryDashboard() {
           <div className="flex items-center gap-3">
             <a
               href="/"
-              className="px-3 py-1.5 rounded-lg border border-stone-200 bg-white hover:bg-stone-50 text-stone-700 text-xs font-semibold flex items-center gap-1.5 transition-all shadow-xs"
+              className="px-3 py-1.5 rounded-lg border border-white/15 bg-white/10 hover:bg-white/20 text-white text-xs font-semibold flex items-center gap-1.5 transition-all shadow-xs"
             >
               <ArrowLeft size={13} /> Return to Portal
             </a>
 
             <button
               onClick={() => setShowIntakeModal(true)}
-              className="px-3.5 py-1.5 rounded-lg bg-[#164430] hover:bg-emerald-900 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm transition-all"
+              className="px-3.5 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-500 text-[#08291F] text-xs font-black flex items-center gap-1.5 shadow-sm transition-all"
             >
               <Plus size={14} /> New Clinical Intake
             </button>
 
             {/* Doctor Pill */}
-            <div className="flex items-center gap-2 pl-2 border-l border-stone-200">
-              <div className="w-8 h-8 rounded-full bg-[#164430] text-emerald-100 flex items-center justify-center font-bold text-xs border border-emerald-950">
+            <div className="flex items-center gap-2 pl-2 border-l border-white/15">
+              <div className="w-7 h-7 rounded-full bg-amber-400 text-[#08291F] flex items-center justify-center font-black text-xs">
                 DS
               </div>
               <div className="hidden lg:block text-left text-xs leading-tight">
-                <b className="block text-stone-900">Dr. Suniti Sen</b>
-                <span className="text-[10px] text-emerald-700 font-medium">Senior Veterinary Surgeon</span>
+                <b className="block text-white">Dr. Suniti Sen</b>
+                <span className="text-[10px] text-emerald-300 font-medium">Senior Veterinary Surgeon</span>
               </div>
             </div>
           </div>
@@ -324,9 +324,9 @@ function VeterinaryDashboard() {
       <div className="max-w-[1440px] w-full mx-auto px-6 py-6 flex-1 grid grid-cols-1 lg:grid-cols-[250px_minmax(0,1fr)] gap-6 items-start">
         
         {/* SIDEBAR NAVIGATION */}
-        <aside className="bg-white border border-stone-200 rounded-xl p-3 shadow-xs sticky top-20 flex flex-col justify-between">
+        <aside className="bg-white border border-[#E2E8E4] rounded-2xl p-3.5 shadow-[0_2px_12px_rgba(0,0,0,0.04)] sticky top-20 flex flex-col justify-between">
           <div className="space-y-1">
-            <div className="px-3 py-2 text-[10px] font-bold text-stone-400 uppercase tracking-wider">
+            <div className="px-3 py-2 text-[10.5px] font-black text-[#14452F] uppercase tracking-wider">
               Clinical Workspace
             </div>
 
@@ -346,8 +346,8 @@ function VeterinaryDashboard() {
                   onClick={() => setActiveNav(nav.id)}
                   className={`w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-xs font-semibold transition-all ${
                     isActive
-                      ? "bg-[#164430] text-white shadow-xs"
-                      : "text-stone-600 hover:bg-stone-50 hover:text-stone-900"
+                      ? "bg-[#08291F] text-white shadow-sm font-bold"
+                      : "text-[#555C56] hover:bg-[#FAF9F5] hover:text-[#08291F] font-semibold"
                   }`}
                 >
                   <div className="flex items-center gap-2.5">
@@ -365,7 +365,7 @@ function VeterinaryDashboard() {
           </div>
 
           {/* Quick Doctor Desk Box */}
-          <div className="mt-6 pt-4 border-t border-stone-200">
+          <div className="mt-6 pt-4 border-t border-[#E2E8E4]">
             <div className="bg-emerald-50/70 border border-emerald-200 rounded-xl p-3 text-left">
               <div className="flex items-center gap-2 text-emerald-950 font-bold text-xs mb-1">
                 <ShieldPlus size={15} className="text-emerald-700" /> Duty Roster
@@ -397,7 +397,7 @@ function VeterinaryDashboard() {
             <div className="space-y-6 animate-in fade-in duration-200">
               
               {/* TOP HEADER SUMMARY BAR */}
-              <div className="flex flex-wrap items-center justify-between gap-4 bg-white border border-stone-200 rounded-xl p-5 shadow-xs">
+              <div className="flex flex-wrap items-center justify-between gap-4 bg-white border border-[#E2E8E4] rounded-xl p-5 shadow-xs">
                 <div>
                   <div className="flex items-center gap-2">
                     <h2 className="text-lg font-bold text-stone-900">Veterinary Clinical Command & Triage</h2>
@@ -419,7 +419,7 @@ function VeterinaryDashboard() {
                   </button>
                   <button
                     onClick={() => setShowIntakeModal(true)}
-                    className="px-3.5 py-1.5 bg-[#164430] hover:bg-emerald-900 text-white rounded-lg text-xs font-bold flex items-center gap-1.5 shadow-xs"
+                    className="px-3.5 py-1.5 bg-[#14452F] hover:bg-[#08291F] text-white font-bold rounded-lg text-xs font-bold flex items-center gap-1.5 shadow-xs"
                   >
                     <Plus size={14} /> New Clinical Intake
                   </button>
@@ -429,7 +429,7 @@ function VeterinaryDashboard() {
               {/* STATS OVERVIEW */}
               <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
                 {INITIAL_STATS.map((s) => (
-                  <div key={s.label} className="bg-white border border-stone-200 rounded-xl p-4 shadow-xs">
+                  <div key={s.label} className="bg-white border border-[#E2E8E4] rounded-xl p-4 shadow-xs">
                     <div className="flex items-center justify-between mb-2">
                       <span className="text-xs text-stone-500 font-medium">{s.label}</span>
                       <span className={`text-[10px] font-bold px-2 py-0.5 rounded ${s.tagStyle}`}>
@@ -456,7 +456,7 @@ function VeterinaryDashboard() {
 
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
                   {criticalList.map((crit) => (
-                    <div key={crit.id} className="bg-white border border-stone-200 rounded-xl p-4 shadow-xs flex flex-col justify-between space-y-3">
+                    <div key={crit.id} className="bg-white border border-[#E2E8E4] rounded-xl p-4 shadow-xs flex flex-col justify-between space-y-3">
                       <div>
                         <div className="flex items-center justify-between mb-2">
                           <span className="font-mono text-xs font-bold text-stone-900">{crit.id}</span>
@@ -468,7 +468,7 @@ function VeterinaryDashboard() {
                         <p className="text-xs text-stone-600 mt-1 leading-snug">{crit.condition}</p>
                       </div>
 
-                      <div className="space-y-1.5 bg-stone-50 p-2.5 rounded-lg border border-stone-200 text-[11px] text-stone-600 font-medium">
+                      <div className="space-y-1.5 bg-stone-50 p-2.5 rounded-lg border border-[#E2E8E4] text-[11px] text-stone-600 font-medium">
                         <div className="flex items-center gap-1.5">
                           <MapPin size={12} className="text-stone-400 shrink-0" />
                           <span className="truncate">{crit.location}</span>
@@ -495,7 +495,7 @@ function VeterinaryDashboard() {
                         {crit.type === "rx" && (
                           <button
                             onClick={() => setSelectedPrescribeCase(crit)}
-                            className="w-full py-2 bg-[#164430] hover:bg-emerald-900 text-white rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 shadow-xs transition-colors"
+                            className="w-full py-2 bg-[#14452F] hover:bg-[#08291F] text-white font-bold rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 shadow-xs transition-colors"
                           >
                             <Pill size={13} /> Review & Sign Prescription
                           </button>
@@ -518,8 +518,8 @@ function VeterinaryDashboard() {
               <div className="grid grid-cols-1 xl:grid-cols-[1fr_360px] gap-6 items-start">
                 
                 {/* CASES TABLE */}
-                <div className="bg-white border border-stone-200 rounded-xl p-5 shadow-xs space-y-4">
-                  <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-stone-200">
+                <div className="bg-white border border-[#E2E8E4] rounded-xl p-5 shadow-xs space-y-4">
+                  <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[#E2E8E4]">
                     <div>
                       <h3 className="text-sm font-bold text-stone-900">Inpatient Clinical Worklist</h3>
                       <p className="text-[11px] text-stone-500">Live patients admitted or slated for intervention.</p>
@@ -546,7 +546,7 @@ function VeterinaryDashboard() {
                   <div className="overflow-x-auto">
                     <table className="w-full text-left text-xs">
                       <thead>
-                        <tr className="border-b border-stone-200 text-stone-400 font-semibold uppercase tracking-wider text-[10px]">
+                        <tr className="border-b border-[#E2E8E4] text-stone-400 font-semibold uppercase tracking-wider text-[10px]">
                           <th className="py-2.5 px-3">Case ID</th>
                           <th className="py-2.5 px-3">Animal Subject</th>
                           <th className="py-2.5 px-3">Condition</th>
@@ -587,7 +587,7 @@ function VeterinaryDashboard() {
                               <div className="flex items-center justify-end gap-1.5">
                                 <button
                                   onClick={() => setSelectedPrescribeCase(c)}
-                                  className="px-2.5 py-1 bg-[#164430] hover:bg-emerald-900 text-white rounded text-xs font-semibold shadow-xs"
+                                  className="px-2.5 py-1 bg-[#14452F] hover:bg-[#08291F] text-white font-bold rounded text-xs font-semibold shadow-xs"
                                 >
                                   Rx Prescribe
                                 </button>
@@ -601,8 +601,8 @@ function VeterinaryDashboard() {
                 </div>
 
                 {/* SCHEDULE & ROUNDS */}
-                <div className="bg-white border border-stone-200 rounded-xl p-5 shadow-xs space-y-4">
-                  <div className="flex items-center justify-between pb-3 border-b border-stone-200">
+                <div className="bg-white border border-[#E2E8E4] rounded-xl p-5 shadow-xs space-y-4">
+                  <div className="flex items-center justify-between pb-3 border-b border-[#E2E8E4]">
                     <h3 className="text-sm font-bold text-stone-900 flex items-center gap-1.5">
                       <Clock size={16} className="text-[#164430]" /> Today's Clinical Schedule
                     </h3>
@@ -619,8 +619,8 @@ function VeterinaryDashboard() {
                           item.state === "ACTIVE"
                             ? "bg-amber-50/80 border-amber-300 ring-2 ring-amber-400/30"
                             : item.state === "Done"
-                            ? "bg-stone-50 border-stone-200 opacity-75"
-                            : "bg-white border-stone-200"
+                            ? "bg-stone-50 border-[#E2E8E4] opacity-75"
+                            : "bg-white border-[#E2E8E4]"
                         }`}
                       >
                         <div className="flex items-center justify-between">
@@ -647,8 +647,8 @@ function VeterinaryDashboard() {
               </div>
 
               {/* PATIENT REGISTRY SUMMARY */}
-              <div className="bg-white border border-stone-200 rounded-xl p-5 shadow-xs space-y-3">
-                <div className="flex items-center justify-between pb-3 border-b border-stone-200">
+              <div className="bg-white border border-[#E2E8E4] rounded-xl p-5 shadow-xs space-y-3">
+                <div className="flex items-center justify-between pb-3 border-b border-[#E2E8E4]">
                   <div>
                     <h3 className="text-sm font-bold text-stone-900">National Animal Identification Registry (INAPH)</h3>
                     <p className="text-[11px] text-stone-500">Government RFID tagged livestock and community canine health records.</p>
@@ -664,7 +664,7 @@ function VeterinaryDashboard() {
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-xs">
                     <thead>
-                      <tr className="border-b border-stone-200 text-stone-400 font-semibold uppercase tracking-wider text-[10px]">
+                      <tr className="border-b border-[#E2E8E4] text-stone-400 font-semibold uppercase tracking-wider text-[10px]">
                         <th className="py-2 px-3">INAPH Tag</th>
                         <th className="py-2 px-3">Animal Subject</th>
                         <th className="py-2 px-3">Owner / Feeder Node</th>
@@ -702,9 +702,9 @@ function VeterinaryDashboard() {
 
           {/* ===================== VIEW 2: ASSIGNED CASES ===================== */}
           {activeNav === "cases" && (
-            <div className="bg-white border border-stone-200 rounded-xl p-6 shadow-xs animate-in fade-in duration-200 space-y-5">
+            <div className="bg-white border border-[#E2E8E4] rounded-xl p-6 shadow-xs animate-in fade-in duration-200 space-y-5">
               
-              <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-stone-200">
+              <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[#E2E8E4]">
                 <div>
                   <h2 className="text-xl font-bold text-stone-900">Assigned Inpatient & Outpatient Cases</h2>
                   <p className="text-xs text-stone-500">
@@ -715,7 +715,7 @@ function VeterinaryDashboard() {
                 <div className="flex items-center gap-2">
                   <button
                     onClick={() => setShowIntakeModal(true)}
-                    className="px-3.5 py-2 bg-[#164430] hover:bg-emerald-900 text-white rounded-lg text-xs font-bold flex items-center gap-1.5 shadow-xs"
+                    className="px-3.5 py-2 bg-[#14452F] hover:bg-[#08291F] text-white font-bold rounded-lg text-xs font-bold flex items-center gap-1.5 shadow-xs"
                   >
                     <Plus size={14} /> Admit Patient
                   </button>
@@ -731,7 +731,7 @@ function VeterinaryDashboard() {
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder="Search by ID, species, symptoms, or location..."
-                    className="w-full pl-9 pr-3 py-1.5 bg-stone-50 border border-stone-200 rounded-lg text-xs focus:outline-none focus:ring-1 focus:ring-emerald-600"
+                    className="w-full pl-9 pr-3 py-1.5 bg-stone-50 border border-[#E2E8E4] rounded-lg text-xs focus:outline-none focus:ring-1 focus:ring-emerald-600"
                   />
                 </div>
 
@@ -753,10 +753,10 @@ function VeterinaryDashboard() {
               </div>
 
               {/* FULL CASES TABLE */}
-              <div className="overflow-x-auto border border-stone-200 rounded-lg">
+              <div className="overflow-x-auto border border-[#E2E8E4] rounded-lg">
                 <table className="w-full text-left text-xs">
                   <thead>
-                    <tr className="bg-stone-50 border-b border-stone-200 text-stone-400 font-semibold uppercase tracking-wider text-[10px]">
+                    <tr className="bg-stone-50 border-b border-[#E2E8E4] text-stone-400 font-semibold uppercase tracking-wider text-[10px]">
                       <th className="py-3 px-3.5">Case Reference</th>
                       <th className="py-3 px-3.5">Species / Breed</th>
                       <th className="py-3 px-3.5">Origin Location</th>
@@ -800,7 +800,7 @@ function VeterinaryDashboard() {
                           <div className="flex items-center justify-end gap-1.5">
                             <button
                               onClick={() => setSelectedPrescribeCase(c)}
-                              className="px-2.5 py-1 bg-[#164430] hover:bg-emerald-900 text-white rounded text-xs font-semibold shadow-xs"
+                              className="px-2.5 py-1 bg-[#14452F] hover:bg-[#08291F] text-white font-bold rounded text-xs font-semibold shadow-xs"
                             >
                               Rx Prescribe
                             </button>
@@ -823,9 +823,9 @@ function VeterinaryDashboard() {
 
           {/* ===================== VIEW 3: PATIENT REGISTRY (INAPH) ===================== */}
           {activeNav === "registry" && (
-            <div className="bg-white border border-stone-200 rounded-xl p-6 shadow-xs animate-in fade-in duration-200 space-y-5">
+            <div className="bg-white border border-[#E2E8E4] rounded-xl p-6 shadow-xs animate-in fade-in duration-200 space-y-5">
               
-              <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-stone-200">
+              <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[#E2E8E4]">
                 <div>
                   <h2 className="text-xl font-bold text-stone-900">National Livestock & Animal Health Registry (INAPH)</h2>
                   <p className="text-xs text-stone-500">
@@ -843,7 +843,7 @@ function VeterinaryDashboard() {
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {registry.map((r) => (
-                  <div key={r.tag} className="p-4 bg-stone-50 border border-stone-200 rounded-xl space-y-2.5">
+                  <div key={r.tag} className="p-4 bg-stone-50 border border-[#E2E8E4] rounded-xl space-y-2.5">
                     <div className="flex items-center justify-between">
                       <span className="font-mono text-xs font-bold text-emerald-900 bg-emerald-100 px-2 py-0.5 rounded">
                         RFID: {r.tag}
@@ -855,7 +855,7 @@ function VeterinaryDashboard() {
                       {r.species} ({r.breed}) • <span className="font-normal text-xs text-stone-600">{r.owner}</span>
                     </div>
 
-                    <div className="bg-white p-3 rounded-lg border border-stone-200 text-xs space-y-1">
+                    <div className="bg-white p-3 rounded-lg border border-[#E2E8E4] text-xs space-y-1">
                       <div><b>Clinical Diagnosis:</b> {r.dx}</div>
                       <div><b>Attending Officer:</b> {r.by}</div>
                       <div><b>Prophylaxis / Regimen:</b> {r.next}</div>
@@ -866,7 +866,7 @@ function VeterinaryDashboard() {
                       <span className="text-[11px] text-stone-400 font-mono">Synced with Central DAHD Server</span>
                       <button
                         onClick={() => showToast(`Health Card for ${r.tag} generated!`, "success")}
-                        className="px-2.5 py-1 bg-[#164430] hover:bg-emerald-900 text-white rounded text-xs font-semibold shadow-xs"
+                        className="px-2.5 py-1 bg-[#14452F] hover:bg-[#08291F] text-white font-bold rounded text-xs font-semibold shadow-xs"
                       >
                         Print Health Card
                       </button>
@@ -880,9 +880,9 @@ function VeterinaryDashboard() {
 
           {/* ===================== VIEW 4: DIAGNOSTICS & LABS ===================== */}
           {activeNav === "lab" && (
-            <div className="bg-white border border-stone-200 rounded-xl p-6 shadow-xs animate-in fade-in duration-200 space-y-5">
+            <div className="bg-white border border-[#E2E8E4] rounded-xl p-6 shadow-xs animate-in fade-in duration-200 space-y-5">
               
-              <div className="pb-4 border-b border-stone-200">
+              <div className="pb-4 border-b border-[#E2E8E4]">
                 <h2 className="text-xl font-bold text-stone-900">Clinical Pathology & Diagnostic Lab Desk</h2>
                 <p className="text-xs text-stone-500">
                   Real-time hemograms, microbiological swabs, and arterial blood gas panels awaiting veterinary sign-off.
@@ -891,7 +891,7 @@ function VeterinaryDashboard() {
 
               <div className="space-y-4">
                 {LAB_REPORTS.map((lab) => (
-                  <div key={lab.id} className="p-5 bg-stone-50 border border-stone-200 rounded-xl flex flex-wrap lg:flex-nowrap items-center justify-between gap-4">
+                  <div key={lab.id} className="p-5 bg-stone-50 border border-[#E2E8E4] rounded-xl flex flex-wrap lg:flex-nowrap items-center justify-between gap-4">
                     <div className="space-y-1 max-w-lg">
                       <div className="flex items-center gap-2">
                         <span className="font-mono text-xs font-bold text-stone-700 bg-stone-200 px-2 py-0.5 rounded">
@@ -917,7 +917,7 @@ function VeterinaryDashboard() {
                     <div className="flex items-center gap-2">
                       <button
                         onClick={() => setSelectedLabReport(lab)}
-                        className="px-3.5 py-2 bg-[#164430] hover:bg-emerald-900 text-white rounded-lg text-xs font-bold flex items-center gap-1.5 shadow-xs"
+                        className="px-3.5 py-2 bg-[#14452F] hover:bg-[#08291F] text-white font-bold rounded-lg text-xs font-bold flex items-center gap-1.5 shadow-xs"
                       >
                         <Eye size={13} /> View Full Panel
                       </button>
@@ -937,9 +937,9 @@ function VeterinaryDashboard() {
 
           {/* ===================== VIEW 5: PHARMACY & INVENTORY ===================== */}
           {activeNav === "pharmacy" && (
-            <div className="bg-white border border-stone-200 rounded-xl p-6 shadow-xs animate-in fade-in duration-200 space-y-5">
+            <div className="bg-white border border-[#E2E8E4] rounded-xl p-6 shadow-xs animate-in fade-in duration-200 space-y-5">
               
-              <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-stone-200">
+              <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[#E2E8E4]">
                 <div>
                   <h2 className="text-xl font-bold text-stone-900">Hospital Pharmacy & Emergency Fluids Reserve</h2>
                   <p className="text-xs text-stone-500">
@@ -949,16 +949,16 @@ function VeterinaryDashboard() {
 
                 <button
                   onClick={() => showToast("Pharmacy requisition order submitted to Central Medical Store!", "success")}
-                  className="px-3.5 py-2 bg-[#164430] hover:bg-emerald-900 text-white rounded-lg text-xs font-bold shadow-xs"
+                  className="px-3.5 py-2 bg-[#14452F] hover:bg-[#08291F] text-white font-bold rounded-lg text-xs font-bold shadow-xs"
                 >
                   Generate Reorder Requisition
                 </button>
               </div>
 
-              <div className="overflow-x-auto border border-stone-200 rounded-lg">
+              <div className="overflow-x-auto border border-[#E2E8E4] rounded-lg">
                 <table className="w-full text-left text-xs">
                   <thead>
-                    <tr className="bg-stone-50 border-b border-stone-200 text-stone-400 font-semibold uppercase tracking-wider text-[10px]">
+                    <tr className="bg-stone-50 border-b border-[#E2E8E4] text-stone-400 font-semibold uppercase tracking-wider text-[10px]">
                       <th className="py-3 px-3.5">Pharmaceutical Item</th>
                       <th className="py-3 px-3.5">Therapeutic Category</th>
                       <th className="py-3 px-3.5">Current Stock</th>
@@ -997,9 +997,9 @@ function VeterinaryDashboard() {
 
           {/* ===================== VIEW 6: FIELD TELE-TRIAGE ===================== */}
           {activeNav === "teletriage" && (
-            <div className="bg-white border border-stone-200 rounded-xl p-6 shadow-xs animate-in fade-in duration-200 space-y-5">
+            <div className="bg-white border border-[#E2E8E4] rounded-xl p-6 shadow-xs animate-in fade-in duration-200 space-y-5">
               
-              <div className="pb-4 border-b border-stone-200">
+              <div className="pb-4 border-b border-[#E2E8E4]">
                 <h2 className="text-xl font-bold text-stone-900">Field Tele-Triage & Ambulance Telemetry</h2>
                 <p className="text-xs text-stone-500">
                   Live connection with mobile ambulances in transit. Review preliminary on-spot photo telemetry and instruct paravets.
@@ -1008,7 +1008,7 @@ function VeterinaryDashboard() {
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                 {/* Ambulance Unit 04 Spotlight */}
-                <div className="p-5 bg-stone-50 border border-stone-200 rounded-xl space-y-3">
+                <div className="p-5 bg-stone-50 border border-[#E2E8E4] rounded-xl space-y-3">
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-bold text-red-700 bg-red-100 px-2 py-0.5 rounded animate-pulse">
                       ● Active Code Red Transit
@@ -1023,7 +1023,7 @@ function VeterinaryDashboard() {
                     Subject: Canine Hind Paw Trauma (#PS-2026-01482). Driver: T. Ghosh. Paravet: Arjun Mukherjee.
                   </p>
 
-                  <div className="bg-white p-3 rounded-lg border border-stone-200 text-xs space-y-1">
+                  <div className="bg-white p-3 rounded-lg border border-[#E2E8E4] text-xs space-y-1">
                     <div><b>Live GPS:</b> 22.6028° N, 88.3719° E (Shyambazar ➔ Salt Lake)</div>
                     <div><b>ETA to Polyclinic Bay:</b> <span className="font-bold text-red-600">7 Minutes</span></div>
                     <div><b>Pre-Op Prep:</b> Minor OT 2 reserved; IV crystalloids hung.</div>
@@ -1046,7 +1046,7 @@ function VeterinaryDashboard() {
                 </div>
 
                 {/* Hydraulic Unit 01 Spotlight */}
-                <div className="p-5 bg-stone-50 border border-stone-200 rounded-xl space-y-3">
+                <div className="p-5 bg-stone-50 border border-[#E2E8E4] rounded-xl space-y-3">
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-bold text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded">
                       ● Bovine Heavy Lift Van 01
@@ -1061,7 +1061,7 @@ function VeterinaryDashboard() {
                     Operator: Subhashish Roy. Equipped for downer cattle, highway highway trauma, and equine sling transit.
                   </p>
 
-                  <div className="bg-white p-3 rounded-lg border border-stone-200 text-xs space-y-1">
+                  <div className="bg-white p-3 rounded-lg border border-[#E2E8E4] text-xs space-y-1">
                     <div><b>Stationed At:</b> Rajarhat Central Gaushala Depot</div>
                     <div><b>Equipment Check:</b> Hydraulic hoist certified; bovine sling sanitized.</div>
                     <div><b>Ready for Dispatch:</b> Average suburban highway reach 25 mins.</div>
@@ -1070,7 +1070,7 @@ function VeterinaryDashboard() {
                   <div className="pt-1 flex items-center justify-between">
                     <button
                       onClick={() => showToast("Hydraulic Van 01 alerted for highway standby.", "success")}
-                      className="px-3 py-1.5 bg-[#164430] hover:bg-emerald-900 text-white rounded-lg text-xs font-bold"
+                      className="px-3 py-1.5 bg-[#14452F] hover:bg-[#08291F] text-white font-bold rounded-lg text-xs font-bold"
                     >
                       Dispatch on Standby
                     </button>
@@ -1192,7 +1192,7 @@ function VeterinaryDashboard() {
                 </div>
               </div>
 
-              <div className="pt-3 border-t border-stone-200 flex justify-end gap-2">
+              <div className="pt-3 border-t border-[#E2E8E4] flex justify-end gap-2">
                 <button
                   type="button"
                   onClick={() => setShowIntakeModal(false)}
@@ -1202,7 +1202,7 @@ function VeterinaryDashboard() {
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 bg-[#164430] hover:bg-emerald-900 text-white rounded-lg font-bold shadow-xs"
+                  className="px-5 py-2 bg-[#14452F] hover:bg-[#08291F] text-white font-bold rounded-lg font-bold shadow-xs"
                 >
                   Confirm Admission
                 </button>
@@ -1236,7 +1236,7 @@ function VeterinaryDashboard() {
             </div>
 
             <form onSubmit={handleSavePrescription} className="p-6 space-y-4 text-xs">
-              <div className="bg-stone-50 p-3 rounded-lg border border-stone-200 space-y-1">
+              <div className="bg-stone-50 p-3 rounded-lg border border-[#E2E8E4] space-y-1">
                 <div><b>Patient:</b> {selectedPrescribeCase.species} ({selectedPrescribeCase.breed})</div>
                 <div><b>Condition:</b> {selectedPrescribeCase.cond}</div>
               </div>
@@ -1283,7 +1283,7 @@ function VeterinaryDashboard() {
                 Authorized by: <b>Dr. Suniti Sen</b> (VCI Reg #WB-VET-8491)
               </div>
 
-              <div className="pt-3 border-t border-stone-200 flex justify-end gap-2">
+              <div className="pt-3 border-t border-[#E2E8E4] flex justify-end gap-2">
                 <button
                   type="button"
                   onClick={() => setSelectedPrescribeCase(null)}
@@ -1293,7 +1293,7 @@ function VeterinaryDashboard() {
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 bg-[#164430] hover:bg-emerald-900 text-white rounded-lg font-bold shadow-xs"
+                  className="px-5 py-2 bg-[#14452F] hover:bg-[#08291F] text-white font-bold rounded-lg font-bold shadow-xs"
                 >
                   Sign & Save Prescription
                 </button>
@@ -1333,7 +1333,7 @@ function VeterinaryDashboard() {
               </div>
 
               <div className="space-y-2">
-                <label className="flex items-center gap-2 p-2 rounded bg-stone-50 border border-stone-200 cursor-pointer">
+                <label className="flex items-center gap-2 p-2 rounded bg-stone-50 border border-[#E2E8E4] cursor-pointer">
                   <input
                     type="checkbox"
                     checked={otFastChecked}
@@ -1343,7 +1343,7 @@ function VeterinaryDashboard() {
                   <span>1. Pre-Op Fasting & Aspiration Risk Verified</span>
                 </label>
 
-                <label className="flex items-center gap-2 p-2 rounded bg-stone-50 border border-stone-200 cursor-pointer">
+                <label className="flex items-center gap-2 p-2 rounded bg-stone-50 border border-[#E2E8E4] cursor-pointer">
                   <input
                     type="checkbox"
                     checked={otIvChecked}
@@ -1353,7 +1353,7 @@ function VeterinaryDashboard() {
                   <span>2. Cephalic IV Catheter Placed & Ringers Lactate Infusion Running</span>
                 </label>
 
-                <label className="flex items-center gap-2 p-2 rounded bg-stone-50 border border-stone-200 cursor-pointer">
+                <label className="flex items-center gap-2 p-2 rounded bg-stone-50 border border-[#E2E8E4] cursor-pointer">
                   <input
                     type="checkbox"
                     checked={otConsentChecked}
@@ -1363,7 +1363,7 @@ function VeterinaryDashboard() {
                   <span>3. Statutory Emergency Surgical Authorization Under PCA Act</span>
                 </label>
 
-                <label className="flex items-center gap-2 p-2 rounded bg-stone-50 border border-stone-200 cursor-pointer">
+                <label className="flex items-center gap-2 p-2 rounded bg-stone-50 border border-[#E2E8E4] cursor-pointer">
                   <input
                     type="checkbox"
                     checked={otAnesthesiaChecked}
@@ -1374,7 +1374,7 @@ function VeterinaryDashboard() {
                 </label>
               </div>
 
-              <div className="pt-3 border-t border-stone-200 flex justify-end gap-2">
+              <div className="pt-3 border-t border-[#E2E8E4] flex justify-end gap-2">
                 <button
                   type="button"
                   onClick={() => setSelectedOTCase(null)}
@@ -1419,13 +1419,13 @@ function VeterinaryDashboard() {
             </div>
 
             <div className="p-6 space-y-4 text-xs">
-              <div className="bg-stone-50 p-3 rounded-lg border border-stone-200 space-y-1">
+              <div className="bg-stone-50 p-3 rounded-lg border border-[#E2E8E4] space-y-1">
                 <div><b>Lab ID:</b> {selectedLabReport.id} • <b>Case:</b> {selectedLabReport.caseId}</div>
                 <div><b>Animal:</b> {selectedLabReport.animal}</div>
                 <div><b>Status:</b> {selectedLabReport.status}</div>
               </div>
 
-              <div className="border border-stone-200 rounded-lg overflow-hidden">
+              <div className="border border-[#E2E8E4] rounded-lg overflow-hidden">
                 <table className="w-full text-left">
                   <thead className="bg-stone-100 text-stone-600 text-[10px] uppercase font-bold">
                     <tr>
@@ -1447,7 +1447,7 @@ function VeterinaryDashboard() {
                 <b>Clinical Pathologist Note:</b> Severe metabolic acidosis with compensatory hyperventilation. Immediate sodium bicarbonate infusion indicated.
               </div>
 
-              <div className="pt-3 border-t border-stone-200 flex justify-end gap-2">
+              <div className="pt-3 border-t border-[#E2E8E4] flex justify-end gap-2">
                 <button
                   type="button"
                   onClick={() => setSelectedLabReport(null)}
@@ -1461,7 +1461,7 @@ function VeterinaryDashboard() {
                     showToast("Lab report signed and attached to clinical record!", "success");
                     setSelectedLabReport(null);
                   }}
-                  className="px-5 py-2 bg-[#164430] hover:bg-emerald-900 text-white rounded-lg font-bold shadow-xs"
+                  className="px-5 py-2 bg-[#14452F] hover:bg-[#08291F] text-white font-bold rounded-lg font-bold shadow-xs"
                 >
                   Sign & File Report
                 </button>

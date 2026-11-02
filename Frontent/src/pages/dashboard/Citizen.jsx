@@ -422,45 +422,45 @@ function DesktopDashboard() {
   }, [facilityFilter]);
 
   return (
-    <div className="min-h-screen bg-[#F4F6F8] text-[#1E293B] font-sans antialiased flex flex-col selection:bg-emerald-500/20">
+    <div className="min-h-screen bg-[#FAF9F5] text-[#1B1C19] font-sans antialiased flex flex-col selection:bg-emerald-500/20">
       
       {/* 1. NATIONAL SOVEREIGN TRICOLOR RIBBON */}
       <div className="h-1.5 w-full bg-gradient-to-r from-[#FF9933] via-white to-[#138808] sticky top-0 z-[60]" />
 
       {/* 2. OFFICIAL GOVERNMENT MASTHEAD */}
-      <header className="bg-white border-b border-stone-200 sticky top-1.5 z-50 shadow-xs">
+      <header className="bg-[#08291F] text-[#E8EFEA] border-b border-[#14452F]/70 sticky top-1.5 z-50 shadow-sm">
         <div className="max-w-[1440px] mx-auto px-6 py-2.5 flex items-center justify-between gap-4">
           
           {/* Left: Emblem & Title */}
           <div className="flex items-center gap-3.5">
-            <div className="w-10 h-10 rounded-xl bg-emerald-900 text-white flex items-center justify-center font-bold text-lg shadow-sm border border-emerald-950">
+            <div className="w-9 h-9 rounded-xl bg-[#14452F] text-amber-300 border border-white/10 flex items-center justify-center font-bold text-lg shadow-xs">
               🐾
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <span className="text-[10px] font-bold tracking-widest text-emerald-800 uppercase bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
+                <span className="text-[10px] font-bold tracking-widest text-amber-300 uppercase bg-[#14452F] px-2 py-0.5 rounded border border-white/10 font-bold">
                   Government of West Bengal • ARDD
                 </span>
-                <span className="text-[10px] text-stone-500 font-medium">
+                <span className="text-[10px] text-emerald-200/80 font-medium">
                   सत्यमेव जयते
                 </span>
               </div>
-              <h1 className="text-base font-bold text-stone-900 leading-tight">
-                PashuSahay <span className="text-emerald-700 font-semibold text-xs tracking-normal">• Citizen Response & Rescue Portal</span>
+              <h1 className="text-base font-bold text-white leading-tight">
+                PashuSahay <span className="text-emerald-300/80 font-normal text-xs tracking-normal">• Citizen Response & Rescue Portal</span>
               </h1>
             </div>
           </div>
 
           {/* Center: Live Telemetry Status & Clock */}
-          <div className="hidden xl:flex items-center gap-4 bg-stone-50 border border-stone-200 rounded-lg px-3.5 py-1.5 text-xs">
+          <div className="hidden xl:flex items-center gap-4 bg-[#14452F]/60 border border-white/10 rounded-full px-3.5 py-1 text-xs">
             <div className="flex items-center gap-2">
               <span className="relative flex h-2 w-2">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-600" />
               </span>
-              <span className="font-semibold text-stone-700">KMC Telemetry Grid Active</span>
-              <span className="text-stone-400">|</span>
-              <span className="text-stone-600 font-mono">
+              <span className="font-semibold text-white">KMC Telemetry Grid Active</span>
+              <span className="text-white/30">•</span>
+              <span className="text-emerald-200 font-mono">
                 {currentTime.toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" })} • {currentTime.toLocaleTimeString("en-IN")} IST
               </span>
             </div>
@@ -470,34 +470,34 @@ function DesktopDashboard() {
           <div className="flex items-center gap-3">
             <a
               href="/"
-              className="px-3 py-1.5 rounded-lg border border-stone-200 bg-white hover:bg-stone-50 text-stone-700 text-xs font-semibold flex items-center gap-1.5 transition-all shadow-xs"
+              className="px-3 py-1.5 rounded-lg border border-white/15 bg-white/10 hover:bg-white/20 text-white text-xs font-semibold flex items-center gap-1.5 transition-all shadow-xs"
             >
               <ArrowLeft size={13} /> Return to Portal
             </a>
 
             <button
               onClick={() => handleDial("1962", "National Animal Emergency Helpline (DAHD)")}
-              className="px-3.5 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm transition-all"
+              className="px-3.5 py-1.5 rounded-lg bg-[#DC2626] hover:bg-[#B91C1C] text-white text-xs font-black flex items-center gap-1.5 shadow-sm transition-all"
             >
               <Phone size={13} className="animate-pulse" />
               <span>SOS 1962</span>
             </button>
 
             {/* Language indicator */}
-            <div className="hidden md:flex items-center text-xs font-medium text-stone-600 bg-stone-100 rounded-lg p-0.5 border border-stone-200">
-              <span className="px-2 py-0.5 bg-white text-stone-900 rounded font-bold shadow-xs">EN</span>
+            <div className="hidden md:flex items-center text-xs font-medium text-white/80 bg-[#14452F]/70 rounded-lg p-0.5 border border-white/10">
+              <span className="px-2 py-0.5 bg-amber-400 text-slate-900 rounded font-bold shadow-xs">EN</span>
               <span className="px-2 py-0.5 hover:text-stone-900 cursor-pointer">বাংলা</span>
               <span className="px-2 py-0.5 hover:text-stone-900 cursor-pointer">हिन्दी</span>
             </div>
 
             {/* User Pill */}
-            <div className="flex items-center gap-2 pl-2 border-l border-stone-200">
-              <div className="w-8 h-8 rounded-full bg-emerald-800 text-emerald-100 flex items-center justify-center font-bold text-xs border border-emerald-900">
+            <div className="flex items-center gap-2 pl-2 border-l border-white/15">
+              <div className="w-7 h-7 rounded-full bg-amber-400 text-[#08291F] flex items-center justify-center font-black text-xs">
                 RM
               </div>
               <div className="hidden lg:block text-left text-xs leading-tight">
-                <b className="block text-stone-900">Rahul Mukherjee</b>
-                <span className="text-[10px] text-emerald-700 font-medium">Citizen Responder #WB-7721</span>
+                <b className="block text-white">Rahul Mukherjee</b>
+                <span className="text-[10px] text-emerald-300 font-medium">Citizen Responder #WB-7721</span>
               </div>
             </div>
           </div>
@@ -509,9 +509,9 @@ function DesktopDashboard() {
       <div className="max-w-[1440px] w-full mx-auto px-6 py-6 flex-1 grid grid-cols-1 lg:grid-cols-[250px_minmax(0,1fr)] gap-6 items-start">
         
         {/* SIDEBAR NAVIGATION */}
-        <aside className="bg-white border border-stone-200 rounded-xl p-3 shadow-xs sticky top-20 flex flex-col justify-between">
+        <aside className="bg-white border border-[#E2E8E4] rounded-2xl p-3.5 shadow-[0_2px_12px_rgba(0,0,0,0.04)] sticky top-20 flex flex-col justify-between">
           <div className="space-y-1">
-            <div className="px-3 py-2 text-[10px] font-bold text-stone-400 uppercase tracking-wider">
+            <div className="px-3 py-2 text-[10.5px] font-black text-[#14452F] uppercase tracking-wider">
               Citizen Gateway
             </div>
 
@@ -535,8 +535,8 @@ function DesktopDashboard() {
                   }}
                   className={`w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-xs font-semibold transition-all ${
                     isActive
-                      ? "bg-emerald-800 text-white shadow-xs"
-                      : "text-stone-600 hover:bg-stone-50 hover:text-stone-900"
+                      ? "bg-[#08291F] text-white shadow-sm font-bold"
+                      : "text-[#555C56] hover:bg-[#FAF9F5] hover:text-[#08291F] font-semibold"
                   }`}
                 >
                   <div className="flex items-center gap-2.5">
@@ -554,7 +554,7 @@ function DesktopDashboard() {
           </div>
 
           {/* Quick SOS Box */}
-          <div className="mt-6 pt-4 border-t border-stone-200">
+          <div className="mt-6 pt-4 border-t border-[#E2E8E4]">
             <div className="bg-red-50 border border-red-200 rounded-xl p-3 text-left">
               <div className="flex items-center gap-2 text-red-800 font-bold text-xs mb-1">
                 <AlertCircle size={15} /> National SOS 1962
@@ -636,7 +636,7 @@ function DesktopDashboard() {
                 ].map((s) => {
                   const Icon = s.icon;
                   return (
-                    <div key={s.label} className="bg-white border border-stone-200 rounded-xl p-4 shadow-xs">
+                    <div key={s.label} className="bg-white border border-[#E2E8E4] rounded-xl p-4 shadow-xs">
                       <div className="flex items-center justify-between mb-2">
                         <span className="text-xs text-stone-500 font-medium">{s.label}</span>
                         <div className={`w-8 h-8 rounded-lg flex items-center justify-center ${s.col}`}>
@@ -651,8 +651,8 @@ function DesktopDashboard() {
               </div>
 
               {/* TELEMETRY SPOTLIGHT: LATEST CASE */}
-              <div className="bg-white border border-stone-200 rounded-xl p-5 shadow-xs">
-                <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-stone-200">
+              <div className="bg-white border border-[#E2E8E4] rounded-xl p-5 shadow-xs">
+                <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#E2E8E4]">
                   <div>
                     <div className="flex items-center gap-2">
                       <span className="px-2 py-0.5 bg-amber-100 text-amber-800 rounded font-mono font-bold text-xs">
@@ -672,13 +672,13 @@ function DesktopDashboard() {
                   <div className="flex items-center gap-2">
                     <button
                       onClick={() => setSelectedCaseModal(cases[0])}
-                      className="px-3 py-1.5 bg-emerald-800 hover:bg-emerald-900 text-white rounded-lg text-xs font-bold transition-all shadow-xs flex items-center gap-1.5"
+                      className="px-3 py-1.5 bg-[#14452F] hover:bg-[#08291F] text-white font-bold rounded-lg text-xs font-bold transition-all shadow-xs flex items-center gap-1.5"
                     >
                       <Eye size={13} /> View Full Telemetry
                     </button>
                     <button
                       onClick={() => handleDial("+91 98301 22910", "Responder Arjun Mukherjee (Unit 04)")}
-                      className="px-3 py-1.5 border border-stone-200 hover:bg-stone-50 text-stone-700 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5"
+                      className="px-3 py-1.5 border border-[#E2E8E4] hover:bg-stone-50 text-stone-700 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5"
                     >
                       <Phone size={13} /> Call Responder
                     </button>
@@ -706,7 +706,7 @@ function DesktopDashboard() {
                             ? "bg-amber-50/80 border-amber-300 ring-2 ring-amber-400/30"
                             : step.done
                             ? "bg-emerald-50/60 border-emerald-200"
-                            : "bg-stone-50 border-stone-200 opacity-60"
+                            : "bg-stone-50 border-[#E2E8E4] opacity-60"
                         }`}
                       >
                         <div className="flex items-center justify-between mb-1.5">
@@ -733,7 +733,7 @@ function DesktopDashboard() {
                 </div>
 
                 {/* VERIFIED TELEMETRY CAPTURE & DISPATCH INFO */}
-                <div className="bg-stone-50 border border-stone-200 rounded-xl p-4 flex flex-wrap md:flex-nowrap gap-4 items-center">
+                <div className="bg-stone-50 border border-[#E2E8E4] rounded-xl p-4 flex flex-wrap md:flex-nowrap gap-4 items-center">
                   <div className="w-24 h-20 rounded-lg overflow-hidden shrink-0 border border-stone-300 bg-stone-900 relative">
                     <img
                       src={cases[0].photo}
@@ -764,8 +764,8 @@ function DesktopDashboard() {
               </div>
 
               {/* ACTIVE CASES TABLE SUMMARY */}
-              <div className="bg-white border border-stone-200 rounded-xl p-5 shadow-xs">
-                <div className="flex items-center justify-between pb-3 border-b border-stone-200">
+              <div className="bg-white border border-[#E2E8E4] rounded-xl p-5 shadow-xs">
+                <div className="flex items-center justify-between pb-3 border-b border-[#E2E8E4]">
                   <div className="flex items-center gap-2">
                     <h3 className="text-sm font-bold text-stone-900">Registered Citizen Cases</h3>
                     <span className="px-2 py-0.5 bg-stone-100 text-stone-700 rounded-full font-bold text-xs">
@@ -783,7 +783,7 @@ function DesktopDashboard() {
                 <div className="overflow-x-auto pt-2">
                   <table className="w-full text-left text-xs">
                     <thead>
-                      <tr className="border-b border-stone-200 text-stone-400 font-semibold uppercase tracking-wider text-[10px]">
+                      <tr className="border-b border-[#E2E8E4] text-stone-400 font-semibold uppercase tracking-wider text-[10px]">
                         <th className="py-2.5 px-3">Case ID</th>
                         <th className="py-2.5 px-3">Animal Subject</th>
                         <th className="py-2.5 px-3">Incident Location</th>
@@ -849,8 +849,8 @@ function DesktopDashboard() {
               {/* QUICK DIRECTORY OF NEARBY HOSPITALS & RESCUE SQUADS */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                 {/* Facilities Card */}
-                <div className="bg-white border border-stone-200 rounded-xl p-5 shadow-xs">
-                  <div className="flex items-center justify-between pb-3 border-b border-stone-200 mb-3">
+                <div className="bg-white border border-[#E2E8E4] rounded-xl p-5 shadow-xs">
+                  <div className="flex items-center justify-between pb-3 border-b border-[#E2E8E4] mb-3">
                     <h3 className="text-sm font-bold text-stone-900 flex items-center gap-2">
                       <Building2 size={16} className="text-emerald-700" />
                       Nearest Polyclinics (24x7)
@@ -865,7 +865,7 @@ function DesktopDashboard() {
 
                   <div className="space-y-3">
                     {FACILITIES_DATA.slice(0, 2).map((f) => (
-                      <div key={f.id} className="p-3 bg-stone-50 border border-stone-200 rounded-lg text-xs space-y-1">
+                      <div key={f.id} className="p-3 bg-stone-50 border border-[#E2E8E4] rounded-lg text-xs space-y-1">
                         <div className="flex items-center justify-between font-bold text-stone-900">
                           <span>{f.name}</span>
                           <span className="px-1.5 py-0.2 bg-emerald-100 text-emerald-800 rounded text-[10px]">
@@ -888,8 +888,8 @@ function DesktopDashboard() {
                 </div>
 
                 {/* Rescue Squads Card */}
-                <div className="bg-white border border-stone-200 rounded-xl p-5 shadow-xs">
-                  <div className="flex items-center justify-between pb-3 border-b border-stone-200 mb-3">
+                <div className="bg-white border border-[#E2E8E4] rounded-xl p-5 shadow-xs">
+                  <div className="flex items-center justify-between pb-3 border-b border-[#E2E8E4] mb-3">
                     <h3 className="text-sm font-bold text-stone-900 flex items-center gap-2">
                       <ShieldCheck size={16} className="text-emerald-700" />
                       Empaneled Rescue Squads
@@ -904,7 +904,7 @@ function DesktopDashboard() {
 
                   <div className="space-y-3">
                     {RESCUE_ORGS_DATA.slice(0, 2).map((r) => (
-                      <div key={r.id} className="p-3 bg-stone-50 border border-stone-200 rounded-lg text-xs space-y-1">
+                      <div key={r.id} className="p-3 bg-stone-50 border border-[#E2E8E4] rounded-lg text-xs space-y-1">
                         <div className="flex items-center justify-between font-bold text-stone-900">
                           <span>{r.name}</span>
                           <span className="px-1.5 py-0.2 bg-stone-200 text-stone-700 rounded text-[10px]">
@@ -932,9 +932,9 @@ function DesktopDashboard() {
 
           {/* ===================== VIEW 2: REPORT DISTRESSED ANIMAL (WIZARD) ===================== */}
           {activeNav === "report" && (
-            <div className="bg-white border border-stone-200 rounded-xl p-6 shadow-xs animate-in fade-in duration-200">
+            <div className="bg-white border border-[#E2E8E4] rounded-xl p-6 shadow-xs animate-in fade-in duration-200">
               
-              <div className="pb-4 border-b border-stone-200 mb-6 flex flex-wrap items-center justify-between gap-3">
+              <div className="pb-4 border-b border-[#E2E8E4] mb-6 flex flex-wrap items-center justify-between gap-3">
                 <div>
                   <span className="px-2.5 py-0.5 rounded-full bg-red-100 text-red-800 text-[11px] font-bold uppercase tracking-wider">
                     ● Emergency Incident Intake Form
@@ -979,7 +979,7 @@ function DesktopDashboard() {
                         setSubmittedSuccessCase(null);
                         setActiveNav("cases");
                       }}
-                      className="px-4 py-2 bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-bold rounded-lg shadow-xs"
+                      className="px-4 py-2 bg-[#14452F] hover:bg-[#08291F] text-white font-bold text-xs font-bold rounded-lg shadow-xs"
                     >
                       Track Case Live
                     </button>
@@ -1018,7 +1018,7 @@ function DesktopDashboard() {
                           className={`p-3 rounded-xl border text-xs font-semibold text-center transition-all ${
                             formSpecies === sp.val
                               ? "bg-emerald-50 border-emerald-600 text-emerald-900 shadow-xs ring-1 ring-emerald-600 font-bold"
-                              : "bg-white border-stone-200 text-stone-700 hover:bg-stone-50"
+                              : "bg-white border-[#E2E8E4] text-stone-700 hover:bg-stone-50"
                           }`}
                         >
                           <div className="text-base mb-1">{sp.label.split(" ")[0]}</div>
@@ -1047,7 +1047,7 @@ function DesktopDashboard() {
                           className={`p-3 rounded-xl border text-left transition-all ${
                             formSeverity === sev.val
                               ? "bg-red-50 border-red-500 text-red-950 ring-1 ring-red-500 shadow-xs"
-                              : "bg-white border-stone-200 text-stone-700 hover:bg-stone-50"
+                              : "bg-white border-[#E2E8E4] text-stone-700 hover:bg-stone-50"
                           }`}
                         >
                           <div className="text-xs font-bold text-stone-900">{sev.label}</div>
@@ -1058,7 +1058,7 @@ function DesktopDashboard() {
                   </div>
 
                   {/* STEP 3: INCIDENT LOCATION & GPS */}
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 bg-stone-50 p-4 rounded-xl border border-stone-200">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 bg-stone-50 p-4 rounded-2xl border border-[#E2E8E4] shadow-[0_2px_12px_rgba(0,0,0,0.04)]">
                     <div>
                       <div className="flex items-center justify-between mb-1.5">
                         <label className="text-xs font-bold text-stone-700">Exact Incident Location / Address</label>
@@ -1129,7 +1129,7 @@ function DesktopDashboard() {
                       ) : (
                         <div className="space-y-1">
                           <Camera size={24} className="mx-auto text-stone-400" />
-                          <div className="text-xs font-semibold text-stone-700">
+                          <div className="text-xs font-semibold text-white">
                             Upload or drag photo here
                           </div>
                           <div className="text-[11px] text-stone-400">
@@ -1138,7 +1138,7 @@ function DesktopDashboard() {
                           <button
                             type="button"
                             onClick={() => setFormPhotoAdded(true)}
-                            className="mt-2 px-3 py-1 bg-white border border-stone-300 rounded text-xs font-semibold text-stone-700 hover:bg-stone-100"
+                            className="mt-2 px-3 py-1 bg-white border border-stone-300 rounded text-xs font-semibold text-white hover:bg-stone-100"
                           >
                             Attach Sample Field Photo
                           </button>
@@ -1169,7 +1169,7 @@ function DesktopDashboard() {
                     <button
                       type="submit"
                       disabled={isSubmitting}
-                      className="px-6 py-2.5 bg-emerald-800 hover:bg-emerald-900 text-white font-bold text-xs rounded-lg shadow-sm flex items-center gap-2 transition-all disabled:opacity-50"
+                      className="px-6 py-2.5 bg-[#14452F] hover:bg-[#08291F] text-white font-bold font-bold text-xs rounded-lg shadow-sm flex items-center gap-2 transition-all disabled:opacity-50"
                     >
                       {isSubmitting ? (
                         <>
@@ -1193,9 +1193,9 @@ function DesktopDashboard() {
 
           {/* ===================== VIEW 3: MY CASES & TELEMETRY ===================== */}
           {activeNav === "cases" && (
-            <div className="bg-white border border-stone-200 rounded-xl p-6 shadow-xs animate-in fade-in duration-200 space-y-5">
+            <div className="bg-white border border-[#E2E8E4] rounded-xl p-6 shadow-xs animate-in fade-in duration-200 space-y-5">
               
-              <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-stone-200">
+              <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[#E2E8E4]">
                 <div>
                   <h2 className="text-xl font-bold text-stone-900">Registered Cases & Telemetry Log</h2>
                   <p className="text-xs text-stone-500">
@@ -1205,7 +1205,7 @@ function DesktopDashboard() {
 
                 <button
                   onClick={() => setActiveNav("report")}
-                  className="px-3.5 py-2 bg-emerald-800 hover:bg-emerald-900 text-white rounded-lg text-xs font-bold flex items-center gap-1.5 shadow-xs"
+                  className="px-3.5 py-2 bg-[#14452F] hover:bg-[#08291F] text-white font-bold rounded-lg text-xs font-bold flex items-center gap-1.5 shadow-xs"
                 >
                   <AlertTriangle size={14} /> Report New Incident
                 </button>
@@ -1220,7 +1220,7 @@ function DesktopDashboard() {
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder="Search by Case ID, animal or ward..."
-                    className="w-full pl-9 pr-3 py-1.5 bg-stone-50 border border-stone-200 rounded-lg text-xs focus:outline-none focus:ring-1 focus:ring-emerald-600"
+                    className="w-full pl-9 pr-3 py-1.5 bg-stone-50 border border-[#E2E8E4] rounded-lg text-xs focus:outline-none focus:ring-1 focus:ring-emerald-600"
                   />
                 </div>
 
@@ -1247,10 +1247,10 @@ function DesktopDashboard() {
               </div>
 
               {/* CASES TABLE */}
-              <div className="overflow-x-auto border border-stone-200 rounded-lg">
+              <div className="overflow-x-auto border border-[#E2E8E4] rounded-lg">
                 <table className="w-full text-left text-xs">
                   <thead>
-                    <tr className="bg-stone-50 border-b border-stone-200 text-stone-400 font-semibold uppercase tracking-wider text-[10px]">
+                    <tr className="bg-stone-50 border-b border-[#E2E8E4] text-stone-400 font-semibold uppercase tracking-wider text-[10px]">
                       <th className="py-3 px-3.5">Case Reference</th>
                       <th className="py-3 px-3.5">Animal Details</th>
                       <th className="py-3 px-3.5">Location & Landmark</th>
@@ -1308,13 +1308,13 @@ function DesktopDashboard() {
                           <div className="flex items-center justify-end gap-1.5">
                             <button
                               onClick={() => setSelectedCaseModal(c)}
-                              className="px-2.5 py-1 bg-emerald-800 hover:bg-emerald-900 text-white rounded text-xs font-semibold transition-colors shadow-xs"
+                              className="px-2.5 py-1 bg-[#14452F] hover:bg-[#08291F] text-white font-bold rounded text-xs font-semibold transition-colors shadow-xs"
                             >
                               Track
                             </button>
                             <button
                               onClick={() => handleDial(c.phone, c.responder)}
-                              className="p-1 hover:bg-stone-100 text-stone-600 rounded border border-stone-200"
+                              className="p-1 hover:bg-stone-100 text-stone-600 rounded border border-[#E2E8E4]"
                               title={`Call ${c.responder}`}
                             >
                               <Phone size={13} />
@@ -1332,9 +1332,9 @@ function DesktopDashboard() {
 
           {/* ===================== VIEW 4: NEARBY POLYCLINICS ===================== */}
           {activeNav === "facilities" && (
-            <div className="bg-white border border-stone-200 rounded-xl p-6 shadow-xs animate-in fade-in duration-200 space-y-5">
+            <div className="bg-white border border-[#E2E8E4] rounded-xl p-6 shadow-xs animate-in fade-in duration-200 space-y-5">
               
-              <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-stone-200">
+              <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[#E2E8E4]">
                 <div>
                   <h2 className="text-xl font-bold text-stone-900">Government Veterinary Facilities Directory</h2>
                   <p className="text-xs text-stone-500">
@@ -1366,7 +1366,7 @@ function DesktopDashboard() {
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {filteredFacilities.map((f) => (
-                  <div key={f.id} className="p-4 bg-stone-50 border border-stone-200 rounded-xl space-y-3">
+                  <div key={f.id} className="p-4 bg-stone-50 border border-[#E2E8E4] rounded-xl space-y-3">
                     <div className="flex items-start justify-between gap-2">
                       <div>
                         <span className="text-[10px] font-bold text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded">
@@ -1380,7 +1380,7 @@ function DesktopDashboard() {
                       </span>
                     </div>
 
-                    <div className="grid grid-cols-2 gap-2 text-[11px] bg-white p-2.5 rounded-lg border border-stone-200 text-stone-600">
+                    <div className="grid grid-cols-2 gap-2 text-[11px] bg-white p-2.5 rounded-lg border border-[#E2E8E4] text-stone-600">
                       <div><b>On Duty:</b> {f.doctors}</div>
                       <div><b>Ambulance:</b> {f.ambulance}</div>
                       <div><b>Diagnostics:</b> {f.xray}</div>
@@ -1394,7 +1394,7 @@ function DesktopDashboard() {
                       <div className="flex items-center gap-2">
                         <button
                           onClick={() => handleDial(f.phone, f.name)}
-                          className="px-3 py-1.5 bg-emerald-800 hover:bg-emerald-900 text-white rounded-lg text-xs font-bold flex items-center gap-1.5 shadow-xs transition-colors"
+                          className="px-3 py-1.5 bg-[#14452F] hover:bg-[#08291F] text-white font-bold rounded-lg text-xs font-bold flex items-center gap-1.5 shadow-xs transition-colors"
                         >
                           <Phone size={12} /> Call Desk
                         </button>
@@ -1409,9 +1409,9 @@ function DesktopDashboard() {
 
           {/* ===================== VIEW 5: EMPANELED RESCUE SQUADS ===================== */}
           {activeNav === "rescue" && (
-            <div className="bg-white border border-stone-200 rounded-xl p-6 shadow-xs animate-in fade-in duration-200 space-y-5">
+            <div className="bg-white border border-[#E2E8E4] rounded-xl p-6 shadow-xs animate-in fade-in duration-200 space-y-5">
               
-              <div className="pb-4 border-b border-stone-200">
+              <div className="pb-4 border-b border-[#E2E8E4]">
                 <h2 className="text-xl font-bold text-stone-900">Empaneled Rescue Organizations & NGOs</h2>
                 <p className="text-xs text-stone-500">
                   Verified partner animal welfare organizations and municipal rapid response units authorized for emergency road rescues.
@@ -1420,7 +1420,7 @@ function DesktopDashboard() {
 
               <div className="space-y-4">
                 {RESCUE_ORGS_DATA.map((ngo) => (
-                  <div key={ngo.id} className="p-5 bg-stone-50 border border-stone-200 rounded-xl flex flex-wrap lg:flex-nowrap items-center justify-between gap-4">
+                  <div key={ngo.id} className="p-5 bg-stone-50 border border-[#E2E8E4] rounded-xl flex flex-wrap lg:flex-nowrap items-center justify-between gap-4">
                     <div className="space-y-1.5 max-w-xl">
                       <div className="flex items-center gap-2">
                         <span className="font-mono text-[10px] font-bold text-stone-500 bg-stone-200 px-1.5 py-0.5 rounded">
@@ -1462,10 +1462,10 @@ function DesktopDashboard() {
 
           {/* ===================== VIEW 6: ADVISORIES & SOPS ===================== */}
           {activeNav === "advisories" && (
-            <div className="bg-white border border-stone-200 rounded-xl p-6 shadow-xs animate-in fade-in duration-200 space-y-6">
+            <div className="bg-white border border-[#E2E8E4] rounded-xl p-6 shadow-xs animate-in fade-in duration-200 space-y-6">
               
-              <div className="pb-4 border-b border-stone-200">
-                <span className="text-[10px] font-bold tracking-widest text-emerald-800 uppercase bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
+              <div className="pb-4 border-b border-[#E2E8E4]">
+                <span className="text-[10px] font-bold tracking-widest text-amber-300 uppercase bg-[#14452F] px-2 py-0.5 rounded border border-white/10 font-bold">
                   Directorate of Animal Resources & Animal Health
                 </span>
                 <h2 className="text-xl font-bold text-stone-900 mt-1">
@@ -1478,7 +1478,7 @@ function DesktopDashboard() {
 
               <div className="space-y-6">
                 {ADVISORIES_DATA.map((adv) => (
-                  <div key={adv.id} className="p-5 bg-stone-50 border border-stone-200 rounded-xl space-y-3">
+                  <div key={adv.id} className="p-5 bg-stone-50 border border-[#E2E8E4] rounded-xl space-y-3">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <span className={`text-[10px] font-bold px-2 py-0.5 rounded border ${adv.badgeColor}`}>
                         {adv.badge}
@@ -1490,7 +1490,7 @@ function DesktopDashboard() {
                     <div className="text-[11px] text-stone-500 font-medium">{adv.gazette}</div>
                     <p className="text-xs text-stone-700 leading-relaxed">{adv.summary}</p>
 
-                    <div className="bg-white border border-stone-200 rounded-lg p-3 space-y-1.5">
+                    <div className="bg-white border border-[#E2E8E4] rounded-lg p-3 space-y-1.5">
                       <div className="text-xs font-bold text-stone-800">Critical Civic Directives:</div>
                       <ul className="list-disc pl-5 text-xs text-stone-600 space-y-1">
                         {adv.points.map((pt, i) => (
@@ -1519,9 +1519,9 @@ function DesktopDashboard() {
 
           {/* ===================== VIEW 7: HELPLINE DIRECTORY ===================== */}
           {activeNav === "contacts" && (
-            <div className="bg-white border border-stone-200 rounded-xl p-6 shadow-xs animate-in fade-in duration-200 space-y-5">
+            <div className="bg-white border border-[#E2E8E4] rounded-xl p-6 shadow-xs animate-in fade-in duration-200 space-y-5">
               
-              <div className="pb-4 border-b border-stone-200">
+              <div className="pb-4 border-b border-[#E2E8E4]">
                 <h2 className="text-xl font-bold text-stone-900">24x7 Emergency Helplines & Control Rooms</h2>
                 <p className="text-xs text-stone-500">
                   Direct line contacts for municipal rabies squads, state animal husbandry departments, and emergency ambulance dispatchers.
@@ -1537,7 +1537,7 @@ function DesktopDashboard() {
                   { name: "Forest Dept Wildlife Rescue Cell", num: "033-2335-5201", desc: "For monkeys, birds, snakes, and scheduled wildlife emergencies", badge: "Wildlife" },
                   { name: "State ARDD Veterinary Directorate", num: "033-2334-4112", desc: "Writers' Building / Salt Lake Swasthya Bhawan Liaison", badge: "Directorate" }
                 ].map((c) => (
-                  <div key={c.name} className={`p-4 rounded-xl border space-y-2 ${c.hot ? "bg-red-50/70 border-red-200" : "bg-stone-50 border-stone-200"}`}>
+                  <div key={c.name} className={`p-4 rounded-xl border space-y-2 ${c.hot ? "bg-red-50/70 border-red-200" : "bg-stone-50 border-[#E2E8E4]"}`}>
                     <div className="flex items-center justify-between">
                       <span className={`text-[10px] font-bold px-2 py-0.5 rounded ${c.hot ? "bg-red-600 text-white" : "bg-stone-200 text-stone-700"}`}>
                         {c.badge}
@@ -1549,7 +1549,7 @@ function DesktopDashboard() {
                     <button
                       onClick={() => handleDial(c.num, c.name)}
                       className={`w-full py-1.5 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 transition-colors ${
-                        c.hot ? "bg-red-600 hover:bg-red-700 text-white shadow-xs" : "bg-emerald-800 hover:bg-emerald-900 text-white"
+                        c.hot ? "bg-red-600 hover:bg-red-700 text-white shadow-xs" : "bg-[#14452F] hover:bg-[#08291F] text-white font-bold"
                       }`}
                     >
                       <Phone size={13} /> Call {c.num}
@@ -1596,7 +1596,7 @@ function DesktopDashboard() {
             <div className="p-6 overflow-y-auto space-y-5 text-xs">
               
               {/* Animal & Location Overview */}
-              <div className="grid grid-cols-2 gap-3 bg-stone-50 p-3.5 rounded-xl border border-stone-200">
+              <div className="grid grid-cols-2 gap-3 bg-stone-50 p-3.5 rounded-2xl border border-[#E2E8E4] shadow-[0_2px_12px_rgba(0,0,0,0.04)]">
                 <div>
                   <span className="text-stone-400 text-[10px] uppercase font-bold block">Subject</span>
                   <span className="font-bold text-stone-900 text-sm">{selectedCaseModal.animal}</span>
@@ -1665,7 +1665,7 @@ function DesktopDashboard() {
                 </div>
                 <button
                   onClick={() => handleDial(selectedCaseModal.phone, selectedCaseModal.responder)}
-                  className="px-3.5 py-1.5 bg-emerald-800 hover:bg-emerald-900 text-white rounded-lg text-xs font-bold flex items-center gap-1.5 shadow-xs"
+                  className="px-3.5 py-1.5 bg-[#14452F] hover:bg-[#08291F] text-white font-bold rounded-lg text-xs font-bold flex items-center gap-1.5 shadow-xs"
                 >
                   <Phone size={13} /> Call Responder
                 </button>
@@ -1674,7 +1674,7 @@ function DesktopDashboard() {
             </div>
 
             {/* Modal Footer */}
-            <div className="p-4 bg-stone-50 border-t border-stone-200 flex justify-between items-center text-xs">
+            <div className="p-4 bg-stone-50 border-t border-[#E2E8E4] flex justify-between items-center text-xs">
               <span className="text-stone-500">Live Telemetry Synchronized with State ARDD Grid</span>
               <button
                 onClick={() => setSelectedCaseModal(null)}
@@ -1739,6 +1739,7 @@ function DesktopDashboard() {
     </div>
   );
 }
+
 
 // Scoped legacy fallback css if needed
 const CSS_PS = ``;

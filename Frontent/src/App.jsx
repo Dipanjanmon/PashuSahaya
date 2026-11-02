@@ -60,13 +60,13 @@ function AppRoutes() {
       <Route
         path="/"
         element={
-          hash === '#citizen' ? (
+          hash === '#citizen' || hash === '#farmer' ? (
             <Citizen />
-          ) : hash === '#veterinary' ? (
+          ) : hash === '#veterinary' || hash === '#vet' ? (
             <Veterinary />
-          ) : hash === '#engions' ? (
+          ) : hash === '#engions' || hash === '#ngo' || hash === '#ngeo' || hash === '#rescue' ? (
             <Engions />
-          ) : hash === '#government' ? (
+          ) : hash === '#government' || hash === '#admin' ? (
             <Government />
           ) : (
             <Landing />
@@ -80,6 +80,10 @@ function AppRoutes() {
       <Route path="/vet" element={<Veterinary />} />
       <Route path="/engions" element={<Engions />} />
       <Route path="/ngo" element={<Engions />} />
+      <Route path="/ngeo" element={<Engions />} />
+      <Route path="/rescue" element={<Engions />} />
+      <Route path="/ngo-dashboard" element={<Engions />} />
+      <Route path="/ngodashboard" element={<Engions />} />
       <Route path="/government" element={<Government />} />
       <Route path="/admin" element={<Government />} />
 
@@ -89,6 +93,9 @@ function AppRoutes() {
       <Route path="/admin/resources" element={<AdminResources />} />
       <Route path="/ngo/vaccines" element={<VetVaccines />} />
       <Route path="/ngo/labs" element={<VetLabs />} />
+
+      {/* Catch-all fallback so no URL ever shows 'page not found' */}
+      <Route path="*" element={<Landing />} />
     </Routes>
   )
 }
