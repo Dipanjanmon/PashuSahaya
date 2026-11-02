@@ -36,7 +36,7 @@ export default function Login() {
         } else if (username === 'ngo1') {
           localStorage.setItem('role', 'NGO');
           showToast('Rescue Operations credentials verified.', 'success');
-          setTimeout(() => navigate('/engions'), 1200);
+          setTimeout(() => navigate('/ngo'), 1200);
         } else if (username === 'farmer1') {
           localStorage.setItem('role', 'FARMER');
           showToast('Citizen access verified! Welcome to PashuSahay.', 'success');

@@ -91,7 +91,7 @@ export default function LandingMobile() {
       if (!d || typeof d !== "object") return;
       if (d.type === "psl-login") {
         if (d.role === "Citizen") navigate("/citizen");
-        else if (d.role === "Rescue Org") navigate("/engions");
+        else if (d.role === "Rescue Org") navigate("/ngo");
         else if (d.role === "BVSc Vet") navigate("/veterinary");
         else if (d.role === "Gov") navigate("/government");
         else navigate("/citizen");

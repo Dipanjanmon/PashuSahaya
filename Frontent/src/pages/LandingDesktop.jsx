@@ -274,7 +274,7 @@ export default function LandingDesktop() {
     setTimeout(() => {
       if (selectedRole === 'CITIZEN') navigate('/citizen');
       else if (selectedRole === 'VET') navigate('/veterinary');
-      else if (selectedRole === 'NGO') navigate('/engions');
+      else if (selectedRole === 'NGO') navigate('/ngo');
       else if (selectedRole === 'ADMIN') navigate('/government');
     }, 400);
   };
@@ -1044,7 +1044,7 @@ export default function LandingDesktop() {
                 </p>
               </div>
               <button
-                onClick={() => navigate('/engions')}
+                onClick={() => navigate('/ngo')}
                 className="w-full bg-[#08291F] hover:bg-[#14452F] text-white py-2.5 px-4 rounded-xl font-bold text-[13px] transition-colors flex items-center justify-center gap-2 shadow-xs"
               >
                 <span>{t('portals', 'btn_launch')}</span>
@@ -1309,7 +1309,7 @@ export default function LandingDesktop() {
               <ul className="space-y-2 text-white/70">
                 <li><button onClick={() => navigate('/citizen')} className="hover:text-white text-left">{t('portals', 'citizen_title')}</button></li>
                 <li><button onClick={() => navigate('/veterinary')} className="hover:text-white text-left">{t('portals', 'vet_title')}</button></li>
-                <li><button onClick={() => navigate('/engions')} className="hover:text-white text-left">{t('portals', 'ngo_title')}</button></li>
+                <li><button onClick={() => navigate('/ngo')} className="hover:text-white text-left">{t('portals', 'ngo_title')}</button></li>
                 <li><button onClick={() => navigate('/government')} className="hover:text-white text-left">{t('portals', 'govt_title')}</button></li>
               </ul>
             </div>

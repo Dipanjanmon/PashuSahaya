@@ -305,7 +305,7 @@ export default function Landing() {
               Real-time schedule of municipal sterilization and anti-rabies vaccination (ARV) drives for neighborhood community dogs and cats.
             </p>
 </div>
-<a className="inline-flex items-center gap-1.5 text-label-md font-label-md text-[#14452F] font-bold hover:underline" href="/engions">
+<a className="inline-flex items-center gap-1.5 text-label-md font-label-md text-[#14452F] font-bold hover:underline" href="/ngo">
 <span>View Local Ward Schedule</span>
 <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
 </a>

@@ -5,7 +5,7 @@ import Landing from './pages/Landing'
 import Login from './pages/Login'
 import Citizen from './pages/dashboard/Citizen'
 import Veterinary from './pages/dashboard/Veterinary'
-import Engions from './pages/dashboard/Engions'
+import Ngo from './pages/dashboard/Ngo'
 import Government from './pages/dashboard/Government'
 import AdminMaps from './pages/AdminMaps'
 import AdminResources from './pages/AdminResources'
@@ -64,8 +64,8 @@ function AppRoutes() {
             <Citizen />
           ) : hash === '#veterinary' || hash === '#vet' ? (
             <Veterinary />
-          ) : hash === '#engions' || hash === '#ngo' || hash === '#ngeo' || hash === '#rescue' ? (
-            <Engions />
+          ) : hash === '#ngo' || hash === '#engions' || hash === '#ngeo' || hash === '#rescue' ? (
+            <Ngo />
           ) : hash === '#government' || hash === '#admin' ? (
             <Government />
           ) : (
@@ -78,12 +78,12 @@ function AppRoutes() {
       <Route path="/farmer" element={<Citizen />} />
       <Route path="/veterinary" element={<Veterinary />} />
       <Route path="/vet" element={<Veterinary />} />
-      <Route path="/engions" element={<Engions />} />
-      <Route path="/ngo" element={<Engions />} />
-      <Route path="/ngeo" element={<Engions />} />
-      <Route path="/rescue" element={<Engions />} />
-      <Route path="/ngo-dashboard" element={<Engions />} />
-      <Route path="/ngodashboard" element={<Engions />} />
+      <Route path="/ngo" element={<Ngo />} />
+      <Route path="/engions" element={<Ngo />} />
+      <Route path="/ngeo" element={<Ngo />} />
+      <Route path="/rescue" element={<Ngo />} />
+      <Route path="/ngo-dashboard" element={<Ngo />} />
+      <Route path="/ngodashboard" element={<Ngo />} />
       <Route path="/government" element={<Government />} />
       <Route path="/admin" element={<Government />} />
 
