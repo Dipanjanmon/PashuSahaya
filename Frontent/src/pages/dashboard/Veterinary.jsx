@@ -45,435 +45,1452 @@ function useIsMobile() {
 /* ============================ DESKTOP VIEW ============================ */
 const DesktopVeterinary = (() => {
 
-const G = "#164430"; // clinic green
+const G = "#164430"; // Clinic Green
 const GD = "#0f3323";
 
-/* ----------------------------- data ----------------------------- */
-const nav = [
-  { group: "Clinical Operations", items: [
-    { label: "Dashboard", icon: LayoutDashboard, active: true },
-    { label: "Assigned Cases", icon: ClipboardList, badge: 5, badgeColor: "#2f6fd6" },
-    { label: "Animal Records", icon: PawPrint },
-    { label: "Veterinary Visits", icon: Stethoscope },
-    { label: "Treatment Records", icon: FileText },
-    { label: "Prescriptions", icon: Pill },
-    { label: "Vaccination Registry", icon: Syringe },
-  ]},
-  { group: "Diagnostics & Lab", items: [
-    { label: "Diagnostic Reports", icon: FlaskConical, badge: 2, badgeColor: "#d9822b" },
-    { label: "Samples & Pathology", icon: Microscope },
-  ]},
-  { group: "Field & Network", items: [
-    { label: "Rescue Coordination", icon: Siren },
-    { label: "Public Health Advisories", icon: Megaphone },
-  ]},
-];
-const utility = [
-  { label: "Telemetry Alerts", icon: Activity },
-  { label: "Dr. Profile (VCI Reg)", icon: IdCard },
-  { label: "System Settings", icon: Settings },
-  { label: "Sign Out", icon: LogOut },
-];
-
-const stats = [
+/* ----------------------------- Initial Data ----------------------------- */
+const INITIAL_STATS = [
   { label: "Assigned Cases", tag: "+3 today", tagStyle: "bg-emerald-50 text-emerald-700", value: "14", note: "Active in Ward Queue" },
   { label: "Urgent Cases", tag: "Immediate Review", tagStyle: "bg-red-100 text-red-700", value: "03", note: "Critical Triage Alerts", red: true },
   { label: "Today's Visits & Rounds", tag: "4 of 8 Done", tagStyle: "bg-stone-100 text-stone-600", value: "08", note: "4 completed • 4 pending" },
   { label: "Pending Reports & Labs", tag: "Awaiting Sign-off", tagStyle: "bg-amber-50 text-amber-700", value: "05", note: "2 pathology • 3 radiology" },
 ];
 
-const critical = [
+const INITIAL_CRITICAL = [
   {
-    id: "PS-2026-01482", species: "Canine (Indie Stray)", badge: "CODE RED", badgeStyle: "bg-red-600 text-white",
-    icon: AlertTriangle, iconBox: "bg-red-50 text-red-600",
-    condition: "Compound tibia-fibula fracture with severe active arterial hemorrhage. Secondary hypovolemic shock.",
-    meta: [[MapPin, "Shyambazar 5-Point Crossing, Ward 12"], [Building2, "Unit: Belgharia Triage Unit 04"]],
-    status: "Status: In Transit (ETA 8 mins)", statusStyle: "text-stone-700", StatusIcon: Clock,
-    action: { label: "Open Urgent Dossier & Prep OT", icon: ShieldPlus, style: "bg-red-600 text-white border-red-600" },
+    id: "PS-2026-01482",
+    species: "Canine (Street Indie)",
+    badge: "CODE RED",
+    badgeStyle: "bg-red-600 text-white animate-pulse",
+    condition: "Compound tibia-fibula fracture with severe active arterial hemorrhage. Secondary hypovolemic shock. Animal alert.",
+    location: "Shyambazar 5-Point Crossing, Ward 12",
+    unit: "Unit: Belgharia Triage Unit 04 (AMB-03)",
+    status: "In Transit (ETA 8 mins)",
+    statusStyle: "text-red-700 font-bold",
+    vitals: "Temp: 38.6°C • HR: 144 bpm • CRT: 2.5s",
+    surgeon: "Dr. Suniti Sen (Lead Trauma Surgeon)",
+    type: "ot"
   },
   {
-    id: "PS-2026-01509", species: "Bovine (Indigenous Gir Cow)", badge: "URGENT FIELD ALERT", badgeStyle: "bg-amber-50 text-amber-700 border border-amber-300",
-    icon: Bell, iconBox: "bg-amber-50 text-amber-600",
-    condition: "Deep basal horn avulsion laceration, active myiasis (Maggot Wound Grade 2), mild pyrexia.",
-    meta: [[MapPin, "VIP Road, Kestopur Bridge"], [User, "Assigned: Dr. Suniti Sen (Lead)"]],
-    status: "Status: Field Stabilization Complete", statusStyle: "text-blue-700", StatusIcon: CheckCircle2,
-    action: { label: "Review Telemetry & Prescribe", icon: FileText, style: "bg-white text-stone-800 border-stone-300" },
+    id: "PS-2026-01509",
+    species: "Bovine (Indigenous Gir Cow)",
+    badge: "URGENT FIELD ALERT",
+    badgeStyle: "bg-amber-50 text-amber-800 border border-amber-300 font-bold",
+    condition: "Deep basal horn avulsion laceration, active myiasis (Maggot Wound Grade 2), mild pyrexia. Clean dressing applied.",
+    location: "VIP Road, Kestopur Bridge, Northbound Lane",
+    unit: "Unit: Barasat Dairy Task Force (Dr. Roy)",
+    status: "Field Stabilization Complete",
+    statusStyle: "text-blue-700 font-bold",
+    vitals: "Temp: 39.8°C • Rumen Contraction: 1/2min",
+    surgeon: "Dr. Amitava Roy (V.O.)",
+    type: "rx"
   },
   {
-    id: "PS-2026-01514", species: "Feline (Domestic Cat)", badge: "TOXICOSIS", badgeStyle: "bg-red-600 text-white",
-    icon: Droplets, iconBox: "bg-red-50 text-red-600",
-    condition: "Suspected ethylene glycol ingestion; hypothermic (96.4°F), anuric, metabolic acidosis.",
-    meta: [[MapPin, "CIT Road Scheme IV-M"], [Building2, "Salt Lake Poly OPD Desk"]],
-    status: "Status: In ICU Cage 02", statusStyle: "text-amber-600", StatusIcon: Activity,
-    action: { label: "View Stat Blood Gas Lab", icon: FlaskConical, style: "bg-[#164430] text-white border-[#164430]" },
+    id: "PS-2026-01514",
+    species: "Feline (Domestic Cat)",
+    badge: "TOXICOSIS / ICU",
+    badgeStyle: "bg-red-600 text-white font-bold",
+    condition: "Suspected ethylene glycol ingestion; hypothermic (96.4°F), anuric, metabolic acidosis. Admitted to ICU cage 2.",
+    location: "CIT Road Scheme IV-M, Beleghata",
+    unit: "Unit: Salt Lake Poly OPD Desk",
+    status: "In ICU Cage 02 (IV Ringers Active)",
+    statusStyle: "text-amber-700 font-bold",
+    vitals: "Temp: 35.8°C • Blood pH: 7.18 • Anuric",
+    surgeon: "Dr. P. K. Das (Critical Care)",
+    type: "lab"
   },
 ];
 
-const cases = [
-  { id: "PS-2026-01482", species: "Canine", breed: "Street Dog", loc: "Shyambazar, W-12", cond: "Paw trauma & o...", pri: "Critical", status: "In Transit" },
-  { id: "PS-2026-01509", species: "Bovine", breed: "Gir Cow", loc: "VIP Road N-bound", cond: "Deep horn lacer...", pri: "Urgent", status: "Stabilized" },
-  { id: "PS-2026-01465", species: "Canine", breed: "Indie Stray", loc: "Baghbazar Circular Rail", cond: "Sarcoptic mang...", pri: "Routine", status: "OPD Follow-up" },
-  { id: "PS-2026-01422", species: "Caprine", breed: "Bengal Goat", loc: "Rajarhat Main Rd", cond: "Ruminal tympan...", pri: "Urgent", status: "Observation" },
-  { id: "PS-2026-01398", species: "Avian", breed: "Black Kite", loc: "Salt Lake Sector 1", cond: "Manja laceratio...", pri: "Normal", status: "Rehabilitation" },
-];
-const priStyle = {
-  Critical: "bg-red-50 text-red-600 border-red-200",
-  Urgent: "bg-amber-50 text-amber-700 border-amber-200",
-  Routine: "bg-stone-50 text-stone-600 border-stone-200",
-  Normal: "bg-stone-50 text-stone-600 border-stone-200",
-};
-const statusStyle = { Stabilized: "text-blue-700", Observation: "text-amber-600" };
-
-const schedule = [
-  { time: "08:30 AM", state: "Done", title: "Veterinary Inpatient Rounds", desc: "Salt Lake Polyclinic Ward 3: 6 canines examined, post-op dressings changed.", icon: CheckCircle2 },
-  { time: "10:15 AM", state: "Done", title: "Case Review & Tele-Triage", desc: "KMC Ward 12 rapid response telephone briefing with Dr. A. Roy.", icon: CheckCircle2 },
-  { time: "12:00 PM", state: "ACTIVE", title: "Diagnostic Report Sign-off", desc: "3 hemograms & 1 fungal culture swab from Belgharia Ward.", icon: CircleDot, active: true },
-  { time: "02:30 PM", state: "Upcoming", title: "Scheduled Minor Surgery", desc: "Wound debridement & pin fixation for Case #PS-2026-01482.", icon: Clock },
-  { time: "04:00 PM", state: "Scheduled", title: "Anti-Rabies Outreach Review", desc: "Quarterly ward coverage review with Animal Husbandry Inspector.", icon: CalendarDays },
-  { time: "05:30 PM", state: "Scheduled", title: "Mobile Vet Dispatch", desc: "Gaushala field inspection along Nadia rural fringe corridor.", icon: Truck },
+const INITIAL_CASES = [
+  { id: "PS-2026-01482", species: "Canine", breed: "Street Indie Dog", loc: "Shyambazar, Ward 12", cond: "Compound hind paw fracture & arterial bleed", pri: "Critical", status: "In Transit (OT Ready)", temp: "38.6°C", hr: "144 bpm" },
+  { id: "PS-2026-01509", species: "Bovine", breed: "Indigenous Gir Cow", loc: "VIP Road Near Bridge", cond: "Basal horn laceration with myiasis", pri: "Urgent", status: "Stabilized", temp: "39.8°C", hr: "68 bpm" },
+  { id: "PS-2026-01465", species: "Canine", breed: "Indie Community Stray", loc: "Baghbazar Circular Rail", cond: "Sarcoptic mange & secondary dermatitis", pri: "Routine", status: "OPD Follow-up", temp: "38.2°C", hr: "110 bpm" },
+  { id: "PS-2026-01422", species: "Caprine", breed: "Bengal Goat", loc: "Rajarhat Main Road", cond: "Ruminal tympany (bloat) & indigestion", pri: "Urgent", status: "In Observation", temp: "39.1°C", hr: "88 bpm" },
+  { id: "PS-2026-01398", species: "Avian", breed: "Black Kite (Raptor)", loc: "Salt Lake Sector 1", cond: "Nylon manja wing laceration", pri: "Normal", status: "Aviary Rehab", temp: "41.2°C", hr: "280 bpm" },
+  { id: "PS-2026-01384", species: "Equine", breed: "Mounted Police Mount", loc: "Maidan Paddock #3", cond: "Hoof thrush & tendon debridement", pri: "Routine", status: "CuSO4 Regimen", temp: "37.8°C", hr: "42 bpm" },
 ];
 
-const records = [
-  { tag: "IN-WB-2026-8812", species: "Bovine", breed: "Gir Cow", owner: "Nadia Rural Dairy Co-op", dx: "Bovine Mastitis (Subclinical)", visit: "22 Oct 2026", by: "Dr. Sen", next: "5-day Ceftiofur course ..." },
-  { tag: "IN-WB-2026-7490", species: "Canine", breed: "Indie Stray", owner: "Arjun Mukherjee (Civic Feeder)", dx: "Post-Rabies Prophylaxis & Castration", visit: "19 Oct 2026", by: "OPD-2", next: "Suture removal & notch..." },
-  { tag: "IN-WB-2026-6104", species: "Caprine", breed: "Bengal Goat", owner: "Bikash Mondal (Livestock)", dx: "Enterotoxaemia prophylaxis", visit: "15 Oct 2026", by: "Field Camp", next: "Booster dose due in 14 ..." },
-  { tag: "IN-WB-2026-9031", species: "Equine", breed: "Carriage Horse", owner: "Mohammed Salim (Hastings)", dx: "Tendon strain & hoof thrush", visit: "24 Oct 2026", by: "ER Desk", next: "CuSO4 bath & immobili..." },
+const INITIAL_REGISTRY = [
+  { tag: "IN-WB-2026-8812", species: "Bovine", breed: "Gir Cow", owner: "Nadia Rural Dairy Co-op", dx: "Bovine Mastitis (Subclinical)", visit: "22 Oct 2026", by: "Dr. Sen", next: "5-day Ceftiofur course completed", rabies: "Vaccinated (Batch #R-41)" },
+  { tag: "IN-WB-2026-7490", species: "Canine", breed: "Indie Stray", owner: "Arjun Mukherjee (Civic Feeder)", dx: "Post-Rabies Prophylaxis & Castration", visit: "19 Oct 2026", by: "OPD-2", next: "Suture removal & ear-notch inspection", rabies: "ARV Booster Due Nov 2027" },
+  { tag: "IN-WB-2026-6104", species: "Caprine", breed: "Bengal Goat", owner: "Bikash Mondal (Livestock)", dx: "Enterotoxaemia prophylaxis", visit: "15 Oct 2026", by: "Field Camp", next: "Booster dose due in 14 days", rabies: "N/A" },
+  { tag: "IN-WB-2026-9031", species: "Equine", breed: "Carriage Horse", owner: "Mohammed Salim (Hastings)", dx: "Tendon strain & hoof thrush", visit: "24 Oct 2026", by: "ER Desk", next: "CuSO4 antiseptic bath & immobilization", rabies: "Tetanus Toxoid Administered" },
 ];
 
-/* --------------------------- components --------------------------- */
-function Sidebar() {
-  const Item = ({ it }) => (
-    <button
-      className={`w-full flex items-center gap-3 px-3 py-2 rounded-md text-[13px] text-left transition-colors ${
-        it.active ? "bg-white/15 text-white font-medium" : "text-emerald-50/80 hover:bg-white/10"
-      }`}
-    >
-      <it.icon size={15} strokeWidth={1.75} />
-      <span className="flex-1">{it.label}</span>
-      {it.badge && (
-        <span className="text-[10px] font-semibold text-white rounded-full w-5 h-5 grid place-items-center" style={{ background: it.badgeColor }}>
-          {it.badge}
-        </span>
-      )}
-    </button>
-  );
-  const Label = ({ children }) => (
-    <div className="px-3 pt-5 pb-2 text-[10px] tracking-widest uppercase text-emerald-100/50">{children}</div>
-  );
-  return (
-    <aside className="hidden lg:flex w-[260px] shrink-0 flex-col justify-between text-white" style={{ background: G }}>
-      <div className="p-4">
-        <div className="flex items-center gap-3 pb-4 border-b border-white/10">
-          <div className="w-9 h-9 rounded-lg bg-white/10 grid place-items-center"><PawPrint size={18} /></div>
-          <div className="leading-tight">
-            <div className="text-[17px] font-semibold">PashuSahay</div>
-            <div className="text-[9px] tracking-wider text-emerald-100/60 uppercase">Clinical Portal • VCI / DAHD</div>
-          </div>
-        </div>
-        {nav.map((g) => (
-          <div key={g.group}>
-            <Label>{g.group}</Label>
-            <div className="space-y-0.5">{g.items.map((it) => <Item key={it.label} it={it} />)}</div>
-          </div>
-        ))}
-      </div>
-      <div className="p-4 border-t border-white/10">
-        <Label>Utility & System</Label>
-        <div className="space-y-0.5">{utility.map((it) => <Item key={it.label} it={it} />)}</div>
-      </div>
-    </aside>
-  );
-}
+const LAB_REPORTS = [
+  { id: "LAB-2026-0418", caseId: "PS-2026-01514", animal: "Feline (Cat)", test: "Stat Blood Gas & Electrolytes", status: "Critical (Awaiting Sign-off)", ph: "7.18 (Acidosis)", pco2: "28 mmHg", hco3: "11 mEq/L", bun: "84 mg/dL", tech: "Pathologist Dr. M. Roy", time: "11:45 AM Today" },
+  { id: "LAB-2026-0412", caseId: "PS-2026-01509", animal: "Bovine (Gir Cow)", test: "Horn Exudate Culture & Sensitivity", status: "Completed ✓", ph: "7.38 (Normal)", pco2: "39 mmHg", hco3: "24 mEq/L", bun: "18 mg/dL", tech: "State Micro Lab", time: "Yesterday" },
+  { id: "LAB-2026-0409", caseId: "PS-2026-01482", animal: "Canine (Street Dog)", test: "Pre-Op Crossmatch & Hemogram", status: "Ready for OT", ph: "7.34 (Compensated)", pco2: "34 mmHg", hco3: "21 mEq/L", bun: "22 mg/dL", tech: "Belgachia Diagnostic Desk", time: "09:10 AM Today" },
+];
 
-function TopBar() {
-  return (
-    <header className="flex flex-wrap items-center justify-between gap-3 px-6 py-3 bg-white border-b border-stone-200 text-[12px] text-stone-600">
-      <div className="flex items-center gap-2 flex-wrap">
-        <span>Home / Clinical Gateway /</span>
-        <span className="font-medium text-stone-800">Veterinary Dashboard</span>
-        <span className="flex items-center gap-1.5 px-2 py-1 rounded-full border border-stone-200 text-[11px]">
-          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" /> State Grid Synced (08s ago)
-        </span>
-        <span className="flex items-center gap-1.5 px-2 py-1 rounded-full bg-red-50 text-red-600 text-[11px] font-medium">
-          <Siren size={12} /> Triage Hotline 1962
-        </span>
-      </div>
-      <div className="flex items-center gap-3">
-        <Search size={15} />
-        <div className="text-right leading-tight">
-          <div className="font-medium text-stone-800">Dr. Suniti Sen, B.V.Sc & A.H., M.V.Sc</div>
-          <div className="text-[10px] text-stone-500">Sr. Veterinary Officer • Reg #VCI-WB-2018-0941</div>
-        </div>
-        <div className="w-8 h-8 rounded-full grid place-items-center text-white" style={{ background: G }}><User size={15} /></div>
-      </div>
-    </header>
-  );
-}
+const PHARMACY_INVENTORY = [
+  { item: "Ceftiofur Sodium 1g Inj", cat: "3rd Gen Cephalosporin", stock: "48 Vials", unit: "10 ml vial", status: "Adequate", reorder: "20 Vials" },
+  { item: "Meloxicam 5mg/ml Inj", cat: "NSAID / Analgesic", stock: "112 Vials", unit: "30 ml vial", status: "Good", reorder: "30 Vials" },
+  { item: "Ringers Lactate 500ml", cat: "IV Resuscitation Fluids", stock: "280 Bags", unit: "500 ml IV", status: "Adequate", reorder: "100 Bags" },
+  { item: "Rabies Immunoglobulin (eRIG)", cat: "Biological Prophylaxis", stock: "24 Vials", unit: "5 ml (1000 IU)", status: "Low Stock Alert", reorder: "20 Vials" },
+  { item: "Polyvalent Snake Antivenom", cat: "Emergency Antidote", stock: "16 Vials", unit: "10 ml lyoph.", status: "Critical Reserve", reorder: "15 Vials" },
+  { item: "Ivermectin 1% Sterile Sol.", cat: "Endectocide / Antiparasitic", stock: "64 Bottles", unit: "50 ml bottle", status: "Good", reorder: "15 Bottles" },
+];
 
-function Stats() {
-  return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 bg-white border border-stone-200 rounded-lg divide-y sm:divide-y-0 xl:divide-x divide-stone-200">
-      {stats.map((s) => (
-        <div key={s.label} className="p-5 flex flex-col justify-between min-h-[100px]">
-          <div className="flex items-start justify-between gap-2">
-            <span className="text-[11px] tracking-wide uppercase text-stone-500">{s.label}</span>
-            <span className={`text-[10px] px-2 py-0.5 rounded ${s.tagStyle}`}>{s.tag}</span>
-          </div>
-          <div className="flex items-baseline gap-2 mt-4">
-            <span className={`text-[30px] font-semibold leading-none ${s.red ? "text-red-600" : "text-stone-900"}`}>{s.value}</span>
-            <span className="text-[12px] text-stone-500">{s.note}</span>
-          </div>
-        </div>
-      ))}
-    </div>
-  );
-}
+const SCHEDULE_ITEMS = [
+  { time: "08:30 AM", state: "Done", title: "Veterinary Inpatient Ward Rounds", desc: "Salt Lake Polyclinic Ward 3: 6 canines examined, post-op dressings changed." },
+  { time: "10:15 AM", state: "Done", title: "Case Review & Tele-Triage", desc: "KMC Ward 12 rapid response telephone briefing with Triage Officer Dr. A. Roy." },
+  { time: "12:00 PM", state: "ACTIVE", title: "Diagnostic Blood Gas Sign-Off", desc: "Review ethylene glycol cat acidosis panel and approve sodium bicarbonate IV drip." },
+  { time: "02:30 PM", state: "Upcoming", title: "Scheduled Minor Surgery (OT 2)", desc: "Wound debridement, pin fixation & cast for Street Dog Case #PS-2026-01482." },
+  { time: "04:00 PM", state: "Scheduled", title: "Anti-Rabies Drive Ward Review", desc: "Quarterly coverage audit with Municipal Public Health Veterinary Inspector." },
+  { time: "05:30 PM", state: "Scheduled", title: "Mobile Vet Ambulance Check", desc: "Inspection of hydraulic hoist van and cold chain vaccine transport log." },
+];
 
-function CriticalPanel() {
+/* ----------------------------- Main Dashboard Component ----------------------------- */
+function VeterinaryDashboard() {
+  const [activeNav, setActiveNav] = useState("overview");
+  const [cases, setCases] = useState(INITIAL_CASES);
+  const [registry, setRegistry] = useState(INITIAL_REGISTRY);
+  const [criticalList, setCriticalList] = useState(INITIAL_CRITICAL);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [caseFilter, setCaseFilter] = useState("all");
+  const [currentTime, setCurrentTime] = useState(new Date());
+
+  // Interactive Modals State
+  const [selectedOTCase, setSelectedOTCase] = useState(null);
+  const [selectedPrescribeCase, setSelectedPrescribeCase] = useState(null);
+  const [selectedLabReport, setSelectedLabReport] = useState(null);
+  const [showIntakeModal, setShowIntakeModal] = useState(false);
+  const [toast, setToast] = useState(null);
+
+  // New Intake Form
+  const [intakeSpecies, setIntakeSpecies] = useState("Canine");
+  const [intakeBreed, setIntakeBreed] = useState("Indie Stray");
+  const [intakeLoc, setIntakeLoc] = useState("Shyambazar 5-Point, Ward 12");
+  const [intakeCond, setIntakeCond] = useState("Laceration wound & mild shock");
+  const [intakePri, setIntakePri] = useState("Urgent");
+  const [intakeTemp, setIntakeTemp] = useState("38.8°C");
+  const [intakeHr, setIntakeHr] = useState("120 bpm");
+
+  // Prescription Form
+  const [rxDrug, setRxDrug] = useState("Ceftiofur 1g IV OD for 5 days");
+  const [rxNsaid, setRxNsaid] = useState("Meloxicam 0.2mg/kg SC OD for 3 days");
+  const [rxInstructions, setRxInstructions] = useState("Sterile saline wound flush daily; keep dry in clean kennel.");
+
+  // OT Pre-Op Checklist
+  const [otFastChecked, setOtFastChecked] = useState(true);
+  const [otIvChecked, setOtIvChecked] = useState(true);
+  const [otConsentChecked, setOtConsentChecked] = useState(true);
+  const [otAnesthesiaChecked, setOtAnesthesiaChecked] = useState(false);
+
+  // Live IST Clock
+  useEffect(() => {
+    const timer = setInterval(() => setCurrentTime(new Date()), 1000);
+    return () => clearInterval(timer);
+  }, []);
+
+  const showToast = (message, type = "success") => {
+    setToast({ message, type });
+    setTimeout(() => setToast(null), 3500);
+  };
+
+  const handleCreateIntake = (e) => {
+    e.preventDefault();
+    const newId = `PS-2026-${Math.floor(1000 + Math.random() * 9000)}`;
+    const newCase = {
+      id: newId,
+      species: intakeSpecies,
+      breed: intakeBreed,
+      loc: intakeLoc,
+      cond: intakeCond,
+      pri: intakePri,
+      status: "Admitted to Ward",
+      temp: intakeTemp,
+      hr: intakeHr
+    };
+    setCases((prev) => [newCase, ...prev]);
+    setShowIntakeModal(false);
+    showToast(`Clinical Intake #${newId} admitted successfully!`, "success");
+  };
+
+  const handleSavePrescription = (e) => {
+    e.preventDefault();
+    showToast(`Clinical Prescription logged & signed for Case #${selectedPrescribeCase.id}!`, "success");
+    setSelectedPrescribeCase(null);
+  };
+
+  const handleConfirmOT = () => {
+    showToast(`OT 02 prepped & sterilized for Case #${selectedOTCase.id}. Surgical team alerted!`, "success");
+    setSelectedOTCase(null);
+  };
+
+  const handleExportPDF = () => {
+    showToast("Generating Daily Veterinary Clinical Registry PDF (1.4 MB)...", "success");
+  };
+
+  // Filtered cases
+  const filteredCases = useMemo(() => {
+    return cases.filter((c) => {
+      const matchFilter =
+        caseFilter === "all" ||
+        (caseFilter === "critical" && c.pri === "Critical") ||
+        (caseFilter === "urgent" && c.pri === "Urgent") ||
+        (caseFilter === "routine" && (c.pri === "Routine" || c.pri === "Normal")) ||
+        c.species.toLowerCase() === caseFilter.toLowerCase();
+
+      const matchQuery =
+        !searchQuery.trim() ||
+        c.id.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        c.species.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        c.cond.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        c.loc.toLowerCase().includes(searchQuery.toLowerCase());
+
+      return matchFilter && matchQuery;
+    });
+  }, [cases, caseFilter, searchQuery]);
+
   return (
-    <section className="rounded-lg border border-red-200 bg-white overflow-hidden">
-      <div className="flex items-center justify-between px-5 py-3 bg-red-50 border-b border-red-200">
-        <div className="flex items-center gap-2 text-[14px] font-medium text-red-800">
-          <AlertTriangle size={16} /> Critical Priority Triage & Emergency Cases (Action Required)
-        </div>
-        <div className="hidden sm:flex items-center gap-1.5 text-[10px] font-semibold tracking-wide text-red-700 uppercase">
-          <span className="w-1.5 h-1.5 rounded-full bg-red-600" /> High latency protocol active
-        </div>
-      </div>
-      <div className="divide-y divide-stone-200">
-        {critical.map((c) => (
-          <div key={c.id} className="flex flex-col md:flex-row md:items-center gap-4 px-5 py-4">
-            <div className={`w-9 h-9 shrink-0 rounded-md grid place-items-center ${c.iconBox}`}><c.icon size={16} /></div>
-            <div className="flex-1 min-w-0">
-              <div className="flex flex-wrap items-center gap-2 text-[13px]">
-                <span className="font-medium text-stone-900">Case #{c.id}</span>
-                <span className="text-[10px] px-2 py-0.5 rounded border border-stone-300 text-stone-600">{c.species}</span>
-                <span className={`text-[10px] font-semibold px-2 py-0.5 rounded ${c.badgeStyle}`}>{c.badge}</span>
+    <div className="min-h-screen bg-[#F4F6F8] text-[#1E293B] font-sans antialiased flex flex-col selection:bg-emerald-500/20">
+      
+      {/* 1. NATIONAL SOVEREIGN TRICOLOR RIBBON */}
+      <div className="h-1.5 w-full bg-gradient-to-r from-[#FF9933] via-white to-[#138808] sticky top-0 z-[60]" />
+
+      {/* 2. OFFICIAL VETERINARY MASTHEAD */}
+      <header className="bg-white border-b border-stone-200 sticky top-1.5 z-50 shadow-xs">
+        <div className="max-w-[1440px] mx-auto px-6 py-2.5 flex items-center justify-between gap-4">
+          
+          {/* Left: VCI Emblem & Hospital Title */}
+          <div className="flex items-center gap-3.5">
+            <div className="w-10 h-10 rounded-xl bg-[#164430] text-white flex items-center justify-center font-bold text-lg shadow-sm border border-emerald-950">
+              <Stethoscope size={20} />
+            </div>
+            <div>
+              <div className="flex items-center gap-2">
+                <span className="text-[10px] font-bold tracking-widest text-emerald-800 uppercase bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
+                  Veterinary Council of India • ARDD
+                </span>
+                <span className="text-[10px] text-stone-500 font-medium">
+                  VCI Reg #WB-VET-8491
+                </span>
               </div>
-              <p className="mt-1 text-[13px] text-stone-700"><span className="text-red-600 font-medium">Condition:</span> {c.condition}</p>
-              <div className="flex flex-wrap gap-x-4 gap-y-1 mt-2 text-[11px] text-stone-600">
-                {c.meta.map(([Icon, t]) => (
-                  <span key={t} className="flex items-center gap-1.5"><Icon size={12} />{t}</span>
+              <h1 className="text-base font-bold text-stone-900 leading-tight">
+                PashuSahay <span className="text-emerald-700 font-semibold text-xs tracking-normal">• Clinical Veterinary & Tele-Triage Portal</span>
+              </h1>
+            </div>
+          </div>
+
+          {/* Center: Live Clinic Status & Clock */}
+          <div className="hidden xl:flex items-center gap-4 bg-stone-50 border border-stone-200 rounded-lg px-3.5 py-1.5 text-xs">
+            <div className="flex items-center gap-2">
+              <span className="relative flex h-2 w-2">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-600" />
+              </span>
+              <span className="font-semibold text-stone-700">Polyclinic Trauma Bay Active</span>
+              <span className="text-stone-400">|</span>
+              <span className="text-stone-600 font-mono">
+                {currentTime.toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" })} • {currentTime.toLocaleTimeString("en-IN")} IST
+              </span>
+            </div>
+          </div>
+
+          {/* Right: Actions, Return to Portal & Doctor Profile */}
+          <div className="flex items-center gap-3">
+            <a
+              href="/"
+              className="px-3 py-1.5 rounded-lg border border-stone-200 bg-white hover:bg-stone-50 text-stone-700 text-xs font-semibold flex items-center gap-1.5 transition-all shadow-xs"
+            >
+              <ArrowLeft size={13} /> Return to Portal
+            </a>
+
+            <button
+              onClick={() => setShowIntakeModal(true)}
+              className="px-3.5 py-1.5 rounded-lg bg-[#164430] hover:bg-emerald-900 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm transition-all"
+            >
+              <Plus size={14} /> New Clinical Intake
+            </button>
+
+            {/* Doctor Pill */}
+            <div className="flex items-center gap-2 pl-2 border-l border-stone-200">
+              <div className="w-8 h-8 rounded-full bg-[#164430] text-emerald-100 flex items-center justify-center font-bold text-xs border border-emerald-950">
+                DS
+              </div>
+              <div className="hidden lg:block text-left text-xs leading-tight">
+                <b className="block text-stone-900">Dr. Suniti Sen</b>
+                <span className="text-[10px] text-emerald-700 font-medium">Senior Veterinary Surgeon</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </header>
+
+      {/* 3. MAIN WORKSPACE CONTAINER */}
+      <div className="max-w-[1440px] w-full mx-auto px-6 py-6 flex-1 grid grid-cols-1 lg:grid-cols-[250px_minmax(0,1fr)] gap-6 items-start">
+        
+        {/* SIDEBAR NAVIGATION */}
+        <aside className="bg-white border border-stone-200 rounded-xl p-3 shadow-xs sticky top-20 flex flex-col justify-between">
+          <div className="space-y-1">
+            <div className="px-3 py-2 text-[10px] font-bold text-stone-400 uppercase tracking-wider">
+              Clinical Workspace
+            </div>
+
+            {[
+              { id: "overview", label: "Clinical Queue", icon: LayoutDashboard, badge: "3 Urgent", badgeCls: "bg-red-100 text-red-800 font-bold animate-pulse" },
+              { id: "cases", label: "Assigned Cases", icon: ClipboardList, badge: cases.length, badgeCls: "bg-emerald-100 text-emerald-800 font-bold" },
+              { id: "registry", label: "Patient Registry (INAPH)", icon: PawPrint, badge: registry.length },
+              { id: "lab", label: "Diagnostics & Labs", icon: FlaskConical, badge: "2 New", badgeCls: "bg-amber-100 text-amber-800 font-bold" },
+              { id: "pharmacy", label: "Pharmacy & Fluids", icon: Pill, badge: "Stock" },
+              { id: "teletriage", label: "Field Tele-Triage", icon: Siren, badge: "Live GPS" },
+            ].map((nav) => {
+              const Icon = nav.icon;
+              const isActive = activeNav === nav.id;
+              return (
+                <button
+                  key={nav.id}
+                  onClick={() => setActiveNav(nav.id)}
+                  className={`w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-xs font-semibold transition-all ${
+                    isActive
+                      ? "bg-[#164430] text-white shadow-xs"
+                      : "text-stone-600 hover:bg-stone-50 hover:text-stone-900"
+                  }`}
+                >
+                  <div className="flex items-center gap-2.5">
+                    <Icon size={16} className={isActive ? "text-emerald-300" : "text-stone-500"} />
+                    <span>{nav.label}</span>
+                  </div>
+                  {nav.badge && (
+                    <span className={`text-[10px] px-1.5 py-0.5 rounded font-bold ${nav.badgeCls || (isActive ? "bg-emerald-800 text-white" : "bg-stone-100 text-stone-600")}`}>
+                      {nav.badge}
+                    </span>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Quick Doctor Desk Box */}
+          <div className="mt-6 pt-4 border-t border-stone-200">
+            <div className="bg-emerald-50/70 border border-emerald-200 rounded-xl p-3 text-left">
+              <div className="flex items-center gap-2 text-emerald-950 font-bold text-xs mb-1">
+                <ShieldPlus size={15} className="text-emerald-700" /> Duty Roster
+              </div>
+              <p className="text-[11px] text-emerald-800 leading-snug mb-2">
+                Shift: Morning Emergency Bay (08:00 - 16:00)<br />
+                OT 2 Prepared for Orthopedic Pinning
+              </p>
+              <button
+                onClick={handleExportPDF}
+                className="w-full py-1.5 bg-white border border-stone-300 hover:bg-stone-50 text-stone-800 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 shadow-xs"
+              >
+                <Printer size={13} /> Export Daily Log (PDF)
+              </button>
+            </div>
+
+            <div className="mt-4 px-2 text-[10px] text-stone-400 text-center leading-normal">
+              State Veterinary Polyclinic Network<br />
+              WBUAFS & ARDD Directorate © 2026
+            </div>
+          </div>
+        </aside>
+
+        {/* MAIN DISPLAY CONTENT */}
+        <main className="space-y-6">
+
+          {/* ===================== VIEW 1: CLINICAL OVERVIEW & TRIAGE ===================== */}
+          {activeNav === "overview" && (
+            <div className="space-y-6 animate-in fade-in duration-200">
+              
+              {/* TOP HEADER SUMMARY BAR */}
+              <div className="flex flex-wrap items-center justify-between gap-4 bg-white border border-stone-200 rounded-xl p-5 shadow-xs">
+                <div>
+                  <div className="flex items-center gap-2">
+                    <h2 className="text-lg font-bold text-stone-900">Veterinary Clinical Command & Triage</h2>
+                    <span className="text-[10px] px-2 py-0.5 bg-emerald-100 text-emerald-800 font-bold rounded">
+                      Ward 1–28 Grid
+                    </span>
+                  </div>
+                  <p className="text-xs text-stone-500 mt-0.5">
+                    Inpatient triage, surgical schedule, diagnostic reviews, and assigned field emergency cases across Kolkata & North 24 Parganas.
+                  </p>
+                </div>
+
+                <div className="flex items-center gap-2">
+                  <button
+                    onClick={handleExportPDF}
+                    className="px-3 py-1.5 bg-white border border-stone-300 hover:bg-stone-50 text-stone-700 rounded-lg text-xs font-semibold flex items-center gap-1.5 shadow-xs"
+                  >
+                    <Printer size={13} /> Export Daily Registry
+                  </button>
+                  <button
+                    onClick={() => setShowIntakeModal(true)}
+                    className="px-3.5 py-1.5 bg-[#164430] hover:bg-emerald-900 text-white rounded-lg text-xs font-bold flex items-center gap-1.5 shadow-xs"
+                  >
+                    <Plus size={14} /> New Clinical Intake
+                  </button>
+                </div>
+              </div>
+
+              {/* STATS OVERVIEW */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+                {INITIAL_STATS.map((s) => (
+                  <div key={s.label} className="bg-white border border-stone-200 rounded-xl p-4 shadow-xs">
+                    <div className="flex items-center justify-between mb-2">
+                      <span className="text-xs text-stone-500 font-medium">{s.label}</span>
+                      <span className={`text-[10px] font-bold px-2 py-0.5 rounded ${s.tagStyle}`}>
+                        {s.tag}
+                      </span>
+                    </div>
+                    <div className={`text-2xl font-bold mb-0.5 ${s.red ? "text-red-700" : "text-stone-900"}`}>
+                      {s.value}
+                    </div>
+                    <div className="text-[11px] text-stone-500">{s.note}</div>
+                  </div>
                 ))}
               </div>
-              <div className={`flex items-center gap-1.5 mt-1.5 text-[11px] ${c.statusStyle}`}><c.StatusIcon size={12} />{c.status}</div>
+
+              {/* CRITICAL CODE-RED TRIAGE CARDS */}
+              <div className="space-y-3">
+                <div className="flex items-center justify-between">
+                  <h3 className="text-xs font-bold text-stone-400 uppercase tracking-wider flex items-center gap-1.5">
+                    <AlertTriangle size={14} className="text-red-600" />
+                    Immediate Clinical Triage & Emergency Alerts (3)
+                  </h3>
+                  <span className="text-[11px] text-stone-500 font-medium">Prioritized by Trauma Grade</span>
+                </div>
+
+                <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+                  {criticalList.map((crit) => (
+                    <div key={crit.id} className="bg-white border border-stone-200 rounded-xl p-4 shadow-xs flex flex-col justify-between space-y-3">
+                      <div>
+                        <div className="flex items-center justify-between mb-2">
+                          <span className="font-mono text-xs font-bold text-stone-900">{crit.id}</span>
+                          <span className={`text-[10px] font-bold px-2 py-0.5 rounded ${crit.badgeStyle}`}>
+                            {crit.badge}
+                          </span>
+                        </div>
+                        <div className="text-xs font-bold text-stone-800">{crit.species}</div>
+                        <p className="text-xs text-stone-600 mt-1 leading-snug">{crit.condition}</p>
+                      </div>
+
+                      <div className="space-y-1.5 bg-stone-50 p-2.5 rounded-lg border border-stone-200 text-[11px] text-stone-600 font-medium">
+                        <div className="flex items-center gap-1.5">
+                          <MapPin size={12} className="text-stone-400 shrink-0" />
+                          <span className="truncate">{crit.location}</span>
+                        </div>
+                        <div className="flex items-center gap-1.5">
+                          <Activity size={12} className="text-emerald-700 shrink-0" />
+                          <span>{crit.vitals}</span>
+                        </div>
+                        <div className="flex items-center gap-1.5">
+                          <Clock size={12} className="text-amber-600 shrink-0" />
+                          <span className={crit.statusStyle}>{crit.status}</span>
+                        </div>
+                      </div>
+
+                      <div>
+                        {crit.type === "ot" && (
+                          <button
+                            onClick={() => setSelectedOTCase(crit)}
+                            className="w-full py-2 bg-red-600 hover:bg-red-700 text-white rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 shadow-xs transition-colors"
+                          >
+                            <ShieldPlus size={13} /> Prep OT 2 & Surgical Stretcher
+                          </button>
+                        )}
+                        {crit.type === "rx" && (
+                          <button
+                            onClick={() => setSelectedPrescribeCase(crit)}
+                            className="w-full py-2 bg-[#164430] hover:bg-emerald-900 text-white rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 shadow-xs transition-colors"
+                          >
+                            <Pill size={13} /> Review & Sign Prescription
+                          </button>
+                        )}
+                        {crit.type === "lab" && (
+                          <button
+                            onClick={() => setSelectedLabReport(LAB_REPORTS[0])}
+                            className="w-full py-2 bg-stone-800 hover:bg-stone-900 text-white rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 shadow-xs transition-colors"
+                          >
+                            <FlaskConical size={13} /> View Stat Blood Gas Panel
+                          </button>
+                        )}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* GRID: CASES TABLE & SURGICAL SCHEDULE */}
+              <div className="grid grid-cols-1 xl:grid-cols-[1fr_360px] gap-6 items-start">
+                
+                {/* CASES TABLE */}
+                <div className="bg-white border border-stone-200 rounded-xl p-5 shadow-xs space-y-4">
+                  <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-stone-200">
+                    <div>
+                      <h3 className="text-sm font-bold text-stone-900">Inpatient Clinical Worklist</h3>
+                      <p className="text-[11px] text-stone-500">Live patients admitted or slated for intervention.</p>
+                    </div>
+
+                    {/* Filter pills */}
+                    <div className="flex items-center gap-1 bg-stone-100 p-1 rounded-lg text-xs">
+                      {["all", "Critical", "Urgent", "Routine"].map((tab) => (
+                        <button
+                          key={tab}
+                          onClick={() => setCaseFilter(tab)}
+                          className={`px-2.5 py-1 rounded font-semibold transition-all ${
+                            caseFilter === tab
+                              ? "bg-white text-stone-900 shadow-xs"
+                              : "text-stone-500 hover:text-stone-900"
+                          }`}
+                        >
+                          {tab === "all" ? "All" : tab}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="overflow-x-auto">
+                    <table className="w-full text-left text-xs">
+                      <thead>
+                        <tr className="border-b border-stone-200 text-stone-400 font-semibold uppercase tracking-wider text-[10px]">
+                          <th className="py-2.5 px-3">Case ID</th>
+                          <th className="py-2.5 px-3">Animal Subject</th>
+                          <th className="py-2.5 px-3">Condition</th>
+                          <th className="py-2.5 px-3">Priority</th>
+                          <th className="py-2.5 px-3">Status</th>
+                          <th className="py-2.5 px-3 text-right">Actions</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-stone-100 text-stone-700">
+                        {filteredCases.map((c) => (
+                          <tr key={c.id} className="hover:bg-stone-50 transition-colors">
+                            <td className="py-3 px-3 font-mono font-bold text-stone-900">{c.id}</td>
+                            <td className="py-3 px-3">
+                              <div className="font-bold text-stone-900">{c.species}</div>
+                              <div className="text-[11px] text-stone-500">{c.breed}</div>
+                            </td>
+                            <td className="py-3 px-3">
+                              <div className="text-stone-900">{c.cond}</div>
+                              <div className="text-[11px] text-stone-400">Temp: {c.temp} • HR: {c.hr}</div>
+                            </td>
+                            <td className="py-3 px-3">
+                              <span
+                                className={`px-2 py-0.5 rounded text-[10px] font-bold ${
+                                  c.pri === "Critical"
+                                    ? "bg-red-100 text-red-800"
+                                    : c.pri === "Urgent"
+                                    ? "bg-amber-100 text-amber-800"
+                                    : "bg-stone-100 text-stone-700"
+                                }`}
+                              >
+                                {c.pri}
+                              </span>
+                            </td>
+                            <td className="py-3 px-3">
+                              <span className="font-medium text-stone-800 text-[11px]">{c.status}</span>
+                            </td>
+                            <td className="py-3 px-3 text-right">
+                              <div className="flex items-center justify-end gap-1.5">
+                                <button
+                                  onClick={() => setSelectedPrescribeCase(c)}
+                                  className="px-2.5 py-1 bg-[#164430] hover:bg-emerald-900 text-white rounded text-xs font-semibold shadow-xs"
+                                >
+                                  Rx Prescribe
+                                </button>
+                              </div>
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+
+                {/* SCHEDULE & ROUNDS */}
+                <div className="bg-white border border-stone-200 rounded-xl p-5 shadow-xs space-y-4">
+                  <div className="flex items-center justify-between pb-3 border-b border-stone-200">
+                    <h3 className="text-sm font-bold text-stone-900 flex items-center gap-1.5">
+                      <Clock size={16} className="text-[#164430]" /> Today's Clinical Schedule
+                    </h3>
+                    <span className="text-[10px] font-bold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
+                      Shift #1
+                    </span>
+                  </div>
+
+                  <div className="space-y-3">
+                    {SCHEDULE_ITEMS.map((item, idx) => (
+                      <div
+                        key={idx}
+                        className={`p-3 rounded-lg border text-xs space-y-1 transition-all ${
+                          item.state === "ACTIVE"
+                            ? "bg-amber-50/80 border-amber-300 ring-2 ring-amber-400/30"
+                            : item.state === "Done"
+                            ? "bg-stone-50 border-stone-200 opacity-75"
+                            : "bg-white border-stone-200"
+                        }`}
+                      >
+                        <div className="flex items-center justify-between">
+                          <span className="font-mono text-[10px] font-bold text-stone-500">{item.time}</span>
+                          <span
+                            className={`text-[9px] font-bold px-1.5 py-0.2 rounded ${
+                              item.state === "ACTIVE"
+                                ? "bg-amber-600 text-white animate-pulse"
+                                : item.state === "Done"
+                                ? "bg-emerald-100 text-emerald-800"
+                                : "bg-stone-100 text-stone-600"
+                            }`}
+                          >
+                            {item.state}
+                          </span>
+                        </div>
+                        <div className="font-bold text-stone-900">{item.title}</div>
+                        <div className="text-[11px] text-stone-500">{item.desc}</div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+              </div>
+
+              {/* PATIENT REGISTRY SUMMARY */}
+              <div className="bg-white border border-stone-200 rounded-xl p-5 shadow-xs space-y-3">
+                <div className="flex items-center justify-between pb-3 border-b border-stone-200">
+                  <div>
+                    <h3 className="text-sm font-bold text-stone-900">National Animal Identification Registry (INAPH)</h3>
+                    <p className="text-[11px] text-stone-500">Government RFID tagged livestock and community canine health records.</p>
+                  </div>
+                  <button
+                    onClick={() => setActiveNav("registry")}
+                    className="text-xs font-semibold text-emerald-800 hover:underline flex items-center gap-1"
+                  >
+                    View All Registry Records <ArrowRight size={13} />
+                  </button>
+                </div>
+
+                <div className="overflow-x-auto">
+                  <table className="w-full text-left text-xs">
+                    <thead>
+                      <tr className="border-b border-stone-200 text-stone-400 font-semibold uppercase tracking-wider text-[10px]">
+                        <th className="py-2 px-3">INAPH Tag</th>
+                        <th className="py-2 px-3">Animal Subject</th>
+                        <th className="py-2 px-3">Owner / Feeder Node</th>
+                        <th className="py-2 px-3">Clinical Diagnosis</th>
+                        <th className="py-2 px-3">Last Exam</th>
+                        <th className="py-2 px-3">Rabies Status</th>
+                        <th className="py-2 px-3">Prescribed Regimen</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-stone-100 text-stone-700">
+                      {registry.map((r) => (
+                        <tr key={r.tag} className="hover:bg-stone-50 transition-colors">
+                          <td className="py-2.5 px-3 font-mono font-bold text-emerald-900">{r.tag}</td>
+                          <td className="py-2.5 px-3">
+                            <span className="font-bold text-stone-900">{r.species}</span> ({r.breed})
+                          </td>
+                          <td className="py-2.5 px-3 text-stone-600">{r.owner}</td>
+                          <td className="py-2.5 px-3 font-medium text-stone-900">{r.dx}</td>
+                          <td className="py-2.5 px-3 text-stone-500">{r.visit}</td>
+                          <td className="py-2.5 px-3">
+                            <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200">
+                              {r.rabies}
+                            </span>
+                          </td>
+                          <td className="py-2.5 px-3 text-[11px] text-stone-500 max-w-xs truncate">{r.next}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
             </div>
-            <button className={`shrink-0 flex items-center gap-2 px-4 py-2 rounded-md border text-[13px] font-medium hover:opacity-90 ${c.action.style}`}>
-              <c.action.icon size={14} /> {c.action.label}
+          )}
+
+          {/* ===================== VIEW 2: ASSIGNED CASES ===================== */}
+          {activeNav === "cases" && (
+            <div className="bg-white border border-stone-200 rounded-xl p-6 shadow-xs animate-in fade-in duration-200 space-y-5">
+              
+              <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-stone-200">
+                <div>
+                  <h2 className="text-xl font-bold text-stone-900">Assigned Inpatient & Outpatient Cases</h2>
+                  <p className="text-xs text-stone-500">
+                    Comprehensive clinical roster of animals under treatment in Salt Lake State Polyclinic wards and ambulances.
+                  </p>
+                </div>
+
+                <div className="flex items-center gap-2">
+                  <button
+                    onClick={() => setShowIntakeModal(true)}
+                    className="px-3.5 py-2 bg-[#164430] hover:bg-emerald-900 text-white rounded-lg text-xs font-bold flex items-center gap-1.5 shadow-xs"
+                  >
+                    <Plus size={14} /> Admit Patient
+                  </button>
+                </div>
+              </div>
+
+              {/* SEARCH & FILTERS */}
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="relative flex-1 max-w-sm">
+                  <Search size={14} className="absolute left-3 top-2.5 text-stone-400" />
+                  <input
+                    type="text"
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    placeholder="Search by ID, species, symptoms, or location..."
+                    className="w-full pl-9 pr-3 py-1.5 bg-stone-50 border border-stone-200 rounded-lg text-xs focus:outline-none focus:ring-1 focus:ring-emerald-600"
+                  />
+                </div>
+
+                <div className="flex items-center gap-1 bg-stone-100 p-1 rounded-lg text-xs">
+                  {["all", "Critical", "Urgent", "Routine"].map((tab) => (
+                    <button
+                      key={tab}
+                      onClick={() => setCaseFilter(tab)}
+                      className={`px-3 py-1 rounded font-semibold transition-all ${
+                        caseFilter === tab
+                          ? "bg-white text-stone-900 shadow-xs"
+                          : "text-stone-500 hover:text-stone-900"
+                      }`}
+                    >
+                      {tab === "all" ? "All Cases" : tab}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {/* FULL CASES TABLE */}
+              <div className="overflow-x-auto border border-stone-200 rounded-lg">
+                <table className="w-full text-left text-xs">
+                  <thead>
+                    <tr className="bg-stone-50 border-b border-stone-200 text-stone-400 font-semibold uppercase tracking-wider text-[10px]">
+                      <th className="py-3 px-3.5">Case Reference</th>
+                      <th className="py-3 px-3.5">Species / Breed</th>
+                      <th className="py-3 px-3.5">Origin Location</th>
+                      <th className="py-3 px-3.5">Clinical Pathology / Trauma</th>
+                      <th className="py-3 px-3.5">Vitals (T / HR)</th>
+                      <th className="py-3 px-3.5">Priority</th>
+                      <th className="py-3 px-3.5">Status</th>
+                      <th className="py-3 px-3.5 text-right">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-stone-100 text-stone-700">
+                    {filteredCases.map((c) => (
+                      <tr key={c.id} className="hover:bg-stone-50 transition-colors">
+                        <td className="py-3.5 px-3.5 font-mono font-bold text-stone-900">{c.id}</td>
+                        <td className="py-3.5 px-3.5">
+                          <div className="font-bold text-stone-900">{c.species}</div>
+                          <div className="text-[11px] text-stone-500">{c.breed}</div>
+                        </td>
+                        <td className="py-3.5 px-3.5 text-stone-600">{c.loc}</td>
+                        <td className="py-3.5 px-3.5 font-medium text-stone-900">{c.cond}</td>
+                        <td className="py-3.5 px-3.5 font-mono text-[11px] text-emerald-800">
+                          {c.temp} • {c.hr}
+                        </td>
+                        <td className="py-3.5 px-3.5">
+                          <span
+                            className={`px-2 py-0.5 rounded text-[10px] font-bold ${
+                              c.pri === "Critical"
+                                ? "bg-red-100 text-red-800"
+                                : c.pri === "Urgent"
+                                ? "bg-amber-100 text-amber-800"
+                                : "bg-stone-100 text-stone-700"
+                            }`}
+                          >
+                            {c.pri}
+                          </span>
+                        </td>
+                        <td className="py-3.5 px-3.5">
+                          <span className="font-semibold text-stone-800 text-[11px]">{c.status}</span>
+                        </td>
+                        <td className="py-3.5 px-3.5 text-right">
+                          <div className="flex items-center justify-end gap-1.5">
+                            <button
+                              onClick={() => setSelectedPrescribeCase(c)}
+                              className="px-2.5 py-1 bg-[#164430] hover:bg-emerald-900 text-white rounded text-xs font-semibold shadow-xs"
+                            >
+                              Rx Prescribe
+                            </button>
+                            <button
+                              onClick={() => setSelectedOTCase(c)}
+                              className="px-2.5 py-1 bg-stone-100 hover:bg-stone-200 text-stone-800 rounded text-xs font-semibold border border-stone-300"
+                            >
+                              OT Prep
+                            </button>
+                          </div>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+
+            </div>
+          )}
+
+          {/* ===================== VIEW 3: PATIENT REGISTRY (INAPH) ===================== */}
+          {activeNav === "registry" && (
+            <div className="bg-white border border-stone-200 rounded-xl p-6 shadow-xs animate-in fade-in duration-200 space-y-5">
+              
+              <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-stone-200">
+                <div>
+                  <h2 className="text-xl font-bold text-stone-900">National Livestock & Animal Health Registry (INAPH)</h2>
+                  <p className="text-xs text-stone-500">
+                    Official database of ear-tagged cattle, registered equines, and vaccinated community dogs across West Bengal.
+                  </p>
+                </div>
+
+                <button
+                  onClick={() => showToast("Exporting National INAPH Ledger batch (Excel/CSV)...", "success")}
+                  className="px-3.5 py-2 bg-stone-100 hover:bg-stone-200 text-stone-800 border border-stone-300 rounded-lg text-xs font-semibold flex items-center gap-1.5"
+                >
+                  <Download size={14} /> Export INAPH CSV
+                </button>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {registry.map((r) => (
+                  <div key={r.tag} className="p-4 bg-stone-50 border border-stone-200 rounded-xl space-y-2.5">
+                    <div className="flex items-center justify-between">
+                      <span className="font-mono text-xs font-bold text-emerald-900 bg-emerald-100 px-2 py-0.5 rounded">
+                        RFID: {r.tag}
+                      </span>
+                      <span className="text-[11px] font-bold text-stone-500">Last Exam: {r.visit}</span>
+                    </div>
+
+                    <div className="text-sm font-bold text-stone-900">
+                      {r.species} ({r.breed}) • <span className="font-normal text-xs text-stone-600">{r.owner}</span>
+                    </div>
+
+                    <div className="bg-white p-3 rounded-lg border border-stone-200 text-xs space-y-1">
+                      <div><b>Clinical Diagnosis:</b> {r.dx}</div>
+                      <div><b>Attending Officer:</b> {r.by}</div>
+                      <div><b>Prophylaxis / Regimen:</b> {r.next}</div>
+                      <div><b>Rabies Prophylaxis:</b> <span className="text-emerald-700 font-semibold">{r.rabies}</span></div>
+                    </div>
+
+                    <div className="flex items-center justify-between pt-1">
+                      <span className="text-[11px] text-stone-400 font-mono">Synced with Central DAHD Server</span>
+                      <button
+                        onClick={() => showToast(`Health Card for ${r.tag} generated!`, "success")}
+                        className="px-2.5 py-1 bg-[#164430] hover:bg-emerald-900 text-white rounded text-xs font-semibold shadow-xs"
+                      >
+                        Print Health Card
+                      </button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+            </div>
+          )}
+
+          {/* ===================== VIEW 4: DIAGNOSTICS & LABS ===================== */}
+          {activeNav === "lab" && (
+            <div className="bg-white border border-stone-200 rounded-xl p-6 shadow-xs animate-in fade-in duration-200 space-y-5">
+              
+              <div className="pb-4 border-b border-stone-200">
+                <h2 className="text-xl font-bold text-stone-900">Clinical Pathology & Diagnostic Lab Desk</h2>
+                <p className="text-xs text-stone-500">
+                  Real-time hemograms, microbiological swabs, and arterial blood gas panels awaiting veterinary sign-off.
+                </p>
+              </div>
+
+              <div className="space-y-4">
+                {LAB_REPORTS.map((lab) => (
+                  <div key={lab.id} className="p-5 bg-stone-50 border border-stone-200 rounded-xl flex flex-wrap lg:flex-nowrap items-center justify-between gap-4">
+                    <div className="space-y-1 max-w-lg">
+                      <div className="flex items-center gap-2">
+                        <span className="font-mono text-xs font-bold text-stone-700 bg-stone-200 px-2 py-0.5 rounded">
+                          {lab.id}
+                        </span>
+                        <span className="text-xs font-bold text-stone-900">• Case {lab.caseId}</span>
+                        <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-800">
+                          {lab.status}
+                        </span>
+                      </div>
+                      <h3 className="text-sm font-bold text-stone-900">{lab.test} — {lab.animal}</h3>
+                      <div className="text-xs text-stone-600">
+                        Technician: {lab.tech} • Recorded: {lab.time}
+                      </div>
+                      <div className="flex items-center gap-3 text-[11px] font-mono text-stone-700 pt-1">
+                        <span>pH: <b>{lab.ph}</b></span>
+                        <span>pCO2: {lab.pco2}</span>
+                        <span>HCO3: {lab.hco3}</span>
+                        <span>BUN: {lab.bun}</span>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center gap-2">
+                      <button
+                        onClick={() => setSelectedLabReport(lab)}
+                        className="px-3.5 py-2 bg-[#164430] hover:bg-emerald-900 text-white rounded-lg text-xs font-bold flex items-center gap-1.5 shadow-xs"
+                      >
+                        <Eye size={13} /> View Full Panel
+                      </button>
+                      <button
+                        onClick={() => showToast(`Lab report ${lab.id} approved and signed by Dr. Suniti Sen!`, "success")}
+                        className="px-3 py-2 bg-white border border-stone-300 hover:bg-stone-50 text-stone-700 rounded-lg text-xs font-semibold"
+                      >
+                        Sign & Authorize
+                      </button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+            </div>
+          )}
+
+          {/* ===================== VIEW 5: PHARMACY & INVENTORY ===================== */}
+          {activeNav === "pharmacy" && (
+            <div className="bg-white border border-stone-200 rounded-xl p-6 shadow-xs animate-in fade-in duration-200 space-y-5">
+              
+              <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-stone-200">
+                <div>
+                  <h2 className="text-xl font-bold text-stone-900">Hospital Pharmacy & Emergency Fluids Reserve</h2>
+                  <p className="text-xs text-stone-500">
+                    Live inventory ledger of injectable antibiotics, analgesics, biologicals, and IV resuscitation fluids.
+                  </p>
+                </div>
+
+                <button
+                  onClick={() => showToast("Pharmacy requisition order submitted to Central Medical Store!", "success")}
+                  className="px-3.5 py-2 bg-[#164430] hover:bg-emerald-900 text-white rounded-lg text-xs font-bold shadow-xs"
+                >
+                  Generate Reorder Requisition
+                </button>
+              </div>
+
+              <div className="overflow-x-auto border border-stone-200 rounded-lg">
+                <table className="w-full text-left text-xs">
+                  <thead>
+                    <tr className="bg-stone-50 border-b border-stone-200 text-stone-400 font-semibold uppercase tracking-wider text-[10px]">
+                      <th className="py-3 px-3.5">Pharmaceutical Item</th>
+                      <th className="py-3 px-3.5">Therapeutic Category</th>
+                      <th className="py-3 px-3.5">Current Stock</th>
+                      <th className="py-3 px-3.5">Unit Packaging</th>
+                      <th className="py-3 px-3.5">Reserve Threshold</th>
+                      <th className="py-3 px-3.5">Stock Status</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-stone-100 text-stone-700">
+                    {PHARMACY_INVENTORY.map((med) => (
+                      <tr key={med.item} className="hover:bg-stone-50 transition-colors">
+                        <td className="py-3.5 px-3.5 font-bold text-stone-900">{med.item}</td>
+                        <td className="py-3.5 px-3.5 text-stone-600">{med.cat}</td>
+                        <td className="py-3.5 px-3.5 font-mono font-bold text-stone-900">{med.stock}</td>
+                        <td className="py-3.5 px-3.5 text-stone-500">{med.unit}</td>
+                        <td className="py-3.5 px-3.5 text-stone-500">{med.reorder}</td>
+                        <td className="py-3.5 px-3.5">
+                          <span
+                            className={`px-2 py-0.5 rounded text-[10px] font-bold ${
+                              med.status.includes("Low") || med.status.includes("Critical")
+                                ? "bg-red-100 text-red-800 animate-pulse"
+                                : "bg-emerald-100 text-emerald-800"
+                            }`}
+                          >
+                            {med.status}
+                          </span>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+
+            </div>
+          )}
+
+          {/* ===================== VIEW 6: FIELD TELE-TRIAGE ===================== */}
+          {activeNav === "teletriage" && (
+            <div className="bg-white border border-stone-200 rounded-xl p-6 shadow-xs animate-in fade-in duration-200 space-y-5">
+              
+              <div className="pb-4 border-b border-stone-200">
+                <h2 className="text-xl font-bold text-stone-900">Field Tele-Triage & Ambulance Telemetry</h2>
+                <p className="text-xs text-stone-500">
+                  Live connection with mobile ambulances in transit. Review preliminary on-spot photo telemetry and instruct paravets.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                {/* Ambulance Unit 04 Spotlight */}
+                <div className="p-5 bg-stone-50 border border-stone-200 rounded-xl space-y-3">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-bold text-red-700 bg-red-100 px-2 py-0.5 rounded animate-pulse">
+                      ● Active Code Red Transit
+                    </span>
+                    <span className="font-mono text-xs text-stone-500">Speed: 38 km/h</span>
+                  </div>
+
+                  <h3 className="text-sm font-bold text-stone-900">
+                    Mobile Ambulance Unit 04 (Salt Lake SPCA)
+                  </h3>
+                  <p className="text-xs text-stone-600">
+                    Subject: Canine Hind Paw Trauma (#PS-2026-01482). Driver: T. Ghosh. Paravet: Arjun Mukherjee.
+                  </p>
+
+                  <div className="bg-white p-3 rounded-lg border border-stone-200 text-xs space-y-1">
+                    <div><b>Live GPS:</b> 22.6028° N, 88.3719° E (Shyambazar ➔ Salt Lake)</div>
+                    <div><b>ETA to Polyclinic Bay:</b> <span className="font-bold text-red-600">7 Minutes</span></div>
+                    <div><b>Pre-Op Prep:</b> Minor OT 2 reserved; IV crystalloids hung.</div>
+                  </div>
+
+                  <div className="pt-1 flex items-center justify-between">
+                    <button
+                      onClick={() => setSelectedOTCase(INITIAL_CRITICAL[0])}
+                      className="px-3 py-1.5 bg-red-600 hover:bg-red-700 text-white rounded-lg text-xs font-bold"
+                    >
+                      Open OT Prep Checklist
+                    </button>
+                    <button
+                      onClick={() => showToast("Connecting voice radio to Ambulance Unit 04...", "success")}
+                      className="px-3 py-1.5 bg-white border border-stone-300 hover:bg-stone-50 text-stone-700 rounded-lg text-xs font-semibold"
+                    >
+                      Radio Comms
+                    </button>
+                  </div>
+                </div>
+
+                {/* Hydraulic Unit 01 Spotlight */}
+                <div className="p-5 bg-stone-50 border border-stone-200 rounded-xl space-y-3">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-bold text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded">
+                      ● Bovine Heavy Lift Van 01
+                    </span>
+                    <span className="font-mono text-xs text-stone-500">Standby at Rajarhat Depot</span>
+                  </div>
+
+                  <h3 className="text-sm font-bold text-stone-900">
+                    Heavy Hydraulic Crane Van (3.0-Ton Hoist)
+                  </h3>
+                  <p className="text-xs text-stone-600">
+                    Operator: Subhashish Roy. Equipped for downer cattle, highway highway trauma, and equine sling transit.
+                  </p>
+
+                  <div className="bg-white p-3 rounded-lg border border-stone-200 text-xs space-y-1">
+                    <div><b>Stationed At:</b> Rajarhat Central Gaushala Depot</div>
+                    <div><b>Equipment Check:</b> Hydraulic hoist certified; bovine sling sanitized.</div>
+                    <div><b>Ready for Dispatch:</b> Average suburban highway reach 25 mins.</div>
+                  </div>
+
+                  <div className="pt-1 flex items-center justify-between">
+                    <button
+                      onClick={() => showToast("Hydraulic Van 01 alerted for highway standby.", "success")}
+                      className="px-3 py-1.5 bg-[#164430] hover:bg-emerald-900 text-white rounded-lg text-xs font-bold"
+                    >
+                      Dispatch on Standby
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          )}
+
+        </main>
+
+      </div>
+
+      {/* ===================== MODAL: NEW CLINICAL INTAKE ===================== */}
+      {showIntakeModal && (
+        <div className="fixed inset-0 bg-black/60 backdrop-blur-xs z-[100] flex items-center justify-center p-4 animate-in fade-in duration-200">
+          <div className="bg-white rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl border border-stone-300">
+            
+            <div className="bg-[#164430] text-white p-5 flex items-center justify-between">
+              <div>
+                <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-200">
+                  New Emergency Admission
+                </span>
+                <h3 className="text-base font-bold text-white mt-0.5">
+                  Clinical Intake & Examination Docket
+                </h3>
+              </div>
+              <button
+                onClick={() => setShowIntakeModal(false)}
+                className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white"
+              >
+                <X size={18} />
+              </button>
+            </div>
+
+            <form onSubmit={handleCreateIntake} className="p-6 space-y-4 text-xs">
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-xs font-bold text-stone-700 mb-1">Species</label>
+                  <select
+                    value={intakeSpecies}
+                    onChange={(e) => setIntakeSpecies(e.target.value)}
+                    className="w-full p-2 bg-stone-50 border border-stone-300 rounded-lg"
+                  >
+                    <option value="Canine">Canine (Dog)</option>
+                    <option value="Bovine">Bovine (Cow / Bull)</option>
+                    <option value="Feline">Feline (Cat)</option>
+                    <option value="Caprine">Caprine (Goat)</option>
+                    <option value="Equine">Equine (Horse)</option>
+                    <option value="Avian">Avian (Bird)</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-xs font-bold text-stone-700 mb-1">Breed / Identifier</label>
+                  <input
+                    type="text"
+                    value={intakeBreed}
+                    onChange={(e) => setIntakeBreed(e.target.value)}
+                    className="w-full p-2 bg-stone-50 border border-stone-300 rounded-lg"
+                    placeholder="e.g. Street Indie, Gir Cow"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-stone-700 mb-1">Incident / Origin Location</label>
+                <input
+                  type="text"
+                  value={intakeLoc}
+                  onChange={(e) => setIntakeLoc(e.target.value)}
+                  className="w-full p-2 bg-stone-50 border border-stone-300 rounded-lg"
+                  required
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-stone-700 mb-1">Clinical Pathology & Wounds</label>
+                <textarea
+                  rows={2}
+                  value={intakeCond}
+                  onChange={(e) => setIntakeCond(e.target.value)}
+                  className="w-full p-2 bg-stone-50 border border-stone-300 rounded-lg"
+                  required
+                />
+              </div>
+
+              <div className="grid grid-cols-3 gap-3">
+                <div>
+                  <label className="block text-xs font-bold text-stone-700 mb-1">Triage Priority</label>
+                  <select
+                    value={intakePri}
+                    onChange={(e) => setIntakePri(e.target.value)}
+                    className="w-full p-2 bg-stone-50 border border-stone-300 rounded-lg"
+                  >
+                    <option value="Critical">Critical (Code Red)</option>
+                    <option value="Urgent">Urgent</option>
+                    <option value="Routine">Routine</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-xs font-bold text-stone-700 mb-1">Body Temp (°C)</label>
+                  <input
+                    type="text"
+                    value={intakeTemp}
+                    onChange={(e) => setIntakeTemp(e.target.value)}
+                    className="w-full p-2 bg-stone-50 border border-stone-300 rounded-lg"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-bold text-stone-700 mb-1">Heart Rate</label>
+                  <input
+                    type="text"
+                    value={intakeHr}
+                    onChange={(e) => setIntakeHr(e.target.value)}
+                    className="w-full p-2 bg-stone-50 border border-stone-300 rounded-lg"
+                  />
+                </div>
+              </div>
+
+              <div className="pt-3 border-t border-stone-200 flex justify-end gap-2">
+                <button
+                  type="button"
+                  onClick={() => setShowIntakeModal(false)}
+                  className="px-4 py-2 border border-stone-300 rounded-lg text-stone-700 hover:bg-stone-50 font-semibold"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  className="px-5 py-2 bg-[#164430] hover:bg-emerald-900 text-white rounded-lg font-bold shadow-xs"
+                >
+                  Confirm Admission
+                </button>
+              </div>
+            </form>
+
+          </div>
+        </div>
+      )}
+
+      {/* ===================== MODAL: PRESCRIPTION PAD ===================== */}
+      {selectedPrescribeCase && (
+        <div className="fixed inset-0 bg-black/60 backdrop-blur-xs z-[100] flex items-center justify-center p-4 animate-in fade-in duration-200">
+          <div className="bg-white rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl border border-stone-300">
+            
+            <div className="bg-[#164430] text-white p-5 flex items-center justify-between">
+              <div>
+                <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-200">
+                  Government Veterinary Medical Prescription
+                </span>
+                <h3 className="text-base font-bold text-white mt-0.5">
+                  Rx Treatment Plan — {selectedPrescribeCase.id}
+                </h3>
+              </div>
+              <button
+                onClick={() => setSelectedPrescribeCase(null)}
+                className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white"
+              >
+                <X size={18} />
+              </button>
+            </div>
+
+            <form onSubmit={handleSavePrescription} className="p-6 space-y-4 text-xs">
+              <div className="bg-stone-50 p-3 rounded-lg border border-stone-200 space-y-1">
+                <div><b>Patient:</b> {selectedPrescribeCase.species} ({selectedPrescribeCase.breed})</div>
+                <div><b>Condition:</b> {selectedPrescribeCase.cond}</div>
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-stone-700 mb-1">
+                  1. Antibiotic / Antimicrobial Regimen
+                </label>
+                <input
+                  type="text"
+                  value={rxDrug}
+                  onChange={(e) => setRxDrug(e.target.value)}
+                  className="w-full p-2.5 bg-stone-50 border border-stone-300 rounded-lg"
+                  required
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-stone-700 mb-1">
+                  2. NSAID / Analgesic / Fluid Plan
+                </label>
+                <input
+                  type="text"
+                  value={rxNsaid}
+                  onChange={(e) => setRxNsaid(e.target.value)}
+                  className="w-full p-2.5 bg-stone-50 border border-stone-300 rounded-lg"
+                  required
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-stone-700 mb-1">
+                  3. Wound Care SOP & Paravet Nursing Instructions
+                </label>
+                <textarea
+                  rows={2}
+                  value={rxInstructions}
+                  onChange={(e) => setRxInstructions(e.target.value)}
+                  className="w-full p-2.5 bg-stone-50 border border-stone-300 rounded-lg"
+                />
+              </div>
+
+              <div className="text-[11px] text-stone-500 pt-1">
+                Authorized by: <b>Dr. Suniti Sen</b> (VCI Reg #WB-VET-8491)
+              </div>
+
+              <div className="pt-3 border-t border-stone-200 flex justify-end gap-2">
+                <button
+                  type="button"
+                  onClick={() => setSelectedPrescribeCase(null)}
+                  className="px-4 py-2 border border-stone-300 rounded-lg text-stone-700 hover:bg-stone-50 font-semibold"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  className="px-5 py-2 bg-[#164430] hover:bg-emerald-900 text-white rounded-lg font-bold shadow-xs"
+                >
+                  Sign & Save Prescription
+                </button>
+              </div>
+            </form>
+
+          </div>
+        </div>
+      )}
+
+      {/* ===================== MODAL: OT SURGICAL PREP ===================== */}
+      {selectedOTCase && (
+        <div className="fixed inset-0 bg-black/60 backdrop-blur-xs z-[100] flex items-center justify-center p-4 animate-in fade-in duration-200">
+          <div className="bg-white rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl border border-stone-300">
+            
+            <div className="bg-red-700 text-white p-5 flex items-center justify-between">
+              <div>
+                <span className="text-[10px] font-bold uppercase tracking-wider text-red-200">
+                  Code Red Surgical Intervention
+                </span>
+                <h3 className="text-base font-bold text-white mt-0.5">
+                  Operating Theater Pre-Op Checklist — {selectedOTCase.id}
+                </h3>
+              </div>
+              <button
+                onClick={() => setSelectedOTCase(null)}
+                className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white"
+              >
+                <X size={18} />
+              </button>
+            </div>
+
+            <div className="p-6 space-y-4 text-xs">
+              <div className="bg-red-50 p-3 rounded-lg border border-red-200 text-red-900 space-y-1">
+                <div className="font-bold">Subject: {selectedOTCase.species}</div>
+                <div>Condition: {selectedOTCase.condition || selectedOTCase.cond}</div>
+              </div>
+
+              <div className="space-y-2">
+                <label className="flex items-center gap-2 p-2 rounded bg-stone-50 border border-stone-200 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={otFastChecked}
+                    onChange={(e) => setOtFastChecked(e.target.checked)}
+                    className="w-4 h-4 text-emerald-600 rounded"
+                  />
+                  <span>1. Pre-Op Fasting & Aspiration Risk Verified</span>
+                </label>
+
+                <label className="flex items-center gap-2 p-2 rounded bg-stone-50 border border-stone-200 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={otIvChecked}
+                    onChange={(e) => setOtIvChecked(e.target.checked)}
+                    className="w-4 h-4 text-emerald-600 rounded"
+                  />
+                  <span>2. Cephalic IV Catheter Placed & Ringers Lactate Infusion Running</span>
+                </label>
+
+                <label className="flex items-center gap-2 p-2 rounded bg-stone-50 border border-stone-200 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={otConsentChecked}
+                    onChange={(e) => setOtConsentChecked(e.target.checked)}
+                    className="w-4 h-4 text-emerald-600 rounded"
+                  />
+                  <span>3. Statutory Emergency Surgical Authorization Under PCA Act</span>
+                </label>
+
+                <label className="flex items-center gap-2 p-2 rounded bg-stone-50 border border-stone-200 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={otAnesthesiaChecked}
+                    onChange={(e) => setOtAnesthesiaChecked(e.target.checked)}
+                    className="w-4 h-4 text-emerald-600 rounded"
+                  />
+                  <span>4. Isoflurane Vaporizer & Atropine Emergency Pre-Med Loaded</span>
+                </label>
+              </div>
+
+              <div className="pt-3 border-t border-stone-200 flex justify-end gap-2">
+                <button
+                  type="button"
+                  onClick={() => setSelectedOTCase(null)}
+                  className="px-4 py-2 border border-stone-300 rounded-lg text-stone-700 hover:bg-stone-50 font-semibold"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="button"
+                  onClick={handleConfirmOT}
+                  className="px-5 py-2 bg-red-600 hover:bg-red-700 text-white rounded-lg font-bold shadow-xs"
+                >
+                  Authorize OT Staging
+                </button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      )}
+
+      {/* ===================== MODAL: LAB REPORT VIEWER ===================== */}
+      {selectedLabReport && (
+        <div className="fixed inset-0 bg-black/60 backdrop-blur-xs z-[100] flex items-center justify-center p-4 animate-in fade-in duration-200">
+          <div className="bg-white rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl border border-stone-300">
+            
+            <div className="bg-stone-900 text-white p-5 flex items-center justify-between">
+              <div>
+                <span className="text-[10px] font-bold uppercase tracking-wider text-amber-300">
+                  Pathology Diagnostic Laboratory
+                </span>
+                <h3 className="text-base font-bold text-white mt-0.5">
+                  {selectedLabReport.test}
+                </h3>
+              </div>
+              <button
+                onClick={() => setSelectedLabReport(null)}
+                className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white"
+              >
+                <X size={18} />
+              </button>
+            </div>
+
+            <div className="p-6 space-y-4 text-xs">
+              <div className="bg-stone-50 p-3 rounded-lg border border-stone-200 space-y-1">
+                <div><b>Lab ID:</b> {selectedLabReport.id} • <b>Case:</b> {selectedLabReport.caseId}</div>
+                <div><b>Animal:</b> {selectedLabReport.animal}</div>
+                <div><b>Status:</b> {selectedLabReport.status}</div>
+              </div>
+
+              <div className="border border-stone-200 rounded-lg overflow-hidden">
+                <table className="w-full text-left">
+                  <thead className="bg-stone-100 text-stone-600 text-[10px] uppercase font-bold">
+                    <tr>
+                      <th className="p-2">Parameter</th>
+                      <th className="p-2">Measured Value</th>
+                      <th className="p-2">Normal Range</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-stone-100 font-mono">
+                    <tr><td className="p-2 font-sans font-bold">Blood pH</td><td className="p-2 text-red-600 font-bold">{selectedLabReport.ph}</td><td className="p-2 text-stone-400">7.31 - 7.42</td></tr>
+                    <tr><td className="p-2 font-sans font-bold">pCO2</td><td className="p-2">{selectedLabReport.pco2}</td><td className="p-2 text-stone-400">32 - 40 mmHg</td></tr>
+                    <tr><td className="p-2 font-sans font-bold">HCO3</td><td className="p-2 text-red-600 font-bold">{selectedLabReport.hco3}</td><td className="p-2 text-stone-400">20 - 24 mEq/L</td></tr>
+                    <tr><td className="p-2 font-sans font-bold">Blood Urea (BUN)</td><td className="p-2 text-red-600 font-bold">{selectedLabReport.bun}</td><td className="p-2 text-stone-400">10 - 25 mg/dL</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div className="bg-amber-50 p-3 rounded-lg border border-amber-200 text-amber-900 leading-snug">
+                <b>Clinical Pathologist Note:</b> Severe metabolic acidosis with compensatory hyperventilation. Immediate sodium bicarbonate infusion indicated.
+              </div>
+
+              <div className="pt-3 border-t border-stone-200 flex justify-end gap-2">
+                <button
+                  type="button"
+                  onClick={() => setSelectedLabReport(null)}
+                  className="px-4 py-2 border border-stone-300 rounded-lg text-stone-700 hover:bg-stone-50 font-semibold"
+                >
+                  Close
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    showToast("Lab report signed and attached to clinical record!", "success");
+                    setSelectedLabReport(null);
+                  }}
+                  className="px-5 py-2 bg-[#164430] hover:bg-emerald-900 text-white rounded-lg font-bold shadow-xs"
+                >
+                  Sign & File Report
+                </button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      )}
+
+      {/* ===================== TOAST NOTIFICATIONS ===================== */}
+      {toast && (
+        <div className="fixed bottom-6 right-6 z-[120] animate-in slide-in-from-bottom-5 fade-in duration-300">
+          <div className="bg-slate-900 text-white px-4 py-3 rounded-xl shadow-2xl border border-slate-700 flex items-center gap-3 text-xs">
+            <CheckCircle2 size={16} className="text-emerald-400 shrink-0" />
+            <span className="font-medium">{toast.message}</span>
+            <button onClick={() => setToast(null)} className="text-slate-400 hover:text-white ml-2">
+              <X size={14} />
             </button>
           </div>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-function CasesTable() {
-  const [q, setQ] = useState("");
-  const [filter, setFilter] = useState("All Statuses");
-  const statuses = ["All Statuses", ...new Set(cases.map((c) => c.status))];
-  const rows = useMemo(
-    () =>
-      cases.filter(
-        (c) =>
-          (filter === "All Statuses" || c.status === filter) &&
-          `${c.id} ${c.species} ${c.breed} ${c.cond} ${c.loc}`.toLowerCase().includes(q.toLowerCase())
-      ),
-    [q, filter]
-  );
-  return (
-    <section className="bg-white border border-stone-200 rounded-lg overflow-hidden">
-      <div className="flex flex-wrap items-start justify-between gap-3 p-5">
-        <div>
-          <h2 className="text-[17px] font-medium text-stone-900 leading-snug">Assigned Cases —<br />Clinical Ledger</h2>
-          <p className="text-[11px] text-stone-500 mt-1 max-w-[220px]">Active caseload under supervisory watch of Dr. Suniti Sen</p>
         </div>
-        <div className="flex gap-2">
-          <label className="flex items-center gap-2 px-3 py-2 border border-stone-200 rounded-md text-[12px] bg-stone-50 w-52">
-            <Search size={13} className="text-stone-400" />
-            <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Filter ID, species, symptom..." className="bg-transparent outline-none w-full" />
-          </label>
-          <select value={filter} onChange={(e) => setFilter(e.target.value)} className="px-3 py-2 border border-stone-200 rounded-md text-[12px] bg-stone-50">
-            {statuses.map((s) => <option key={s}>{s}</option>)}
-          </select>
-        </div>
-      </div>
-      <div className="overflow-x-auto">
-        <table className="w-full text-[12px] text-left">
-          <thead>
-            <tr className="bg-stone-50 border-y border-stone-200 text-[10px] uppercase text-stone-500">
-              {["Case ID", "Animal Species", "Location", "Condition", "Priority", "Status"].map((h) => (
-                <th key={h} className="px-4 py-2.5 font-medium">{h}</th>
-              ))}
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-stone-100">
-            {rows.map((c) => (
-              <tr key={c.id} className="hover:bg-stone-50">
-                <td className="px-4 py-3 font-medium text-stone-900 whitespace-nowrap">{c.id}</td>
-                <td className="px-4 py-3">{c.species}<div className="text-[10px] text-stone-500">({c.breed})</div></td>
-                <td className="px-4 py-3 text-stone-700">{c.loc}</td>
-                <td className="px-4 py-3 text-stone-800">{c.cond}</td>
-                <td className="px-4 py-3">
-                  <span className={`text-[10px] font-medium px-2 py-1 rounded border ${priStyle[c.pri]}`}>{c.pri}</span>
-                </td>
-                <td className={`px-4 py-3 ${statusStyle[c.status] || "text-stone-700"}`}>{c.status}</td>
-              </tr>
-            ))}
-            {!rows.length && (
-              <tr><td colSpan={6} className="px-4 py-8 text-center text-stone-500">No cases match this filter. Clear the search or choose All Statuses.</td></tr>
-            )}
-          </tbody>
-        </table>
-      </div>
-      <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-3 border-t border-stone-200 text-[11px] text-stone-500">
-        <span>Showing {rows.length} of 14 assigned cases in current duty rotation</span>
-        <button className="flex items-center gap-2 text-stone-800 hover:underline"><Download size={13} /> Download Ledger Gazette (CSV)</button>
-        <div className="flex items-center gap-2">
-          <button className="p-1.5 border border-stone-200 rounded" aria-label="Previous page"><ChevronLeft size={12} /></button>
-          <span>Page 1 of 3</span>
-          <button className="p-1.5 border border-stone-200 rounded" aria-label="Next page"><ChevronRight size={12} /></button>
-        </div>
-      </div>
-    </section>
-  );
-}
+      )}
 
-function Schedule() {
-  return (
-    <aside className="bg-white border border-stone-200 rounded-lg">
-      <div className="flex items-center justify-between p-5 border-b border-stone-200">
-        <div>
-          <h2 className="text-[15px] font-medium text-stone-900">Today's Clinical Schedule</h2>
-          <p className="text-[11px] text-stone-500 mt-0.5">Friday, 24 October 2026</p>
-        </div>
-        <span className="text-[10px] px-2 py-1 rounded bg-stone-100 text-stone-600">On Duty</span>
-      </div>
-      <ol className="p-5 space-y-4">
-        {schedule.map((s) => (
-          <li key={s.time} className="flex gap-3">
-            <div className={`w-6 h-6 shrink-0 rounded-full grid place-items-center ${
-              s.active ? "text-white" : s.state === "Done" ? "bg-emerald-50 text-emerald-600" : "bg-stone-50 text-stone-400 border border-stone-200"
-            }`} style={s.active ? { background: G } : undefined}>
-              <s.icon size={13} />
-            </div>
-            <div className={`flex-1 ${s.active ? "border border-stone-200 rounded-md p-3 bg-stone-50 -mt-1" : ""}`}>
-              <div className="flex items-center justify-between text-[11px] text-stone-500">
-                <span className="font-medium text-stone-700">{s.time}</span>
-                <span className={s.active ? "text-[9px] font-semibold px-1.5 py-0.5 rounded bg-stone-200 text-stone-700" : ""}>{s.state}</span>
-              </div>
-              <div className="text-[13px] font-medium text-stone-900 mt-0.5">{s.title}</div>
-              <p className="text-[11px] text-stone-500 mt-0.5 leading-snug">{s.desc}</p>
-            </div>
-          </li>
-        ))}
-      </ol>
-    </aside>
-  );
-}
-
-function Registry() {
-  return (
-    <section className="bg-white border border-stone-200 rounded-lg overflow-hidden">
-      <div className="flex flex-wrap items-start justify-between gap-3 p-5">
-        <div>
-          <h2 className="text-[17px] font-medium text-stone-900">Recent Animal Health Records & Patient Registry</h2>
-          <p className="text-[11px] text-stone-500 mt-1">Validated clinical histories, microchip IDs, and ongoing pharmacological regimens</p>
-        </div>
-        <div className="flex flex-col gap-2">
-          <label className="flex items-center gap-2 px-3 py-2 border border-stone-200 rounded-md text-[12px] bg-stone-50 w-60">
-            <Search size={13} className="text-stone-400" />
-            <input placeholder="Microchip #, Tag ID, or Owner..." className="bg-transparent outline-none w-full" />
-          </label>
-          <select className="px-3 py-2 border border-stone-200 rounded-md text-[12px] bg-stone-50 w-40">
-            <option>All Species</option><option>Bovine</option><option>Canine</option><option>Caprine</option><option>Equine</option>
-          </select>
-        </div>
-      </div>
-      <div className="overflow-x-auto">
-        <table className="w-full text-[12px] text-left">
-          <thead>
-            <tr className="bg-stone-50 border-y border-stone-200 text-[10px] uppercase text-stone-500">
-              {["Animal ID / Tag #", "Species & Breed", "Caretaker / Reporter", "Primary Diagnosis", "Last Clinical Visit", "Next Action / Regimen", "Dossier"].map((h) => (
-                <th key={h} className="px-4 py-2.5 font-medium">{h}</th>
-              ))}
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-stone-100">
-            {records.map((r) => (
-              <tr key={r.tag} className="hover:bg-stone-50">
-                <td className="px-4 py-4 font-medium text-stone-900 whitespace-nowrap">{r.tag}</td>
-                <td className="px-4 py-4">{r.species}<div className="text-[10px] text-stone-500">({r.breed})</div></td>
-                <td className="px-4 py-4 text-stone-700">{r.owner}</td>
-                <td className="px-4 py-4 text-stone-800">{r.dx}</td>
-                <td className="px-4 py-4 whitespace-nowrap">{r.visit}<div className="text-[10px] text-stone-500">({r.by})</div></td>
-                <td className="px-4 py-4 text-stone-700">{r.next}</td>
-                <td className="px-4 py-4">
-                  <button className="px-3 py-1.5 border border-stone-300 rounded text-[11px] text-stone-700 hover:bg-stone-100">Medical Record</button>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-3 border-t border-stone-200 bg-stone-50 text-[11px] text-stone-500">
-        <span className="flex items-center gap-2">
-          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-          Total active registered animals in jurisdiction: <b className="text-stone-700">3,428</b> • Fully synced with National INAPH Database
-        </span>
-        <span>Displaying latest 4 admissions</span>
-        <button className="flex items-center gap-1.5 text-stone-800 font-medium hover:underline">View Complete Master Registry <ArrowRight size={12} /></button>
-      </div>
-    </section>
-  );
-}
-
-/* ----------------------------- page ----------------------------- */
-function VeterinaryDashboard() {
-  return (
-    <div className="flex min-h-screen text-stone-800" style={{ background: "#f6f5f1", fontFamily: "'Inter', system-ui, sans-serif" }}>
-      <Sidebar />
-      <div className="flex-1 min-w-0 flex flex-col">
-        <TopBar />
-        <main className="p-6 space-y-5 max-w-[1200px] w-full">
-          <div className="flex flex-wrap items-start justify-between gap-4">
-            <div>
-              <div className="flex items-center gap-3">
-                <h1 className="text-[22px] font-semibold text-stone-900">Veterinary Clinical Dashboard</h1>
-                <span className="text-[10px] px-2 py-0.5 border border-stone-300 rounded bg-white text-stone-600">Ward 1–28 Grid</span>
-              </div>
-              <p className="text-[12px] text-stone-500 mt-1 max-w-md">
-                Inpatient triage, surgical schedule, diagnostic reviews, and assigned field emergency cases across Kolkata & North 24 Parganas.
-              </p>
-            </div>
-            <div className="flex gap-2">
-              <button className="flex items-center gap-2 px-4 py-2 bg-white border border-stone-300 rounded-md text-[13px] hover:bg-stone-50">
-                <Printer size={14} /> Export Daily Registry (PDF)
-              </button>
-              <button className="flex items-center gap-2 px-4 py-2 rounded-md text-[13px] text-white font-medium hover:opacity-90" style={{ background: G }}>
-                <Plus size={14} /> New Clinical Intake / Tele-Triage
-              </button>
-            </div>
-          </div>
-
-          <Stats />
-          <CriticalPanel />
-
-          <div className="grid grid-cols-1 xl:grid-cols-[1fr_340px] gap-5 items-start">
-            <CasesTable />
-            <Schedule />
-          </div>
-
-          <Registry />
-        </main>
-      </div>
     </div>
   );
 }
 
 return VeterinaryDashboard;
 })();
-
 /* ============================= MOBILE VIEW ============================= */
 const MobileVeterinary = (() => {
 

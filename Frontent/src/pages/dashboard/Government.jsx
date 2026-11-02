@@ -920,6 +920,13 @@ function GovernmentOperationsDashboard() {
 
           {/* Quick Search & Pro Actions */}
           <div className="flex items-center gap-2.5 flex-shrink-0">
+            <a
+              href="/"
+              className="px-3 py-1.5 rounded-xl border border-stone-200 bg-white hover:bg-stone-50 text-stone-700 text-xs font-semibold flex items-center gap-1.5 transition-all shadow-xs"
+            >
+              <Icon n="arrow_back" c="text-[14px]" />
+              <span className="hidden sm:inline">Return to Portal</span>
+            </a>
             {/* Global Search Bar (Spotlight Trigger) */}
             <div className="relative w-48 sm:w-56 lg:w-64 hidden md:block">
               <button

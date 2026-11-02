@@ -55,6 +55,7 @@ export default function Login() {
   const fillDemo = (type) => {
     if (type === 'admin') { setUsername('admin'); setPassword('admin123'); }
     if (type === 'vet') { setUsername('vet1'); setPassword('vet123'); }
+    if (type === 'ngo') { setUsername('ngo1'); setPassword('ngo123'); }
     if (type === 'farmer') { setUsername('farmer1'); setPassword('farmer123'); }
   };
 
@@ -200,18 +201,22 @@ export default function Login() {
               <div className="h-px flex-1 bg-slate-200"></div>
             </div>
             
-            <div className="grid grid-cols-3 gap-3">
-              <button onClick={() => fillDemo('farmer')} className="flex flex-col items-center gap-1.5 py-3 bg-white hover:bg-amber-50 border border-slate-200 hover:border-amber-400 rounded-2xl text-slate-600 hover:text-amber-700 hover:-translate-y-1 transition-all shadow-sm hover:shadow-md">
-                <Tractor size={20} className="text-amber-500" />
-                <span className="text-[11px] font-bold">Farmer</span>
+            <div className="grid grid-cols-4 gap-2">
+              <button onClick={() => fillDemo('farmer')} type="button" className="flex flex-col items-center gap-1.5 py-3 bg-white hover:bg-amber-50 border border-slate-200 hover:border-amber-400 rounded-2xl text-slate-600 hover:text-amber-700 hover:-translate-y-1 transition-all shadow-sm hover:shadow-md">
+                <Tractor size={18} className="text-amber-500" />
+                <span className="text-[10px] font-bold">Citizen</span>
               </button>
-              <button onClick={() => fillDemo('vet')} className="flex flex-col items-center gap-1.5 py-3 bg-white hover:bg-blue-50 border border-slate-200 hover:border-blue-400 rounded-2xl text-slate-600 hover:text-blue-700 hover:-translate-y-1 transition-all shadow-sm hover:shadow-md">
-                <HeartPulse size={20} className="text-blue-500" />
-                <span className="text-[11px] font-bold">Vet</span>
+              <button onClick={() => fillDemo('vet')} type="button" className="flex flex-col items-center gap-1.5 py-3 bg-white hover:bg-blue-50 border border-slate-200 hover:border-blue-400 rounded-2xl text-slate-600 hover:text-blue-700 hover:-translate-y-1 transition-all shadow-sm hover:shadow-md">
+                <HeartPulse size={18} className="text-blue-500" />
+                <span className="text-[10px] font-bold">Vet Doctor</span>
               </button>
-              <button onClick={() => fillDemo('admin')} className="flex flex-col items-center gap-1.5 py-3 bg-white hover:bg-emerald-50 border border-slate-200 hover:border-emerald-400 rounded-2xl text-slate-600 hover:text-emerald-700 hover:-translate-y-1 transition-all shadow-sm hover:shadow-md">
-                <Shield size={20} className="text-emerald-500" />
-                <span className="text-[11px] font-bold">Admin</span>
+              <button onClick={() => fillDemo('ngo')} type="button" className="flex flex-col items-center gap-1.5 py-3 bg-white hover:bg-teal-50 border border-slate-200 hover:border-teal-400 rounded-2xl text-slate-600 hover:text-teal-700 hover:-translate-y-1 transition-all shadow-sm hover:shadow-md">
+                <ShieldCheck size={18} className="text-teal-500" />
+                <span className="text-[10px] font-bold">NGO Rescue</span>
+              </button>
+              <button onClick={() => fillDemo('admin')} type="button" className="flex flex-col items-center gap-1.5 py-3 bg-white hover:bg-emerald-50 border border-slate-200 hover:border-emerald-400 rounded-2xl text-slate-600 hover:text-emerald-700 hover:-translate-y-1 transition-all shadow-sm hover:shadow-md">
+                <Shield size={18} className="text-emerald-500" />
+                <span className="text-[10px] font-bold">Govt Admin</span>
               </button>
             </div>
           </div>

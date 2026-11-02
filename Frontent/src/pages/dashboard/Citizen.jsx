@@ -1,4 +1,11 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
+import {
+  AlertTriangle, Phone, Shield, MapPin, Building2, Clock, CheckCircle2, Search,
+  ArrowRight, ArrowLeft, Camera, Upload, ExternalLink, Calendar, Stethoscope,
+  HeartPulse, User, Filter, Eye, Activity, Bell, FileText, ChevronRight, X,
+  Sparkles, Download, Check, RefreshCw, Compass, Map, Navigation, ShieldCheck,
+  HelpCircle, Info, PhoneCall, AlertCircle, Radio, Car, Bed, Flame
+} from "lucide-react";
 
 /* =========================================================================
  * Citizen Dashboard — ONE merged responsive file
@@ -42,291 +49,1699 @@ function useIsMobile() {
   return isMobile;
 }
 
-/* ---------- Data ---------- */
-const NAV = ["Dashboard", "Report Animal", "My Cases", "Nearby Services", "Veterinary Services", "Rescue Network", "Advisories", "Notifications", "Profile", "Help & Support"];
-
-const SERVICES = [
-  ["📷", "Report Animal", "Submit immediate geo-tagged incident report"],
-  ["📍", "Track Case", "Follow live clinical stage, ambulance ETA, and more"],
-  ["🏥", "Nearby Veterinary", "Locate government polyclinics, dispensaries"],
-  ["🤝", "Rescue Support", "Contact verified local SPCA, KMC squads and NGOs"],
-  ["🩺", "Animal Health", "Rabies protocols, first-aid SOPs, bite care"],
-  ["☎", "Emergency Contacts", "State 24x7 helpline 1962, municipal control room"],
+/* ---------- Desktop Data & Implementation ---------- */
+const INITIAL_CASES = [
+  {
+    id: "PS-2026-01482",
+    animal: "Canine (Indie Stray)",
+    species: "Canine",
+    note: "Hind paw trauma & open fracture with arterial bleed",
+    place: "Shyambazar 5-Point Crossing",
+    ward: "Ward 12, North Kolkata",
+    near: "Near Tram Depot Exit Gate",
+    when: "Today, 08:30 AM",
+    src: "Citizen Photo & GPS Lock",
+    status: "Transit to Polyclinic",
+    stageNum: 5,
+    tone: "amber",
+    unit: "Field Response Unit 04",
+    team: "Salt Lake SPCA Division",
+    responder: "Arjun Mukherjee (KMC-VET-0982)",
+    phone: "+91 98301 22910",
+    lat: "22.6028° N",
+    lng: "88.3719° E",
+    severity: "Critical (Grade 1)",
+    photo: "https://lh3.googleusercontent.com/aida/AEtjO1Uu8vYeH4UipY1zIGPDWSGhRNzOLYjhjiUpbsFXyrGqHXWCybPg1PlckJhmxjjtqIYCVX81a9gIhPEbUEt3hrPxTq1FKyrve7fT6XV_NrnpYEZDl5qscqb5K7kVH4gKW4ylVRaIieveGE8rqMJWJOP45vIsShW4hBpTjwTIB02nZzfMnn2qU8yaWpJb9zxmeBhFt9on01-Z_S0veP_xY11yDGrSy8HvEmyDdF-wsH22Tw8473heBECl-Q"
+  },
+  {
+    id: "PS-2026-01509",
+    animal: "Bovine (Indigenous Gir Cow)",
+    species: "Bovine",
+    note: "Deep horn basal avulsion laceration with myiasis; stable vitals",
+    place: "VIP Road Near Kestopur Bridge",
+    ward: "Ward 29, North-East Outer",
+    near: "Northbound Service Lane opposite Gate 4",
+    when: "Yesterday, 04:15 PM",
+    src: "Citizen Photo Upload",
+    status: "Under Veterinary Care",
+    stageNum: 6,
+    tone: "emerald",
+    unit: "Belgharia Triage Squad",
+    team: "Dr. Amitava Roy (V.O.)",
+    responder: "Dr. Amitava Roy (V.O.)",
+    phone: "+91 98310 99420",
+    lat: "22.5851° N",
+    lng: "88.4052° E",
+    severity: "Urgent (Grade 2)",
+    photo: null
+  },
+  {
+    id: "PS-2026-01514",
+    animal: "Feline (Domestic Indie Cat)",
+    species: "Feline",
+    note: "Suspected ingestion toxicosis; dehydrated, hypothermic",
+    place: "CIT Road Scheme IV-M",
+    ward: "Ward 33, Beleghata",
+    near: "Opposite CIT Park Community Centre",
+    when: "Yesterday, 11:20 AM",
+    src: "Field Inspection Intake",
+    status: "Resolved & Discharged",
+    stageNum: 7,
+    tone: "blue",
+    unit: "Beleghata Ward Squad",
+    team: "Paravet T. Roy (Ward 33)",
+    responder: "Paravet T. Roy",
+    phone: "+91 98322 10834",
+    lat: "22.5682° N",
+    lng: "88.3845° E",
+    severity: "Moderate",
+    photo: null
+  },
+  {
+    id: "PS-2026-01479",
+    animal: "Caprine (Bengal Goat)",
+    species: "Caprine",
+    note: "Acute ruminal tympany (bloat); stomach tube aspiration complete",
+    place: "Rajarhat Expressway Corridor",
+    ward: "Rajarhat Rural Node",
+    near: "Panchayat Office Junction",
+    when: "28 Oct 2026",
+    src: "Pashu Mitra Helpline",
+    status: "Resolved & Released",
+    stageNum: 7,
+    tone: "blue",
+    unit: "Rural Mobile Ambulance 02",
+    team: "Dr. Suniti Sen (State Vet)",
+    responder: "Dr. Suniti Sen",
+    phone: "+91 98304 88120",
+    lat: "22.6210° N",
+    lng: "88.4610° E",
+    severity: "Stabilized",
+    photo: null
+  }
 ];
 
-const CASES = [
-  { id: "PS-2026-01482", animal: "Canine (Indie Stray)", note: "Hind paw trauma / mobility loss", place: "Shyambazar 5-Point Crossing", near: "Near Tram Depot, Ward 12", when: "Today, 08:30 AM", src: "Telemetry GPS Lock", status: "Rescue In Progress", tone: "a", unit: "Field Response Unit 04", team: "Salt Lake SPCA Division", cta: "Track" },
-  { id: "PS-2026-01509", animal: "Bovine (Indigenous Cow)", note: "Deep horn laceration / stable", place: "VIP Road Near Kestopur Bridge", near: "Northbound Service Lane", when: "Yesterday, 04:15 PM", src: "Citizen Photo Upload", status: "✓ Under Veterinary Care", tone: "b", unit: "Belgharia Triage Squad", team: "Dr. Amitava Roy (V.O.)", cta: "View" },
+const TELEMETRY_STAGES = [
+  { step: 1, title: "Report Submitted & Geo-Locked", time: "08:30 AM", desc: "Logged via citizen mobile app with automatic GPS coordinate lock at Shyambazar 5-Point, Ward 12." },
+  { step: 2, title: "Telemetry Triage (Severity Grade 1)", time: "08:34 AM", desc: "Automated photo triage flagged compound trauma. Triage Officer Dr. S. Sen authorized immediate dispatch." },
+  { step: 3, title: "Ambulance Van 04 Dispatched", time: "08:42 AM", desc: "Mobile Animal Ambulance Unit 04 (Salt Lake SPCA) rerouted with sterile trauma kit. Driver: T. Ghosh." },
+  { step: 4, title: "Field Responder On-Site & Stabilized", time: "09:05 AM", desc: "Responder Arjun Mukherjee administered antiseptic wound compression and temporary splint immobilization." },
+  { step: 5, title: "In Transit to Polyclinic (Current)", time: "09:25 AM", desc: "En route to Salt Lake State Veterinary Polyclinic. Telemetry GPS lock active. Estimated arrival: 10 mins.", isCurrent: true },
+  { step: 6, title: "Clinical OT Admission & Treatment", time: "Upcoming", desc: "Minor surgical debridement and pin fixation slated under Dr. Suniti Sen, Senior Surgeon." },
+  { step: 7, title: "Convalescence & Area Release", time: "Pending", desc: "Follow-up antimicrobial course and safe return to territorial community caregivers." }
 ];
 
-const STEPS = [
-  ["08:30 AM", "1. Report Submitted & Logged", "Incident logged via citizen mobile portal. Automatic GPS fix Shyambazar 5–Point, Ward 12."],
-  ["08:34 AM", "2. Telemetry Triaged (Severity Grade 2)", "Photo analysis flagged laceration and mobility impairment. Triage Officer Dr. S. Sen approved ambulance dispatch."],
-  ["08:42 AM", "3. Mobile Animal Ambulance Dispatched", "Unit 04 (Salt Lake SPCA) rerouted from Ultadanga junction. Driver: T. Ghosh."],
-  ["09:05 AM", "4. Field Responder On-Site & Stabilized", "Responder Arjun Mukherjee applied sterile wound irrigation and antiseptic compression bandage on left paw."],
-  ["09:25 AM", "5. Transit to State Polyclinic (Current Stage)", "En route to Salt Lake State Veterinary Polyclinic. Telemetry odometer tracking ETA: 12 minutes.", true],
+const FACILITIES_DATA = [
+  {
+    id: "fac-1",
+    name: "Salt Lake State Veterinary Polyclinic",
+    distance: "1.8 km",
+    address: "HC Block, Sector III, Bidhannagar, Kolkata 700106",
+    timing: "Open 24x7 • Emergency Trauma Bay",
+    phone: "033-2337-4102",
+    doctors: "4 Surgeons On Duty",
+    ambulance: "Active Ambulance Bay",
+    xray: "Digital High-Frequency X-Ray",
+    type: "24x7 Emergency Trauma",
+    beds: "18 Kennels • 4 Large Animal Stalls"
+  },
+  {
+    id: "fac-2",
+    name: "Beleghata Municipal Animal Hospital & OPD",
+    distance: "3.2 km",
+    address: "CIT Road Scheme IV-M, Near Subhas Sarobar, Kolkata 700010",
+    timing: "Open till 08:00 PM • OPD & Sterilization",
+    phone: "033-2370-0012",
+    doctors: "2 Veterinary Officers",
+    ambulance: "1 Response Van",
+    xray: "Portable Radiology",
+    type: "Govt Dispensary",
+    beds: "12 Kennels"
+  },
+  {
+    id: "fac-3",
+    name: "Belgachia Apex Veterinary Teaching Hospital (WBUAFS)",
+    distance: "4.5 km",
+    address: "68, Kshudiram Bose Sarani, Belgachia, Kolkata 700037",
+    timing: "Open 24x7 • Apex State Referral Center",
+    phone: "033-2556-3450",
+    doctors: "8 Senior Surgeons & Faculty",
+    ambulance: "Heavy Hydraulic Hoist Bay",
+    xray: "Color Doppler • CT Scan • ICU",
+    type: "Apex Referral Hospital",
+    beds: "40 Kennels • 12 Bovine/Equine Paddock Stalls"
+  },
+  {
+    id: "fac-4",
+    name: "South Suburban Veterinary Polyclinic (Behala)",
+    distance: "6.8 km",
+    address: "Diamond Harbour Road, Behala Chowrasta, Kolkata 700034",
+    timing: "Open 24x7 • Emergency Desk",
+    phone: "033-2445-8819",
+    doctors: "3 Veterinary Officers",
+    ambulance: "2 Rapid Vans",
+    xray: "Digital X-Ray",
+    type: "24x7 Emergency Trauma",
+    beds: "14 Kennels • 6 Cattle Stalls"
+  }
 ];
 
-const ADVISORY = [
-  ["Mandatory Anti-Rabies Drives:", "Free civic vaccination drives are underway in Wards 1 to 32. Registered citizen caregivers may present street packs without prior appointment."],
-  ["Emergency Post-Bite Washing:", "Immediately flush bite or scratch wounds with vigorous running water and carbolic or alkaline soap for at least 15 minutes before reporting to nodal hospital."],
-  ["Symptomatic Stray Reporting:", "Log an emergency ticket or contact 1962 if an animal demonstrates acute aerophobia, hypersalivation, jaw paralysis, or erratic biting behaviour."],
+const RESCUE_ORGS_DATA = [
+  {
+    id: "ngo-1",
+    name: "District SPCA Emergency Animal Rescue Squad",
+    regNo: "WB-SPCA-KOL-041",
+    jurisdiction: "North & Central Kolkata Municipal Wards 1 to 45",
+    fleet: "3 Mobile Ambulances • 1 Hydraulic Heavy Lifter",
+    specialty: "Canine, Bovine & Equine Road Accidents",
+    eta: "Avg Response Time: 18 mins",
+    phone: "1962",
+    directContact: "+91 98301 22910",
+    status: "4 Teams On Active Road Patrol"
+  },
+  {
+    id: "ngo-2",
+    name: "Compassion Animal Welfare Society & Trauma Center",
+    regNo: "NGO-WB-0412",
+    jurisdiction: "Bidhannagar, Dum Dum & Rajarhat New Town",
+    fleet: "2 Rapid Rescue Vans • 1 Mobile Treatment Clinic",
+    specialty: "Stray Rehabilitation, ABC Operations & Puppies",
+    eta: "Avg Response Time: 22 mins",
+    phone: "033-2574-8890",
+    directContact: "+91 98311 44550",
+    status: "Shelter Capacity: 78% (22 Kennels Available)"
+  },
+  {
+    id: "ngo-3",
+    name: "Kamdhenu Bovine Welfare & Gaushala Sanctuary",
+    regNo: "WB-TRUST-8819",
+    jurisdiction: "Suburban Highways (NH-19, VIP Road, EM Bypass)",
+    fleet: "1 Dedicated 3.0-Ton Hydraulic Crane Van",
+    specialty: "Downer Cattle, Fractured Bulls & Highway Trauma",
+    eta: "Avg Response Time: 30 mins",
+    phone: "033-2590-7711",
+    directContact: "+91 98319 88312",
+    status: "Hydraulic Crane Van Stationed at Rajarhat Depot"
+  }
 ];
 
-const FACILITIES = [
-  { name: "Salt Lake State Veterinary Polyclinic", badge: "1.8 km", l1: "HC Block, Sector III • 24x7 Emergency Trauma, X-Ray & Surgical Desk", ok: "3 Surgeons On Duty", l2: "Ambulance Bay Active", acts: [["📞 033-2337-4102"]] },
-  { name: "Beleghata Municipal Animal Ward", badge: "3.2 km", l1: "CIT Road Scheme IV-M • OPD, Sterilization & Anti-Rabies Dispensary", l2: "Open till 08:00 PM  •  Ward 33 Desk", acts: [["Call"]] },
-  { name: "Belgachia Veterinary University Hospital", badge: "4.5 km", l1: "WBUAFS Campus, Kshudiram Bose Sarani • 24x7 Critical ICU & Diagnostics", ok: "Apex Referral Unit", l2: "Large Animal Facility", acts: [["Call"]] },
+const ADVISORIES_DATA = [
+  {
+    id: "adv-1",
+    badge: "Mandatory Public Health Directive",
+    badgeColor: "bg-red-100 text-red-800 border-red-300",
+    title: "Canine Rabies & Leptospirosis Pre-Monsoon Prevention Guidelines",
+    gazette: "Govt. of West Bengal • Gazette Notification No. ARD-VET-2026/89",
+    date: "Effective October 2026",
+    summary: "Mandatory civic vaccination and sterilization drives are active across KMC Wards 1 to 144. Registered citizen feeders may present stray canine packs without fee or prior appointment.",
+    points: [
+      "Any dog demonstrating acute aerophobia, continuous hypersalivation, jaw droop, or sudden aggressive biting must be reported to 1962 immediately.",
+      "Never attempt physical capture of an aggressive suspect rabies animal; maintain a 10-meter cordon and alert municipal handlers.",
+      "Post-exposure rabies prophylaxis (PEP) is available completely free of charge at all government polyclinics 24 hours a day."
+    ]
+  },
+  {
+    id: "adv-2",
+    badge: "Standard Operating Procedure (SOP)",
+    badgeColor: "bg-amber-100 text-amber-800 border-amber-300",
+    title: "15-Minute Emergency Post-Bite Wound Washing Protocol",
+    gazette: "National Rabies Control Programme (NRCP) Guidelines",
+    date: "Universal Clinical Protocol",
+    summary: "Immediate and thorough mechanical washing of animal bite wounds saves lives by removing more than 90% of the rabies virus before nerve entry.",
+    points: [
+      "Immediately flush bite or scratch wounds with copious running tap water and alkaline soap (carbolic soap preferred) for a FULL 15 MINUTES.",
+      "Do NOT apply chili powder, lime, soil, or tight tourniquets to the wound, as this causes severe tissue necrosis.",
+      "Report immediately to the nearest government dispensary for Anti-Rabies Vaccine (Day 0) and Rabies Immunoglobulin (RIG) infiltration for Category III wounds."
+    ]
+  },
+  {
+    id: "adv-3",
+    badge: "Seasonal Livestock Health Warning",
+    badgeColor: "bg-emerald-100 text-emerald-800 border-emerald-300",
+    title: "Bovine Lumpy Skin Disease (LSD) Bio-Security Perimeter",
+    gazette: "Directorate of Animal Resources & Animal Health Circular 44/2026",
+    date: "Active Biosecurity Advisory",
+    summary: "Ring vaccination protocols are enforced in suburban livestock pockets. Commercial dairy operators must observe strict vector control.",
+    points: [
+      "Isolate cattle exhibiting cutaneous nodular skin lesions (2–5 cm diameter) and high fever.",
+      "Spray gaushalas and sheds with safe mosquito/fly repellents to prevent mechanical insect vector transmission.",
+      "Call Dial 1962 for free mobile veterinary team inspection and goat pox ring vaccination."
+    ]
+  }
 ];
 
-const RESCUE = [
-  { name: "District SPCA Emergency Squad", badge: "Priority Triage", l1: "North Division Operations • 2 Rapid Ambulances on active road roster", l2: "Avg Response: 18 mins  •  Canine & Feline Rescue", acts: [["Call 1962", true], ["Dispatch"]] },
-  { name: "Compassion Animal Welfare Society", badge: "NGO #0412", l1: "Dum Dum Road Base • Stray Rehabilitation & Post-Operative Shelter Facility", l2: "Shelter Capacity: 80%  •  On-Site Vet", acts: [["Call"], ["Directory"]] },
-  { name: "Kamdhenu Bovine Care Trust", badge: "Reg #8819", l1: "Rajarhat Gaushala • Hydraulic Transit Crane Van available for bovine rescues", ok: "Heavy Animal Unit", l2: "Trauma Lift Equipped", acts: [["Call"], ["Directory"]] },
-];
-
-/* ---------- Small pieces ---------- */
-const Btn = ({ children, rust, sm, ...p }) => (
-  <button className={`btn${rust ? " rust" : ""}${sm ? " sm" : ""}`} {...p}>{children}</button>
-);
-
-const Card = ({ title, aside, children, className = "" }) => (
-  <section className={`card ${className}`}>
-    {title && (
-      <div className="ch">
-        <span>{title}</span>
-        {aside && <small>{aside}</small>}
-      </div>
-    )}
-    {children}
-  </section>
-);
-
-const Row = ({ item, tagClass }) => (
-  <div className="row">
-    <div>
-      <b>{item.name} <span className={tagClass}>{item.badge}</span></b>
-      <small>{item.l1}</small>
-      <small>{item.ok && <span className="ok">● {item.ok} &nbsp;</span>}{item.l2}</small>
-    </div>
-    <div className="acts">
-      {item.acts.map(([label, rust]) => <Btn key={label} sm rust={rust}>{label}</Btn>)}
-    </div>
-  </div>
-);
-
-/* ---------- Page ---------- */
+/* ---------- Desktop Dashboard Main Component ---------- */
 function DesktopDashboard() {
-  const [active, setActive] = useState("Dashboard");
+  const [activeNav, setActiveNav] = useState("overview");
+  const [cases, setCases] = useState(INITIAL_CASES);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [caseFilter, setCaseFilter] = useState("all");
+  const [facilityFilter, setFacilityFilter] = useState("all");
+  const [selectedCaseModal, setSelectedCaseModal] = useState(null);
+  const [callingModal, setCallingModal] = useState(null);
+  const [callDuration, setCallDuration] = useState(0);
+  const [toast, setToast] = useState(null);
+  const [currentTime, setCurrentTime] = useState(new Date());
+
+  // Incident reporting form state
+  const [formSpecies, setFormSpecies] = useState("Canine (Street / Indie)");
+  const [formSeverity, setFormSeverity] = useState("Critical — Heavy Bleeding / Trauma");
+  const [formLocation, setFormLocation] = useState("Shyambazar 5-Point Crossing, Ward 12");
+  const [formLandmark, setFormLandmark] = useState("Near Tram Depot Exit Gate");
+  const [formCoordinates, setFormCoordinates] = useState("22.6028° N, 88.3719° E");
+  const [formNotes, setFormNotes] = useState("");
+  const [formContact, setFormContact] = useState("+91 98301 44821");
+  const [formPhotoAdded, setFormPhotoAdded] = useState(true);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submittedSuccessCase, setSubmittedSuccessCase] = useState(null);
+
+  // Live IST Clock
+  useEffect(() => {
+    const timer = setInterval(() => setCurrentTime(new Date()), 1000);
+    return () => clearInterval(timer);
+  }, []);
+
+  // Call timer simulation
+  useEffect(() => {
+    let interval;
+    if (callingModal) {
+      setCallDuration(0);
+      interval = setInterval(() => setCallDuration((prev) => prev + 1), 1000);
+    }
+    return () => clearInterval(interval);
+  }, [callingModal]);
+
+  const showToast = (message, type = "success") => {
+    setToast({ message, type });
+    setTimeout(() => setToast(null), 3500);
+  };
+
+  const handleDial = (number, name) => {
+    setCallingModal({ number, name });
+  };
+
+  const handleCopyId = (id) => {
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(id);
+    }
+    showToast(`Case ID ${id} copied to clipboard!`, "success");
+  };
+
+  const handleAutoGps = () => {
+    setFormCoordinates("22.6028° N, 88.3719° E (Accuracy: ±4m)");
+    setFormLocation("Shyambazar 5-Point Crossing, Ward 12, Kolkata");
+    showToast("GPS Telemetry Locked: Shyambazar Ward 12 (±4m)", "success");
+  };
+
+  const handleSubmitReport = (e) => {
+    e.preventDefault();
+    setIsSubmitting(true);
+
+    setTimeout(() => {
+      const newId = `PS-2026-${Math.floor(1000 + Math.random() * 9000)}`;
+      const newCase = {
+        id: newId,
+        animal: formSpecies,
+        species: formSpecies.split(" ")[0],
+        note: formNotes || "Citizen emergency incident report lodged via desktop portal.",
+        place: formLocation,
+        ward: "Ward 12, North Kolkata",
+        near: formLandmark,
+        when: "Just Now",
+        src: "Citizen Desktop Incident Intake",
+        status: "Triage & Dispatch En Route",
+        stageNum: 3,
+        tone: "amber",
+        unit: "Field Response Unit 04",
+        team: "Salt Lake SPCA Division",
+        responder: "Arjun Mukherjee (KMC-VET-0982)",
+        phone: "+91 98301 22910",
+        lat: formCoordinates.split(",")[0] || "22.6028° N",
+        lng: formCoordinates.split(",")[1] || "88.3719° E",
+        severity: formSeverity,
+        photo: formPhotoAdded
+          ? "https://lh3.googleusercontent.com/aida/AEtjO1Uu8vYeH4UipY1zIGPDWSGhRNzOLYjhjiUpbsFXyrGqHXWCybPg1PlckJhmxjjtqIYCVX81a9gIhPEbUEt3hrPxTq1FKyrve7fT6XV_NrnpYEZDl5qscqb5K7kVH4gKW4ylVRaIieveGE8rqMJWJOP45vIsShW4hBpTjwTIB02nZzfMnn2qU8yaWpJb9zxmeBhFt9on01-Z_S0veP_xY11yDGrSy8HvEmyDdF-wsH22Tw8473heBECl-Q"
+          : null
+      };
+
+      setCases((prev) => [newCase, ...prev]);
+      setIsSubmitting(false);
+      setSubmittedSuccessCase(newCase);
+      showToast(`Emergency Case #${newId} logged successfully! Dispatch notified.`, "success");
+    }, 900);
+  };
+
+  // Filtered cases
+  const filteredCases = useMemo(() => {
+    return cases.filter((c) => {
+      const matchFilter =
+        caseFilter === "all" ||
+        (caseFilter === "active" && (c.status.includes("Transit") || c.status.includes("En Route") || c.status.includes("Rescue"))) ||
+        (caseFilter === "care" && c.status.includes("Veterinary Care")) ||
+        (caseFilter === "resolved" && c.status.includes("Resolved"));
+
+      const matchQuery =
+        !searchQuery.trim() ||
+        c.id.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        c.animal.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        c.place.toLowerCase().includes(searchQuery.toLowerCase());
+
+      return matchFilter && matchQuery;
+    });
+  }, [cases, caseFilter, searchQuery]);
+
+  // Filtered facilities
+  const filteredFacilities = useMemo(() => {
+    return FACILITIES_DATA.filter((f) => {
+      if (facilityFilter === "all") return true;
+      if (facilityFilter === "emergency") return f.type.includes("24x7");
+      if (facilityFilter === "dispensary") return f.type.includes("Dispensary");
+      if (facilityFilter === "apex") return f.type.includes("Apex");
+      return true;
+    });
+  }, [facilityFilter]);
 
   return (
-    <div className="ps">
-      <style>{CSS_PS}</style>
-      <div className="app">
-        <aside>
-          <div className="logo"><i>🐾</i><span>PashuSahay</span></div>
-          {NAV.map((n) => (
-            <a key={n} href="#" className={`nav${n === active ? " on" : ""}`} onClick={(e) => { e.preventDefault(); setActive(n); }}>{n}</a>
-          ))}
-          <div className="foot">
-            <a href="#">Settings</a><a href="#">Accessibility</a><a href="#">Sign Out</a>
-            <div className="legal">Ministry of Fisheries, Animal Husbandry & Dairying<br />Govt. of India Initiative © 2024</div>
+    <div className="min-h-screen bg-[#F4F6F8] text-[#1E293B] font-sans antialiased flex flex-col selection:bg-emerald-500/20">
+      
+      {/* 1. NATIONAL SOVEREIGN TRICOLOR RIBBON */}
+      <div className="h-1.5 w-full bg-gradient-to-r from-[#FF9933] via-white to-[#138808] sticky top-0 z-[60]" />
+
+      {/* 2. OFFICIAL GOVERNMENT MASTHEAD */}
+      <header className="bg-white border-b border-stone-200 sticky top-1.5 z-50 shadow-xs">
+        <div className="max-w-[1440px] mx-auto px-6 py-2.5 flex items-center justify-between gap-4">
+          
+          {/* Left: Emblem & Title */}
+          <div className="flex items-center gap-3.5">
+            <div className="w-10 h-10 rounded-xl bg-emerald-900 text-white flex items-center justify-center font-bold text-lg shadow-sm border border-emerald-950">
+              🐾
+            </div>
+            <div>
+              <div className="flex items-center gap-2">
+                <span className="text-[10px] font-bold tracking-widest text-emerald-800 uppercase bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
+                  Government of West Bengal • ARDD
+                </span>
+                <span className="text-[10px] text-stone-500 font-medium">
+                  सत्यमेव जयते
+                </span>
+              </div>
+              <h1 className="text-base font-bold text-stone-900 leading-tight">
+                PashuSahay <span className="text-emerald-700 font-semibold text-xs tracking-normal">• Citizen Response & Rescue Portal</span>
+              </h1>
+            </div>
+          </div>
+
+          {/* Center: Live Telemetry Status & Clock */}
+          <div className="hidden xl:flex items-center gap-4 bg-stone-50 border border-stone-200 rounded-lg px-3.5 py-1.5 text-xs">
+            <div className="flex items-center gap-2">
+              <span className="relative flex h-2 w-2">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-600" />
+              </span>
+              <span className="font-semibold text-stone-700">KMC Telemetry Grid Active</span>
+              <span className="text-stone-400">|</span>
+              <span className="text-stone-600 font-mono">
+                {currentTime.toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" })} • {currentTime.toLocaleTimeString("en-IN")} IST
+              </span>
+            </div>
+          </div>
+
+          {/* Right: Actions, Dial SOS, Return to Landing & Profile */}
+          <div className="flex items-center gap-3">
+            <a
+              href="/"
+              className="px-3 py-1.5 rounded-lg border border-stone-200 bg-white hover:bg-stone-50 text-stone-700 text-xs font-semibold flex items-center gap-1.5 transition-all shadow-xs"
+            >
+              <ArrowLeft size={13} /> Return to Portal
+            </a>
+
+            <button
+              onClick={() => handleDial("1962", "National Animal Emergency Helpline (DAHD)")}
+              className="px-3.5 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm transition-all"
+            >
+              <Phone size={13} className="animate-pulse" />
+              <span>SOS 1962</span>
+            </button>
+
+            {/* Language indicator */}
+            <div className="hidden md:flex items-center text-xs font-medium text-stone-600 bg-stone-100 rounded-lg p-0.5 border border-stone-200">
+              <span className="px-2 py-0.5 bg-white text-stone-900 rounded font-bold shadow-xs">EN</span>
+              <span className="px-2 py-0.5 hover:text-stone-900 cursor-pointer">বাংলা</span>
+              <span className="px-2 py-0.5 hover:text-stone-900 cursor-pointer">हिन्दी</span>
+            </div>
+
+            {/* User Pill */}
+            <div className="flex items-center gap-2 pl-2 border-l border-stone-200">
+              <div className="w-8 h-8 rounded-full bg-emerald-800 text-emerald-100 flex items-center justify-center font-bold text-xs border border-emerald-900">
+                RM
+              </div>
+              <div className="hidden lg:block text-left text-xs leading-tight">
+                <b className="block text-stone-900">Rahul Mukherjee</b>
+                <span className="text-[10px] text-emerald-700 font-medium">Citizen Responder #WB-7721</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </header>
+
+      {/* 3. MAIN WORKSPACE CONTAINER */}
+      <div className="max-w-[1440px] w-full mx-auto px-6 py-6 flex-1 grid grid-cols-1 lg:grid-cols-[250px_minmax(0,1fr)] gap-6 items-start">
+        
+        {/* SIDEBAR NAVIGATION */}
+        <aside className="bg-white border border-stone-200 rounded-xl p-3 shadow-xs sticky top-20 flex flex-col justify-between">
+          <div className="space-y-1">
+            <div className="px-3 py-2 text-[10px] font-bold text-stone-400 uppercase tracking-wider">
+              Citizen Gateway
+            </div>
+
+            {[
+              { id: "overview", label: "Overview & Triage", icon: Activity, badge: null },
+              { id: "report", label: "Report Distressed Animal", icon: AlertTriangle, badge: "Emergency", badgeCls: "bg-red-600 text-white animate-pulse" },
+              { id: "cases", label: "My Cases & Telemetry", icon: FileText, badge: cases.length, badgeCls: "bg-emerald-100 text-emerald-800 font-bold" },
+              { id: "facilities", label: "Nearby Polyclinics", icon: Building2, badge: "24x7" },
+              { id: "rescue", label: "Empaneled Rescue Squads", icon: ShieldCheck, badge: "3 Orgs" },
+              { id: "advisories", label: "Public Health Advisories", icon: Bell, badge: "New" },
+              { id: "contacts", label: "Helpline Directory", icon: PhoneCall, badge: null },
+            ].map((nav) => {
+              const Icon = nav.icon;
+              const isActive = activeNav === nav.id;
+              return (
+                <button
+                  key={nav.id}
+                  onClick={() => {
+                    setActiveNav(nav.id);
+                    setSubmittedSuccessCase(null);
+                  }}
+                  className={`w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-xs font-semibold transition-all ${
+                    isActive
+                      ? "bg-emerald-800 text-white shadow-xs"
+                      : "text-stone-600 hover:bg-stone-50 hover:text-stone-900"
+                  }`}
+                >
+                  <div className="flex items-center gap-2.5">
+                    <Icon size={16} className={isActive ? "text-emerald-300" : "text-stone-500"} />
+                    <span>{nav.label}</span>
+                  </div>
+                  {nav.badge && (
+                    <span className={`text-[10px] px-1.5 py-0.5 rounded font-bold ${nav.badgeCls || (isActive ? "bg-emerald-700 text-white" : "bg-stone-100 text-stone-600")}`}>
+                      {nav.badge}
+                    </span>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Quick SOS Box */}
+          <div className="mt-6 pt-4 border-t border-stone-200">
+            <div className="bg-red-50 border border-red-200 rounded-xl p-3 text-left">
+              <div className="flex items-center gap-2 text-red-800 font-bold text-xs mb-1">
+                <AlertCircle size={15} /> National SOS 1962
+              </div>
+              <p className="text-[11px] text-red-700 leading-snug mb-2.5">
+                Immediate toll-free state dispatch for critically wounded or stranded animals.
+              </p>
+              <button
+                onClick={() => handleDial("1962", "National Animal Helpline")}
+                className="w-full py-1.5 bg-red-600 hover:bg-red-700 text-white rounded-lg text-xs font-bold transition-colors shadow-xs"
+              >
+                Call Control Room
+              </button>
+            </div>
+
+            <div className="mt-4 px-2 text-[10px] text-stone-400 text-center leading-normal">
+              Ministry of Fisheries, Animal Husbandry & Dairying<br />
+              Govt. of India Initiative © 2026
+            </div>
           </div>
         </aside>
 
-        <div>
-          <header>
-            <span className="crumb">Home / <b>Portal</b></span>
-            <span className="loc">📍 Kolkata Municipal Corp, WB</span>
-            <span className="search">Search case ID, tag or ward…</span>
-            <span className="lang">EN | বাংলা | हिन्दी</span>
-            <div className="user"><span className="av" /><div><b>Rahul Mukherjee</b>Citizen Responder</div></div>
-          </header>
+        {/* MAIN DISPLAY CONTENT */}
+        <main className="space-y-6">
 
-          <main>
-            <div className="top">
-              <div>
-                <span className="tag">● CIVIC RESPONSE PORTAL</span>{" "}
-                <span className="muted sm12">Govt. of West Bengal • ARDD</span>
-                <h1>Citizen Dashboard</h1>
-                <div className="muted">Report, track, and access immediate animal welfare and emergency telemetry services.</div>
+          {/* ===================== VIEW 1: OVERVIEW & TRIAGE ===================== */}
+          {activeNav === "overview" && (
+            <div className="space-y-6 animate-in fade-in duration-200">
+              
+              {/* TOP EMERGENCY BANNER */}
+              <div className="bg-gradient-to-r from-emerald-950 via-[#0E3D28] to-slate-900 text-white rounded-2xl p-6 shadow-md border border-emerald-900/60 relative overflow-hidden">
+                <div className="absolute right-0 top-0 bottom-0 w-1/3 opacity-10 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]" />
+                
+                <div className="relative z-10 max-w-2xl">
+                  <span className="inline-flex items-center gap-1.5 bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 px-2.5 py-0.5 rounded-full text-xs font-semibold mb-3">
+                    <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                    Civic Animal Rescue & Telemetry Grid
+                  </span>
+                  <h2 className="text-2xl font-bold tracking-tight text-white mb-2">
+                    Report or Track Any Distressed Animal in Seconds
+                  </h2>
+                  <p className="text-emerald-100/80 text-xs leading-relaxed mb-5">
+                    Your report instantly alerts local mobile animal ambulances, municipal SPCA units, and state polyclinics with real-time GPS telemetry and photographic verification.
+                  </p>
+
+                  <div className="flex flex-wrap items-center gap-3">
+                    <button
+                      onClick={() => setActiveNav("report")}
+                      className="px-4 py-2.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-emerald-950 font-bold text-xs flex items-center gap-2 shadow-sm transition-all"
+                    >
+                      <AlertTriangle size={15} />
+                      <span>Report Injured Animal</span>
+                    </button>
+                    <button
+                      onClick={() => handleDial("1962", "National SOS Hotline")}
+                      className="px-4 py-2.5 rounded-lg bg-white/10 hover:bg-white/20 text-white font-semibold text-xs border border-white/20 flex items-center gap-2 transition-all"
+                    >
+                      <Phone size={15} />
+                      <span>Dial Helpline 1962</span>
+                    </button>
+                    <button
+                      onClick={() => setActiveNav("facilities")}
+                      className="px-4 py-2.5 rounded-lg bg-white/10 hover:bg-white/20 text-white font-semibold text-xs border border-white/20 flex items-center gap-2 transition-all"
+                    >
+                      <Building2 size={15} />
+                      <span>Locate 24x7 Polyclinic</span>
+                    </button>
+                  </div>
+                </div>
               </div>
-              <div className="flex"><Btn>📞 Helpline 1962</Btn><Btn rust>✱ Report Emergency</Btn></div>
+
+              {/* STATS OVERVIEW CARDS */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+                {[
+                  { label: "My Active Cases", val: cases.length, note: "Tracked in real time", icon: Activity, col: "text-emerald-700 bg-emerald-50" },
+                  { label: "Field Ambulances", val: "42 Units", note: "On active road patrol", icon: Car, col: "text-blue-700 bg-blue-50" },
+                  { label: "Avg Response Time", val: "18.4 mins", note: "Kolkata & Suburban Grid", icon: Clock, col: "text-amber-700 bg-amber-50" },
+                  { label: "Open Polyclinics", val: "14 Hubs", note: "24x7 Emergency Trauma", icon: Building2, col: "text-indigo-700 bg-indigo-50" }
+                ].map((s) => {
+                  const Icon = s.icon;
+                  return (
+                    <div key={s.label} className="bg-white border border-stone-200 rounded-xl p-4 shadow-xs">
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="text-xs text-stone-500 font-medium">{s.label}</span>
+                        <div className={`w-8 h-8 rounded-lg flex items-center justify-center ${s.col}`}>
+                          <Icon size={16} />
+                        </div>
+                      </div>
+                      <div className="text-xl font-bold text-stone-900 mb-0.5">{s.val}</div>
+                      <div className="text-[11px] text-stone-500">{s.note}</div>
+                    </div>
+                  );
+                })}
+              </div>
+
+              {/* TELEMETRY SPOTLIGHT: LATEST CASE */}
+              <div className="bg-white border border-stone-200 rounded-xl p-5 shadow-xs">
+                <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-stone-200">
+                  <div>
+                    <div className="flex items-center gap-2">
+                      <span className="px-2 py-0.5 bg-amber-100 text-amber-800 rounded font-mono font-bold text-xs">
+                        #PS-2026-01482
+                      </span>
+                      <span className="text-xs font-semibold text-stone-500">• Canine (Street Indie)</span>
+                      <span className="inline-flex items-center gap-1 text-[11px] font-bold text-red-600 bg-red-50 border border-red-200 px-2 py-0.5 rounded-full">
+                        <span className="w-1.5 h-1.5 rounded-full bg-red-600 animate-ping" />
+                        Code Red Emergency
+                      </span>
+                    </div>
+                    <h3 className="text-sm font-bold text-stone-900 mt-1">
+                      Compound Hind Paw Trauma & Arterial Bleed • Reported 08:30 AM
+                    </h3>
+                  </div>
+
+                  <div className="flex items-center gap-2">
+                    <button
+                      onClick={() => setSelectedCaseModal(cases[0])}
+                      className="px-3 py-1.5 bg-emerald-800 hover:bg-emerald-900 text-white rounded-lg text-xs font-bold transition-all shadow-xs flex items-center gap-1.5"
+                    >
+                      <Eye size={13} /> View Full Telemetry
+                    </button>
+                    <button
+                      onClick={() => handleDial("+91 98301 22910", "Responder Arjun Mukherjee (Unit 04)")}
+                      className="px-3 py-1.5 border border-stone-200 hover:bg-stone-50 text-stone-700 rounded-lg text-xs font-semibold transition-all flex items-center gap-1.5"
+                    >
+                      <Phone size={13} /> Call Responder
+                    </button>
+                  </div>
+                </div>
+
+                {/* 5-STAGE PIPELINE PROGRESS */}
+                <div className="py-5">
+                  <div className="text-xs font-bold text-stone-400 uppercase tracking-wider mb-4">
+                    Live Response Stage Tracker
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-5 gap-3">
+                    {[
+                      { num: "1", title: "Report Logged", time: "08:30 AM", done: true, sub: "GPS Fixed" },
+                      { num: "2", title: "Telemetry Triage", time: "08:34 AM", done: true, sub: "Dr. Sen Approved" },
+                      { num: "3", title: "Ambulance Dispatched", time: "08:42 AM", done: true, sub: "Unit 04 Active" },
+                      { num: "4", title: "Field Stabilized", time: "09:05 AM", done: true, sub: "Wound Dressed" },
+                      { num: "5", title: "Polyclinic Transit", time: "ETA 10m", current: true, sub: "En Route OT" }
+                    ].map((step, idx) => (
+                      <div
+                        key={step.num}
+                        className={`p-3 rounded-xl border text-left relative transition-all ${
+                          step.current
+                            ? "bg-amber-50/80 border-amber-300 ring-2 ring-amber-400/30"
+                            : step.done
+                            ? "bg-emerald-50/60 border-emerald-200"
+                            : "bg-stone-50 border-stone-200 opacity-60"
+                        }`}
+                      >
+                        <div className="flex items-center justify-between mb-1.5">
+                          <span
+                            className={`w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold ${
+                              step.current
+                                ? "bg-amber-600 text-white animate-pulse"
+                                : step.done
+                                ? "bg-emerald-700 text-white"
+                                : "bg-stone-300 text-stone-600"
+                            }`}
+                          >
+                            {step.done ? "✓" : step.num}
+                          </span>
+                          <span className="font-mono text-[10px] font-semibold text-stone-500">{step.time}</span>
+                        </div>
+                        <div className={`text-xs font-bold ${step.current ? "text-amber-900" : "text-stone-900"}`}>
+                          {step.title}
+                        </div>
+                        <div className="text-[11px] text-stone-500 mt-0.5">{step.sub}</div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* VERIFIED TELEMETRY CAPTURE & DISPATCH INFO */}
+                <div className="bg-stone-50 border border-stone-200 rounded-xl p-4 flex flex-wrap md:flex-nowrap gap-4 items-center">
+                  <div className="w-24 h-20 rounded-lg overflow-hidden shrink-0 border border-stone-300 bg-stone-900 relative">
+                    <img
+                      src={cases[0].photo}
+                      alt="Verified on-site capture"
+                      className="w-full h-full object-cover"
+                    />
+                    <span className="absolute bottom-1 right-1 text-[9px] bg-black/70 text-white px-1 rounded font-mono">
+                      EXIF ✓
+                    </span>
+                  </div>
+
+                  <div className="flex-1 text-xs space-y-1">
+                    <div className="flex items-center gap-2">
+                      <span className="font-bold text-stone-900">Verified On-Site Telemetry Capture</span>
+                      <span className="text-emerald-700 font-semibold">• Responder Arjun Mukherjee (ID: KMC-VET-0982)</span>
+                    </div>
+                    <p className="text-stone-600">
+                      Sterile wound irrigation and antiseptic compression bandage applied to left paw. Animal is alert, vitals stabilized.
+                    </p>
+                    <div className="flex flex-wrap items-center gap-3 text-[11px] text-stone-500 font-mono">
+                      <span>📍 GPS: {cases[0].lat}, {cases[0].lng}</span>
+                      <span>• Shyambazar Ward 12</span>
+                      <span>• Salt Lake SPCA Dispatch</span>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+
+              {/* ACTIVE CASES TABLE SUMMARY */}
+              <div className="bg-white border border-stone-200 rounded-xl p-5 shadow-xs">
+                <div className="flex items-center justify-between pb-3 border-b border-stone-200">
+                  <div className="flex items-center gap-2">
+                    <h3 className="text-sm font-bold text-stone-900">Registered Citizen Cases</h3>
+                    <span className="px-2 py-0.5 bg-stone-100 text-stone-700 rounded-full font-bold text-xs">
+                      {cases.length} Total
+                    </span>
+                  </div>
+                  <button
+                    onClick={() => setActiveNav("cases")}
+                    className="text-xs font-semibold text-emerald-800 hover:text-emerald-900 flex items-center gap-1"
+                  >
+                    View All Cases <ArrowRight size={13} />
+                  </button>
+                </div>
+
+                <div className="overflow-x-auto pt-2">
+                  <table className="w-full text-left text-xs">
+                    <thead>
+                      <tr className="border-b border-stone-200 text-stone-400 font-semibold uppercase tracking-wider text-[10px]">
+                        <th className="py-2.5 px-3">Case ID</th>
+                        <th className="py-2.5 px-3">Animal Subject</th>
+                        <th className="py-2.5 px-3">Incident Location</th>
+                        <th className="py-2.5 px-3">Reported</th>
+                        <th className="py-2.5 px-3">Status</th>
+                        <th className="py-2.5 px-3">Assigned Unit</th>
+                        <th className="py-2.5 px-3 text-right">Action</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-stone-100 text-stone-700">
+                      {cases.slice(0, 3).map((c) => (
+                        <tr key={c.id} className="hover:bg-stone-50 transition-colors">
+                          <td className="py-3 px-3 font-mono font-bold text-stone-900">
+                            <button
+                              onClick={() => handleCopyId(c.id)}
+                              className="hover:underline flex items-center gap-1 text-emerald-800"
+                              title="Click to copy ID"
+                            >
+                              {c.id}
+                            </button>
+                          </td>
+                          <td className="py-3 px-3">
+                            <div className="font-semibold text-stone-900">{c.animal}</div>
+                            <div className="text-[11px] text-stone-500 truncate max-w-xs">{c.note}</div>
+                          </td>
+                          <td className="py-3 px-3">
+                            <div>{c.place}</div>
+                            <div className="text-[11px] text-stone-400">{c.ward}</div>
+                          </td>
+                          <td className="py-3 px-3 text-stone-500">{c.when}</td>
+                          <td className="py-3 px-3">
+                            <span
+                              className={`px-2 py-0.5 rounded-full font-bold text-[10px] inline-flex items-center gap-1 ${
+                                c.tone === "amber"
+                                  ? "bg-amber-100 text-amber-800"
+                                  : c.tone === "emerald"
+                                  ? "bg-emerald-100 text-emerald-800"
+                                  : "bg-blue-100 text-blue-800"
+                              }`}
+                            >
+                              ● {c.status}
+                            </span>
+                          </td>
+                          <td className="py-3 px-3">
+                            <div className="font-medium text-stone-800">{c.unit}</div>
+                            <div className="text-[11px] text-emerald-700">{c.team}</div>
+                          </td>
+                          <td className="py-3 px-3 text-right">
+                            <button
+                              onClick={() => setSelectedCaseModal(c)}
+                              className="px-2.5 py-1 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 rounded text-xs font-semibold transition-colors"
+                            >
+                              Track Live
+                            </button>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              {/* QUICK DIRECTORY OF NEARBY HOSPITALS & RESCUE SQUADS */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                {/* Facilities Card */}
+                <div className="bg-white border border-stone-200 rounded-xl p-5 shadow-xs">
+                  <div className="flex items-center justify-between pb-3 border-b border-stone-200 mb-3">
+                    <h3 className="text-sm font-bold text-stone-900 flex items-center gap-2">
+                      <Building2 size={16} className="text-emerald-700" />
+                      Nearest Polyclinics (24x7)
+                    </h3>
+                    <button
+                      onClick={() => setActiveNav("facilities")}
+                      className="text-xs font-semibold text-emerald-800 hover:underline"
+                    >
+                      Directory →
+                    </button>
+                  </div>
+
+                  <div className="space-y-3">
+                    {FACILITIES_DATA.slice(0, 2).map((f) => (
+                      <div key={f.id} className="p-3 bg-stone-50 border border-stone-200 rounded-lg text-xs space-y-1">
+                        <div className="flex items-center justify-between font-bold text-stone-900">
+                          <span>{f.name}</span>
+                          <span className="px-1.5 py-0.2 bg-emerald-100 text-emerald-800 rounded text-[10px]">
+                            {f.distance}
+                          </span>
+                        </div>
+                        <div className="text-stone-500 text-[11px]">{f.address}</div>
+                        <div className="flex items-center justify-between pt-1">
+                          <span className="text-emerald-700 font-medium text-[11px]">{f.doctors}</span>
+                          <button
+                            onClick={() => handleDial(f.phone, f.name)}
+                            className="px-2 py-1 bg-white hover:bg-stone-100 text-stone-700 border border-stone-300 rounded text-[11px] font-semibold flex items-center gap-1"
+                          >
+                            <Phone size={11} /> Call
+                          </button>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Rescue Squads Card */}
+                <div className="bg-white border border-stone-200 rounded-xl p-5 shadow-xs">
+                  <div className="flex items-center justify-between pb-3 border-b border-stone-200 mb-3">
+                    <h3 className="text-sm font-bold text-stone-900 flex items-center gap-2">
+                      <ShieldCheck size={16} className="text-emerald-700" />
+                      Empaneled Rescue Squads
+                    </h3>
+                    <button
+                      onClick={() => setActiveNav("rescue")}
+                      className="text-xs font-semibold text-emerald-800 hover:underline"
+                    >
+                      Full Roster →
+                    </button>
+                  </div>
+
+                  <div className="space-y-3">
+                    {RESCUE_ORGS_DATA.slice(0, 2).map((r) => (
+                      <div key={r.id} className="p-3 bg-stone-50 border border-stone-200 rounded-lg text-xs space-y-1">
+                        <div className="flex items-center justify-between font-bold text-stone-900">
+                          <span>{r.name}</span>
+                          <span className="px-1.5 py-0.2 bg-stone-200 text-stone-700 rounded text-[10px]">
+                            {r.eta}
+                          </span>
+                        </div>
+                        <div className="text-stone-500 text-[11px]">{r.fleet}</div>
+                        <div className="flex items-center justify-between pt-1">
+                          <span className="text-stone-600 text-[11px]">{r.specialty}</span>
+                          <button
+                            onClick={() => handleDial(r.phone, r.name)}
+                            className="px-2 py-1 bg-red-600 hover:bg-red-700 text-white rounded text-[11px] font-bold flex items-center gap-1"
+                          >
+                            <Phone size={11} /> Call {r.phone}
+                          </button>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
             </div>
+          )}
 
-            <div className="bar">
-              <span><b>Jurisdiction:</b> Kolkata Municipal Corp (Wards 1–28)</span>
-              <span><b>State Grid:</b> Active Telemetry (42 Units Deployed)</span>
-              <span>Synced: 2 mins ago</span>
-              <span>KMC Control Room: Active</span>
-              <span className="tag">Triage Tier-1</span>
+          {/* ===================== VIEW 2: REPORT DISTRESSED ANIMAL (WIZARD) ===================== */}
+          {activeNav === "report" && (
+            <div className="bg-white border border-stone-200 rounded-xl p-6 shadow-xs animate-in fade-in duration-200">
+              
+              <div className="pb-4 border-b border-stone-200 mb-6 flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <span className="px-2.5 py-0.5 rounded-full bg-red-100 text-red-800 text-[11px] font-bold uppercase tracking-wider">
+                    ● Emergency Incident Intake Form
+                  </span>
+                  <h2 className="text-xl font-bold text-stone-900 mt-1">
+                    Report an Injured, Stranded or Sick Animal
+                  </h2>
+                  <p className="text-xs text-stone-500">
+                    Provide accurate location and details to ensure rapid ambulance dispatch. All reports are verified by municipal paravets.
+                  </p>
+                </div>
+
+                <button
+                  onClick={() => handleDial("1962", "National SOS")}
+                  className="px-3.5 py-2 bg-red-600 hover:bg-red-700 text-white rounded-lg text-xs font-bold flex items-center gap-2 shadow-xs transition-colors"
+                >
+                  <Phone size={14} /> Immediate Assistance: 1962
+                </button>
+              </div>
+
+              {submittedSuccessCase ? (
+                <div className="p-8 text-center bg-emerald-50 border border-emerald-200 rounded-xl space-y-4">
+                  <div className="w-14 h-14 bg-emerald-600 text-white rounded-full flex items-center justify-center mx-auto text-2xl font-bold shadow-sm">
+                    ✓
+                  </div>
+                  <div>
+                    <h3 className="text-lg font-bold text-emerald-950">
+                      Emergency Incident Report Successfully Lodged!
+                    </h3>
+                    <p className="text-xs text-emerald-800 mt-1">
+                      Case Reference Ticket: <b className="font-mono text-sm underline">{submittedSuccessCase.id}</b>
+                    </p>
+                    <p className="text-xs text-stone-600 max-w-md mx-auto mt-2">
+                      Telemetry dispatched to Field Unit 04. An ambulance is being routed to <b>{submittedSuccessCase.place}</b>.
+                    </p>
+                  </div>
+
+                  <div className="flex justify-center gap-3 pt-3">
+                    <button
+                      onClick={() => {
+                        setSelectedCaseModal(submittedSuccessCase);
+                        setSubmittedSuccessCase(null);
+                        setActiveNav("cases");
+                      }}
+                      className="px-4 py-2 bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-bold rounded-lg shadow-xs"
+                    >
+                      Track Case Live
+                    </button>
+                    <button
+                      onClick={() => {
+                        setSubmittedSuccessCase(null);
+                        setFormNotes("");
+                      }}
+                      className="px-4 py-2 border border-stone-300 hover:bg-white text-stone-700 text-xs font-semibold rounded-lg"
+                    >
+                      Report Another Incident
+                    </button>
+                  </div>
+                </div>
+              ) : (
+                <form onSubmit={handleSubmitReport} className="space-y-6">
+                  
+                  {/* STEP 1: ANIMAL SPECIES */}
+                  <div>
+                    <label className="block text-xs font-bold text-stone-700 mb-2 uppercase tracking-wider">
+                      1. Animal Species / Subject
+                    </label>
+                    <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+                      {[
+                        { label: "🐕 Canine", val: "Canine (Street / Pet)" },
+                        { label: "🐄 Bovine", val: "Bovine (Cow / Calf / Bull)" },
+                        { label: "🐈 Feline", val: "Feline (Cat / Kitten)" },
+                        { label: "🐐 Caprine", val: "Caprine (Goat / Sheep)" },
+                        { label: "🐎 Equine", val: "Equine (Horse / Mule)" },
+                        { label: "🕊️ Avian", val: "Avian (Bird / Raptor)" }
+                      ].map((sp) => (
+                        <button
+                          type="button"
+                          key={sp.val}
+                          onClick={() => setFormSpecies(sp.val)}
+                          className={`p-3 rounded-xl border text-xs font-semibold text-center transition-all ${
+                            formSpecies === sp.val
+                              ? "bg-emerald-50 border-emerald-600 text-emerald-900 shadow-xs ring-1 ring-emerald-600 font-bold"
+                              : "bg-white border-stone-200 text-stone-700 hover:bg-stone-50"
+                          }`}
+                        >
+                          <div className="text-base mb-1">{sp.label.split(" ")[0]}</div>
+                          <div className="text-[11px] truncate">{sp.label.split(" ")[1]}</div>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* STEP 2: DISTRESS SEVERITY GRADE */}
+                  <div>
+                    <label className="block text-xs font-bold text-stone-700 mb-2 uppercase tracking-wider">
+                      2. Emergency Nature & Severity
+                    </label>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+                      {[
+                        { label: "🚨 Road Hit / Active Bleeding", desc: "Compound fracture or deep trauma", val: "Critical — Heavy Bleeding / Trauma" },
+                        { label: "⚠️ Downer / Cannot Stand", desc: "Inability to rise, paralysis or shock", val: "Urgent — Downer Animal" },
+                        { label: "🩹 Severe Maggot Wound", desc: "Open infested lesion requiring care", val: "Severe — Maggot Infestation" },
+                        { label: "⛔ Animal Cruelty / Abandoned", desc: "Tied without water, abuse or neglect", val: "Statutory — Animal Cruelty" }
+                      ].map((sev) => (
+                        <button
+                          type="button"
+                          key={sev.val}
+                          onClick={() => setFormSeverity(sev.val)}
+                          className={`p-3 rounded-xl border text-left transition-all ${
+                            formSeverity === sev.val
+                              ? "bg-red-50 border-red-500 text-red-950 ring-1 ring-red-500 shadow-xs"
+                              : "bg-white border-stone-200 text-stone-700 hover:bg-stone-50"
+                          }`}
+                        >
+                          <div className="text-xs font-bold text-stone-900">{sev.label}</div>
+                          <div className="text-[11px] text-stone-500 mt-0.5">{sev.desc}</div>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* STEP 3: INCIDENT LOCATION & GPS */}
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 bg-stone-50 p-4 rounded-xl border border-stone-200">
+                    <div>
+                      <div className="flex items-center justify-between mb-1.5">
+                        <label className="text-xs font-bold text-stone-700">Exact Incident Location / Address</label>
+                        <button
+                          type="button"
+                          onClick={handleAutoGps}
+                          className="text-[11px] font-bold text-emerald-800 hover:underline flex items-center gap-1"
+                        >
+                          <Compass size={12} /> Auto-Detect GPS
+                        </button>
+                      </div>
+                      <input
+                        type="text"
+                        value={formLocation}
+                        onChange={(e) => setFormLocation(e.target.value)}
+                        className="w-full text-xs p-2.5 bg-white border border-stone-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                        placeholder="e.g. Shyambazar 5-Point, Ward 12"
+                        required
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-bold text-stone-700 mb-1.5">Nearby Landmark / Access Instructions</label>
+                      <input
+                        type="text"
+                        value={formLandmark}
+                        onChange={(e) => setFormLandmark(e.target.value)}
+                        className="w-full text-xs p-2.5 bg-white border border-stone-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                        placeholder="e.g. Opposite Tram Depot Gate, near tea stall"
+                      />
+                    </div>
+
+                    <div className="md:col-span-2 flex items-center gap-2 text-[11px] text-stone-500 font-mono">
+                      <span className="font-bold text-stone-700">Telemetry Coordinates:</span>
+                      <span className="bg-white px-2 py-0.5 rounded border border-stone-300">{formCoordinates}</span>
+                    </div>
+                  </div>
+
+                  {/* STEP 4: PHOTO UPLOAD SIMULATION */}
+                  <div>
+                    <label className="block text-xs font-bold text-stone-700 mb-1.5 uppercase tracking-wider">
+                      3. On-Site Incident Photo / Video Proof
+                    </label>
+                    <div className="border-2 border-dashed border-stone-300 rounded-xl p-4 text-center bg-stone-50/50 hover:bg-stone-50 transition-colors">
+                      {formPhotoAdded ? (
+                        <div className="flex items-center justify-center gap-4">
+                          <img
+                            src="https://lh3.googleusercontent.com/aida/AEtjO1Uu8vYeH4UipY1zIGPDWSGhRNzOLYjhjiUpbsFXyrGqHXWCybPg1PlckJhmxjjtqIYCVX81a9gIhPEbUEt3hrPxTq1FKyrve7fT6XV_NrnpYEZDl5qscqb5K7kVH4gKW4ylVRaIieveGE8rqMJWJOP45vIsShW4hBpTjwTIB02nZzfMnn2qU8yaWpJb9zxmeBhFt9on01-Z_S0veP_xY11yDGrSy8HvEmyDdF-wsH22Tw8473heBECl-Q"
+                            alt="Selected on-site photo"
+                            className="w-20 h-16 object-cover rounded-lg border border-stone-300 shadow-xs"
+                          />
+                          <div className="text-left text-xs">
+                            <div className="font-bold text-emerald-800 flex items-center gap-1">
+                              <CheckCircle2 size={14} /> Photo Attached with Telemetry EXIF
+                            </div>
+                            <div className="text-[11px] text-stone-500">
+                              IMG_20261102_083011.jpg • 2.4 MB • GPS Lock Verified
+                            </div>
+                            <button
+                              type="button"
+                              onClick={() => setFormPhotoAdded(false)}
+                              className="text-[10px] text-red-600 hover:underline mt-1"
+                            >
+                              Remove photo
+                            </button>
+                          </div>
+                        </div>
+                      ) : (
+                        <div className="space-y-1">
+                          <Camera size={24} className="mx-auto text-stone-400" />
+                          <div className="text-xs font-semibold text-stone-700">
+                            Upload or drag photo here
+                          </div>
+                          <div className="text-[11px] text-stone-400">
+                            Helps triage officer determine ambulance equipment required.
+                          </div>
+                          <button
+                            type="button"
+                            onClick={() => setFormPhotoAdded(true)}
+                            className="mt-2 px-3 py-1 bg-white border border-stone-300 rounded text-xs font-semibold text-stone-700 hover:bg-stone-100"
+                          >
+                            Attach Sample Field Photo
+                          </button>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* STEP 5: NOTES & SUBMIT */}
+                  <div>
+                    <label className="block text-xs font-bold text-stone-700 mb-1.5 uppercase tracking-wider">
+                      4. Description & Clinical Symptoms
+                    </label>
+                    <textarea
+                      rows={3}
+                      value={formNotes}
+                      onChange={(e) => setFormNotes(e.target.value)}
+                      placeholder="Describe animal behavior (alert, unconscious, whimpering), visible wounds, and whether it can walk or drink..."
+                      className="w-full text-xs p-3 bg-white border border-stone-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                    />
+                  </div>
+
+                  <div className="flex items-center justify-between pt-2">
+                    <span className="text-xs text-stone-500">
+                      Submitting as: <b>Rahul Mukherjee</b> ({formContact})
+                    </span>
+
+                    <button
+                      type="submit"
+                      disabled={isSubmitting}
+                      className="px-6 py-2.5 bg-emerald-800 hover:bg-emerald-900 text-white font-bold text-xs rounded-lg shadow-sm flex items-center gap-2 transition-all disabled:opacity-50"
+                    >
+                      {isSubmitting ? (
+                        <>
+                          <RefreshCw size={14} className="animate-spin" />
+                          <span>Transmitting Telemetry...</span>
+                        </>
+                      ) : (
+                        <>
+                          <AlertTriangle size={14} />
+                          <span>Submit Emergency Incident Ticket</span>
+                        </>
+                      )}
+                    </button>
+                  </div>
+
+                </form>
+              )}
+
             </div>
+          )}
 
-            <Card title="EMERGENCY & WELFARE SERVICE DIRECTORY" aside="Direct State & Municipal Gateway">
-              <div className="dir">
-                {SERVICES.map(([icon, t, d]) => (
-                  <a key={t} href="#"><span className="ico">{icon}</span><div><b>{t} →</b><span>{d}</span></div></a>
-                ))}
-              </div>
-            </Card>
+          {/* ===================== VIEW 3: MY CASES & TELEMETRY ===================== */}
+          {activeNav === "cases" && (
+            <div className="bg-white border border-stone-200 rounded-xl p-6 shadow-xs animate-in fade-in duration-200 space-y-5">
+              
+              <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-stone-200">
+                <div>
+                  <h2 className="text-xl font-bold text-stone-900">Registered Cases & Telemetry Log</h2>
+                  <p className="text-xs text-stone-500">
+                    Live record of all animal rescues reported from your citizen credential. Click any case to inspect real-time progress.
+                  </p>
+                </div>
 
-            <Card>
-              <div className="ch">
-                <span>My Active Cases <span className="tag">{CASES.length} Active Inquiries</span></span>
-                <a href="#" className="link">View Complete Case History ›</a>
+                <button
+                  onClick={() => setActiveNav("report")}
+                  className="px-3.5 py-2 bg-emerald-800 hover:bg-emerald-900 text-white rounded-lg text-xs font-bold flex items-center gap-1.5 shadow-xs"
+                >
+                  <AlertTriangle size={14} /> Report New Incident
+                </button>
               </div>
-              <div className="scroll">
-                <table>
+
+              {/* SEARCH & FILTERS */}
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="relative flex-1 max-w-sm">
+                  <Search size={14} className="absolute left-3 top-2.5 text-stone-400" />
+                  <input
+                    type="text"
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    placeholder="Search by Case ID, animal or ward..."
+                    className="w-full pl-9 pr-3 py-1.5 bg-stone-50 border border-stone-200 rounded-lg text-xs focus:outline-none focus:ring-1 focus:ring-emerald-600"
+                  />
+                </div>
+
+                <div className="flex items-center gap-1 bg-stone-100 p-1 rounded-lg text-xs">
+                  {[
+                    { id: "all", label: "All Cases" },
+                    { id: "active", label: "In Transit / Rescuing" },
+                    { id: "care", label: "Under Vet Care" },
+                    { id: "resolved", label: "Resolved" }
+                  ].map((tab) => (
+                    <button
+                      key={tab.id}
+                      onClick={() => setCaseFilter(tab.id)}
+                      className={`px-3 py-1 rounded font-semibold transition-all ${
+                        caseFilter === tab.id
+                          ? "bg-white text-stone-900 shadow-xs"
+                          : "text-stone-500 hover:text-stone-900"
+                      }`}
+                    >
+                      {tab.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {/* CASES TABLE */}
+              <div className="overflow-x-auto border border-stone-200 rounded-lg">
+                <table className="w-full text-left text-xs">
                   <thead>
-                    <tr>{["Case ID", "Animal", "Incident Location", "Reported", "Current Status", "Assigned Responder", ""].map((h) => <th key={h}>{h}</th>)}</tr>
+                    <tr className="bg-stone-50 border-b border-stone-200 text-stone-400 font-semibold uppercase tracking-wider text-[10px]">
+                      <th className="py-3 px-3.5">Case Reference</th>
+                      <th className="py-3 px-3.5">Animal Details</th>
+                      <th className="py-3 px-3.5">Location & Landmark</th>
+                      <th className="py-3 px-3.5">Logged At</th>
+                      <th className="py-3 px-3.5">Severity</th>
+                      <th className="py-3 px-3.5">Assigned Responder</th>
+                      <th className="py-3 px-3.5">Current Status</th>
+                      <th className="py-3 px-3.5 text-right">Actions</th>
+                    </tr>
                   </thead>
-                  <tbody>
-                    {CASES.map((c) => (
-                      <tr key={c.id}>
-                        <td><span className="id">{c.id}</span></td>
-                        <td>{c.animal}<small>{c.note}</small></td>
-                        <td>{c.place}<small>{c.near}</small></td>
-                        <td>{c.when}<small>{c.src}</small></td>
-                        <td><span className={`st ${c.tone}`}>{c.tone === "a" ? "● " : ""}{c.status}</span></td>
-                        <td>{c.unit}<small className="ok">{c.team}</small></td>
-                        <td><Btn sm rust={c.cta === "Track"}>{c.cta}</Btn></td>
+                  <tbody className="divide-y divide-stone-100 text-stone-700">
+                    {filteredCases.map((c) => (
+                      <tr key={c.id} className="hover:bg-stone-50/80 transition-colors">
+                        <td className="py-3.5 px-3.5 font-mono font-bold text-stone-900">
+                          <button
+                            onClick={() => handleCopyId(c.id)}
+                            className="text-emerald-800 hover:underline flex items-center gap-1"
+                            title="Click to copy ID"
+                          >
+                            {c.id}
+                          </button>
+                        </td>
+                        <td className="py-3.5 px-3.5">
+                          <div className="font-bold text-stone-900">{c.animal}</div>
+                          <div className="text-[11px] text-stone-500 truncate max-w-xs">{c.note}</div>
+                        </td>
+                        <td className="py-3.5 px-3.5">
+                          <div className="text-stone-900">{c.place}</div>
+                          <div className="text-[11px] text-stone-400">{c.near || c.ward}</div>
+                        </td>
+                        <td className="py-3.5 px-3.5 text-stone-500">{c.when}</td>
+                        <td className="py-3.5 px-3.5">
+                          <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-stone-100 text-stone-800">
+                            {c.severity || "Standard"}
+                          </span>
+                        </td>
+                        <td className="py-3.5 px-3.5">
+                          <div className="font-semibold text-stone-900">{c.responder}</div>
+                          <div className="text-[11px] text-emerald-700">{c.unit}</div>
+                        </td>
+                        <td className="py-3.5 px-3.5">
+                          <span
+                            className={`px-2 py-0.5 rounded-full font-bold text-[10px] inline-flex items-center gap-1 ${
+                              c.tone === "amber"
+                                ? "bg-amber-100 text-amber-800"
+                                : c.tone === "emerald"
+                                ? "bg-emerald-100 text-emerald-800"
+                                : "bg-blue-100 text-blue-800"
+                            }`}
+                          >
+                            ● {c.status}
+                          </span>
+                        </td>
+                        <td className="py-3.5 px-3.5 text-right">
+                          <div className="flex items-center justify-end gap-1.5">
+                            <button
+                              onClick={() => setSelectedCaseModal(c)}
+                              className="px-2.5 py-1 bg-emerald-800 hover:bg-emerald-900 text-white rounded text-xs font-semibold transition-colors shadow-xs"
+                            >
+                              Track
+                            </button>
+                            <button
+                              onClick={() => handleDial(c.phone, c.responder)}
+                              className="p-1 hover:bg-stone-100 text-stone-600 rounded border border-stone-200"
+                              title={`Call ${c.responder}`}
+                            >
+                              <Phone size={13} />
+                            </button>
+                          </div>
+                        </td>
                       </tr>
                     ))}
                   </tbody>
                 </table>
               </div>
-            </Card>
 
-            <div className="cols">
-              <Card>
-                <div className="ch">
-                  <div>
-                    Latest Case Telemetry — #PS-2026-01482
-                    <small className="block">Canine (Indie Dog, Hind Paw Trauma) • Reported 08:30 AM • Zone: North Kolkata Sector 3</small>
-                  </div>
-                  <Btn rust sm>Transit to Polyclinic</Btn>
+            </div>
+          )}
+
+          {/* ===================== VIEW 4: NEARBY POLYCLINICS ===================== */}
+          {activeNav === "facilities" && (
+            <div className="bg-white border border-stone-200 rounded-xl p-6 shadow-xs animate-in fade-in duration-200 space-y-5">
+              
+              <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-stone-200">
+                <div>
+                  <h2 className="text-xl font-bold text-stone-900">Government Veterinary Facilities Directory</h2>
+                  <p className="text-xs text-stone-500">
+                    24x7 Government polyclinics, municipal trauma wards, and referral teaching hospitals across Kolkata & suburbs.
+                  </p>
                 </div>
-                <div className="tl">
-                  {STEPS.map(([time, title, body, cur]) => (
-                    <div key={title} className={`step${cur ? " cur" : ""}`}>
-                      <span className="dot">{cur ? "●" : "✓"}</span>
-                      <div><b>{title}</b><p>{body}</p></div>
-                      <time>{time}</time>
+
+                <div className="flex items-center gap-1 bg-stone-100 p-1 rounded-lg text-xs">
+                  {[
+                    { id: "all", label: "All Facilities" },
+                    { id: "emergency", label: "24x7 Emergency Trauma" },
+                    { id: "dispensary", label: "OPD Dispensaries" },
+                    { id: "apex", label: "Apex Teaching Hospital" }
+                  ].map((tab) => (
+                    <button
+                      key={tab.id}
+                      onClick={() => setFacilityFilter(tab.id)}
+                      className={`px-3 py-1 rounded font-semibold transition-all ${
+                        facilityFilter === tab.id
+                          ? "bg-white text-stone-900 shadow-xs"
+                          : "text-stone-500 hover:text-stone-900"
+                      }`}
+                    >
+                      {tab.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {filteredFacilities.map((f) => (
+                  <div key={f.id} className="p-4 bg-stone-50 border border-stone-200 rounded-xl space-y-3">
+                    <div className="flex items-start justify-between gap-2">
+                      <div>
+                        <span className="text-[10px] font-bold text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded">
+                          {f.type}
+                        </span>
+                        <h3 className="text-sm font-bold text-stone-900 mt-1">{f.name}</h3>
+                        <p className="text-stone-500 text-xs mt-0.5">{f.address}</p>
+                      </div>
+                      <span className="shrink-0 px-2 py-0.5 bg-emerald-700 text-white rounded font-mono font-bold text-xs">
+                        {f.distance}
+                      </span>
+                    </div>
+
+                    <div className="grid grid-cols-2 gap-2 text-[11px] bg-white p-2.5 rounded-lg border border-stone-200 text-stone-600">
+                      <div><b>On Duty:</b> {f.doctors}</div>
+                      <div><b>Ambulance:</b> {f.ambulance}</div>
+                      <div><b>Diagnostics:</b> {f.xray}</div>
+                      <div><b>Beds/Stalls:</b> {f.beds}</div>
+                    </div>
+
+                    <div className="flex items-center justify-between pt-1">
+                      <span className="text-stone-600 text-xs font-mono font-semibold">
+                        ☎ {f.phone}
+                      </span>
+                      <div className="flex items-center gap-2">
+                        <button
+                          onClick={() => handleDial(f.phone, f.name)}
+                          className="px-3 py-1.5 bg-emerald-800 hover:bg-emerald-900 text-white rounded-lg text-xs font-bold flex items-center gap-1.5 shadow-xs transition-colors"
+                        >
+                          <Phone size={12} /> Call Desk
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+            </div>
+          )}
+
+          {/* ===================== VIEW 5: EMPANELED RESCUE SQUADS ===================== */}
+          {activeNav === "rescue" && (
+            <div className="bg-white border border-stone-200 rounded-xl p-6 shadow-xs animate-in fade-in duration-200 space-y-5">
+              
+              <div className="pb-4 border-b border-stone-200">
+                <h2 className="text-xl font-bold text-stone-900">Empaneled Rescue Organizations & NGOs</h2>
+                <p className="text-xs text-stone-500">
+                  Verified partner animal welfare organizations and municipal rapid response units authorized for emergency road rescues.
+                </p>
+              </div>
+
+              <div className="space-y-4">
+                {RESCUE_ORGS_DATA.map((ngo) => (
+                  <div key={ngo.id} className="p-5 bg-stone-50 border border-stone-200 rounded-xl flex flex-wrap lg:flex-nowrap items-center justify-between gap-4">
+                    <div className="space-y-1.5 max-w-xl">
+                      <div className="flex items-center gap-2">
+                        <span className="font-mono text-[10px] font-bold text-stone-500 bg-stone-200 px-1.5 py-0.5 rounded">
+                          {ngo.regNo}
+                        </span>
+                        <span className="text-xs font-bold text-emerald-800">● {ngo.status}</span>
+                      </div>
+                      <h3 className="text-base font-bold text-stone-900">{ngo.name}</h3>
+                      <p className="text-xs text-stone-600">
+                        <b>Jurisdiction:</b> {ngo.jurisdiction}
+                      </p>
+                      <div className="flex flex-wrap items-center gap-3 text-[11px] text-stone-500 font-medium">
+                        <span>Fleet: {ngo.fleet}</span>
+                        <span>• Specialty: {ngo.specialty}</span>
+                        <span className="text-emerald-700 font-bold">• {ngo.eta}</span>
+                      </div>
+                    </div>
+
+                    <div className="flex flex-col sm:flex-row items-center gap-2.5">
+                      <button
+                        onClick={() => handleDial(ngo.phone, ngo.name)}
+                        className="w-full sm:w-auto px-4 py-2 bg-red-600 hover:bg-red-700 text-white rounded-lg text-xs font-bold flex items-center justify-center gap-2 shadow-xs"
+                      >
+                        <Phone size={13} /> Call {ngo.phone}
+                      </button>
+                      <button
+                        onClick={() => handleDial(ngo.directContact, `${ngo.name} Field Coordinator`)}
+                        className="w-full sm:w-auto px-3.5 py-2 bg-white border border-stone-300 hover:bg-stone-100 text-stone-700 rounded-lg text-xs font-semibold"
+                      >
+                        Field Desk
+                      </button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+            </div>
+          )}
+
+          {/* ===================== VIEW 6: ADVISORIES & SOPS ===================== */}
+          {activeNav === "advisories" && (
+            <div className="bg-white border border-stone-200 rounded-xl p-6 shadow-xs animate-in fade-in duration-200 space-y-6">
+              
+              <div className="pb-4 border-b border-stone-200">
+                <span className="text-[10px] font-bold tracking-widest text-emerald-800 uppercase bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
+                  Directorate of Animal Resources & Animal Health
+                </span>
+                <h2 className="text-xl font-bold text-stone-900 mt-1">
+                  Public Health Advisories & Standard Operating Procedures
+                </h2>
+                <p className="text-xs text-stone-500">
+                  Official circulars on rabies prevention, post-exposure prophylaxis (PEP), and livestock contagious disease safeguards.
+                </p>
+              </div>
+
+              <div className="space-y-6">
+                {ADVISORIES_DATA.map((adv) => (
+                  <div key={adv.id} className="p-5 bg-stone-50 border border-stone-200 rounded-xl space-y-3">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className={`text-[10px] font-bold px-2 py-0.5 rounded border ${adv.badgeColor}`}>
+                        {adv.badge}
+                      </span>
+                      <span className="text-[11px] text-stone-400 font-mono">{adv.date}</span>
+                    </div>
+
+                    <h3 className="text-base font-bold text-stone-900">{adv.title}</h3>
+                    <div className="text-[11px] text-stone-500 font-medium">{adv.gazette}</div>
+                    <p className="text-xs text-stone-700 leading-relaxed">{adv.summary}</p>
+
+                    <div className="bg-white border border-stone-200 rounded-lg p-3 space-y-1.5">
+                      <div className="text-xs font-bold text-stone-800">Critical Civic Directives:</div>
+                      <ul className="list-disc pl-5 text-xs text-stone-600 space-y-1">
+                        {adv.points.map((pt, i) => (
+                          <li key={i}>{pt}</li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <div className="pt-1 flex items-center justify-between">
+                      <span className="text-[11px] text-emerald-800 font-semibold">
+                        Free Anti-Rabies Vaccinations available at all Ward Dispensaries.
+                      </span>
+                      <button
+                        onClick={() => showToast(`Downloading official gazette bulletin: ${adv.id}.pdf`, "success")}
+                        className="px-3 py-1.5 bg-stone-200 hover:bg-stone-300 text-stone-800 rounded text-xs font-semibold flex items-center gap-1.5"
+                      >
+                        <Download size={13} /> Gazette PDF
+                      </button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+            </div>
+          )}
+
+          {/* ===================== VIEW 7: HELPLINE DIRECTORY ===================== */}
+          {activeNav === "contacts" && (
+            <div className="bg-white border border-stone-200 rounded-xl p-6 shadow-xs animate-in fade-in duration-200 space-y-5">
+              
+              <div className="pb-4 border-b border-stone-200">
+                <h2 className="text-xl font-bold text-stone-900">24x7 Emergency Helplines & Control Rooms</h2>
+                <p className="text-xs text-stone-500">
+                  Direct line contacts for municipal rabies squads, state animal husbandry departments, and emergency ambulance dispatchers.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {[
+                  { name: "National Animal SOS (Toll-Free)", num: "1962", desc: "Government of India 24x7 unified animal disaster & emergency hotline", badge: "24x7 SOS", hot: true },
+                  { name: "KMC Municipal Dog & Rabies Cell", num: "033-2286-1000", desc: "Kolkata Municipal Corporation Central Control Room, Hogg Building", badge: "Municipal" },
+                  { name: "WBUAFS Belgachia Emergency Bay", num: "033-2556-3450", desc: "Apex Veterinary Teaching Hospital 24x7 Trauma & Critical ICU", badge: "Hospital" },
+                  { name: "Salt Lake SPCA Response Node", num: "033-2337-4102", desc: "North Kolkata & Bidhannagar Rapid Animal Ambulance Dispatch", badge: "Rescue Squad" },
+                  { name: "Forest Dept Wildlife Rescue Cell", num: "033-2335-5201", desc: "For monkeys, birds, snakes, and scheduled wildlife emergencies", badge: "Wildlife" },
+                  { name: "State ARDD Veterinary Directorate", num: "033-2334-4112", desc: "Writers' Building / Salt Lake Swasthya Bhawan Liaison", badge: "Directorate" }
+                ].map((c) => (
+                  <div key={c.name} className={`p-4 rounded-xl border space-y-2 ${c.hot ? "bg-red-50/70 border-red-200" : "bg-stone-50 border-stone-200"}`}>
+                    <div className="flex items-center justify-between">
+                      <span className={`text-[10px] font-bold px-2 py-0.5 rounded ${c.hot ? "bg-red-600 text-white" : "bg-stone-200 text-stone-700"}`}>
+                        {c.badge}
+                      </span>
+                      <span className="font-mono text-sm font-bold text-stone-900">{c.num}</span>
+                    </div>
+                    <h3 className="text-sm font-bold text-stone-900">{c.name}</h3>
+                    <p className="text-stone-500 text-xs">{c.desc}</p>
+                    <button
+                      onClick={() => handleDial(c.num, c.name)}
+                      className={`w-full py-1.5 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 transition-colors ${
+                        c.hot ? "bg-red-600 hover:bg-red-700 text-white shadow-xs" : "bg-emerald-800 hover:bg-emerald-900 text-white"
+                      }`}
+                    >
+                      <Phone size={13} /> Call {c.num}
+                    </button>
+                  </div>
+                ))}
+              </div>
+
+            </div>
+          )}
+
+        </main>
+
+      </div>
+
+      {/* ===================== MODAL: CASE TELEMETRY TRACKER ===================== */}
+      {selectedCaseModal && (
+        <div className="fixed inset-0 bg-black/60 backdrop-blur-xs z-[100] flex items-center justify-center p-4 animate-in fade-in duration-200">
+          <div className="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-hidden flex flex-col shadow-2xl border border-stone-300">
+            
+            {/* Modal Header */}
+            <div className="bg-emerald-950 text-white p-5 flex items-center justify-between">
+              <div>
+                <div className="flex items-center gap-2">
+                  <span className="font-mono font-bold text-xs bg-emerald-800/80 px-2 py-0.5 rounded text-emerald-200">
+                    {selectedCaseModal.id}
+                  </span>
+                  <span className="text-xs text-emerald-300 font-semibold">● {selectedCaseModal.status}</span>
+                </div>
+                <h3 className="text-base font-bold text-white mt-1">
+                  Live Case Telemetry & Response Trail
+                </h3>
+              </div>
+
+              <button
+                onClick={() => setSelectedCaseModal(null)}
+                className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white"
+              >
+                <X size={18} />
+              </button>
+            </div>
+
+            {/* Modal Body */}
+            <div className="p-6 overflow-y-auto space-y-5 text-xs">
+              
+              {/* Animal & Location Overview */}
+              <div className="grid grid-cols-2 gap-3 bg-stone-50 p-3.5 rounded-xl border border-stone-200">
+                <div>
+                  <span className="text-stone-400 text-[10px] uppercase font-bold block">Subject</span>
+                  <span className="font-bold text-stone-900 text-sm">{selectedCaseModal.animal}</span>
+                  <span className="text-stone-500 block text-[11px] mt-0.5">{selectedCaseModal.note}</span>
+                </div>
+                <div>
+                  <span className="text-stone-400 text-[10px] uppercase font-bold block">Location</span>
+                  <span className="font-bold text-stone-900">{selectedCaseModal.place}</span>
+                  <span className="text-stone-500 block text-[11px] mt-0.5">{selectedCaseModal.near || selectedCaseModal.ward}</span>
+                </div>
+              </div>
+
+              {/* Verified Field Photo */}
+              {selectedCaseModal.photo && (
+                <div className="bg-stone-900 rounded-xl overflow-hidden relative">
+                  <img
+                    src={selectedCaseModal.photo}
+                    alt="Verified telemetry capture"
+                    className="w-full h-44 object-cover"
+                  />
+                  <div className="absolute bottom-2 left-2 right-2 bg-black/75 backdrop-blur-xs text-white p-2 rounded-lg text-[11px] flex justify-between items-center">
+                    <span>GPS Lock: {selectedCaseModal.lat}, {selectedCaseModal.lng}</span>
+                    <span className="text-emerald-400 font-bold">Verified Capture ✓</span>
+                  </div>
+                </div>
+              )}
+
+              {/* Complete Stage Timeline */}
+              <div>
+                <h4 className="font-bold text-stone-900 text-xs uppercase tracking-wider mb-3">
+                  Telemetry Milestones
+                </h4>
+
+                <div className="space-y-3 relative before:content-[''] before:absolute before:left-2 before:top-2 before:bottom-2 before:w-0.5 before:bg-stone-200">
+                  {TELEMETRY_STAGES.map((st) => (
+                    <div key={st.step} className="pl-6 relative">
+                      <span
+                        className={`absolute left-0 top-0.5 w-4 h-4 rounded-full flex items-center justify-center text-[9px] font-bold ${
+                          st.isCurrent
+                            ? "bg-amber-600 text-white ring-4 ring-amber-100 animate-pulse"
+                            : st.step <= selectedCaseModal.stageNum
+                            ? "bg-emerald-700 text-white"
+                            : "bg-stone-300 text-stone-600"
+                        }`}
+                      >
+                        {st.step <= selectedCaseModal.stageNum && !st.isCurrent ? "✓" : st.step}
+                      </span>
+                      <div className="flex items-center justify-between">
+                        <span className={`font-bold ${st.isCurrent ? "text-amber-900 font-bold" : "text-stone-900"}`}>
+                          {st.title}
+                        </span>
+                        <span className="text-[10px] text-stone-400 font-mono">{st.time}</span>
+                      </div>
+                      <p className="text-stone-500 text-[11px] mt-0.5">{st.desc}</p>
                     </div>
                   ))}
                 </div>
-                <div className="cap">
-                  <div className="ph" />
-                  <div>
-                    <b>✓ Verified On-Site Telemetry Capture</b><br />
-                    <span className="muted">Photographed at Shyambazar 5–Point by Responder Arjun Mukherjee (ID: KMC-VET-0982). Animal is alert, vitals non-critical.</span><br />
-                    <code>GPS: 22.6028° N, 88.3719° E • Time: 09:12 AM IST</code>
-                  </div>
-                </div>
-              </Card>
+              </div>
 
-              <Card className="bul">
-                <div className="hd">
-                  <small>GOVERNMENT OF WEST BENGAL • ANIMAL RESOURCES DEV.</small>
-                  <h3>Public Veterinary Advisory Bulletin</h3>
+              {/* Responder Details */}
+              <div className="p-3.5 bg-emerald-50 border border-emerald-200 rounded-xl flex items-center justify-between">
+                <div>
+                  <span className="text-[10px] font-bold text-emerald-800 uppercase block">Assigned Responder</span>
+                  <b className="text-stone-900 text-sm">{selectedCaseModal.responder}</b>
+                  <span className="text-stone-500 block text-[11px]">{selectedCaseModal.unit}</span>
                 </div>
-                <div className="bd">
-                  <span className="tag amber">Seasonal Disease Prevention Notice</span>
-                  <h4>Pre-Monsoon Canine Rabies & Leptospirosis Protocols</h4>
-                  <div className="muted sm12">Issued for civic compliance across Kolkata, Bidhannagar, and Howrah municipal zones in accordance with Animal Birth Control (ABC) Regulations.</div>
-                  <ol>
-                    {ADVISORY.map(([t, d]) => <li key={t}><b>{t}</b><span>{d}</span></li>)}
-                  </ol>
-                  <Btn style={{ width: "100%" }}>⬇ Download Official Gazette (PDF 1.2 MB)</Btn>
-                  <div className="center"><a href="#" className="link">Locate Free Ward Vaccination Camp →</a></div>
-                </div>
-              </Card>
+                <button
+                  onClick={() => handleDial(selectedCaseModal.phone, selectedCaseModal.responder)}
+                  className="px-3.5 py-1.5 bg-emerald-800 hover:bg-emerald-900 text-white rounded-lg text-xs font-bold flex items-center gap-1.5 shadow-xs"
+                >
+                  <Phone size={13} /> Call Responder
+                </button>
+              </div>
+
             </div>
 
-            <div className="fac">
-              <Card title="NEARBY VETERINARY FACILITIES" aside="Govt & Municipal Hubs">
-                {FACILITIES.map((f) => <Row key={f.name} item={f} tagClass="km" />)}
-              </Card>
-              <Card title="EMPANELED RESCUE ORGANIZATIONS" aside="Verified State Partners">
-                {RESCUE.map((r) => <Row key={r.name} item={r} tagClass="tag" />)}
-              </Card>
+            {/* Modal Footer */}
+            <div className="p-4 bg-stone-50 border-t border-stone-200 flex justify-between items-center text-xs">
+              <span className="text-stone-500">Live Telemetry Synchronized with State ARDD Grid</span>
+              <button
+                onClick={() => setSelectedCaseModal(null)}
+                className="px-4 py-2 bg-stone-200 hover:bg-stone-300 text-stone-800 rounded-lg font-semibold"
+              >
+                Close
+              </button>
             </div>
-          </main>
+
+          </div>
         </div>
-      </div>
+      )}
+
+      {/* ===================== MODAL: CALLING SIMULATION ===================== */}
+      {callingModal && (
+        <div className="fixed inset-0 bg-black/70 backdrop-blur-xs z-[110] flex items-center justify-center p-4 animate-in fade-in duration-200">
+          <div className="bg-slate-900 text-white rounded-2xl max-w-sm w-full p-6 text-center space-y-4 shadow-2xl border border-slate-800">
+            <div className="w-16 h-16 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 flex items-center justify-center mx-auto text-2xl animate-pulse">
+              <PhoneCall size={28} />
+            </div>
+
+            <div>
+              <span className="text-[10px] font-bold text-emerald-400 uppercase tracking-widest block mb-1">
+                Connecting Call...
+              </span>
+              <h3 className="text-lg font-bold text-white">{callingModal.name}</h3>
+              <p className="font-mono text-sm text-slate-300 mt-1">{callingModal.number}</p>
+            </div>
+
+            <div className="py-2">
+              <div className="font-mono text-xs text-emerald-400">
+                Duration: {Math.floor(callDuration / 60)}:{(callDuration % 60).toString().padStart(2, "0")}
+              </div>
+              <div className="text-[11px] text-slate-400 mt-1">
+                Simulated 24x7 Government Telephony Grid
+              </div>
+            </div>
+
+            <button
+              onClick={() => setCallingModal(null)}
+              className="w-full py-2.5 bg-red-600 hover:bg-red-700 text-white font-bold text-xs rounded-xl shadow-lg transition-colors flex items-center justify-center gap-2"
+            >
+              <Phone size={14} className="rotate-135" /> End Call
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* ===================== TOAST NOTIFICATIONS ===================== */}
+      {toast && (
+        <div className="fixed bottom-6 right-6 z-[120] animate-in slide-in-from-bottom-5 fade-in duration-300">
+          <div className="bg-slate-900 text-white px-4 py-3 rounded-xl shadow-2xl border border-slate-700 flex items-center gap-3 text-xs">
+            <CheckCircle2 size={16} className="text-emerald-400 shrink-0" />
+            <span className="font-medium">{toast.message}</span>
+            <button onClick={() => setToast(null)} className="text-slate-400 hover:text-white ml-2">
+              <X size={14} />
+            </button>
+          </div>
+        </div>
+      )}
+
     </div>
   );
 }
 
-/* ---------- Styles (scoped under .ps) ---------- */
-const CSS_PS = `
-.ps{--bg:#f6f7f9;--card:#fff;--ink:#1b2430;--mute:#5d6877;--line:#e3e7ee;--side:#eef1f5;--accent:#e9a84c;--accent-ink:#3a2500;--rust:#a8431f;--brown:#7a4d0a;--green:#1b7a34;--soft:#eef2fb;--chip:#fbe3d6;--chip-ink:#a8431f;--ok:#d6f5dc;
-background:var(--bg);color:var(--ink);font:14px/1.45 Inter,system-ui,sans-serif}
-@media(prefers-color-scheme:dark){.ps{--bg:#12161c;--card:#1b212a;--ink:#e8ecf2;--mute:#9aa6b6;--line:#2c3541;--side:#171c23;--soft:#222c3d;--chip:#4a2a1c;--chip-ink:#ffb594;--ok:#1d3d27;--green:#6fd08a}}
-.ps *{box-sizing:border-box}.ps a{color:inherit;text-decoration:none}
-.ps .app{display:grid;grid-template-columns:216px minmax(0,1fr);min-height:100vh}
-.ps aside{background:var(--side);padding:16px 10px;display:flex;flex-direction:column;gap:2px;position:sticky;top:0;height:100vh}
-.ps .logo{display:flex;align-items:center;gap:8px;font-weight:700;padding:4px 8px 18px}
-.ps .logo i{width:30px;height:30px;border-radius:8px;background:#1d6b3a;display:grid;place-items:center;font-style:normal}
-.ps .nav{padding:9px 12px;border-radius:8px;color:var(--mute)}
-.ps .nav.on{background:var(--accent);color:var(--accent-ink);font-weight:600}
-.ps .foot{margin-top:auto;font-size:12px;color:var(--mute);padding:8px 12px;border-top:1px solid var(--line)}
-.ps .foot a{display:block;padding:6px 0}.ps .legal{margin-top:12px;font-size:11px}
-.ps header{display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding:10px 24px;background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
-.ps .crumb{color:var(--mute)}.ps .crumb b{color:var(--ink);font-weight:500}
-.ps .loc{background:var(--soft);border-radius:20px;padding:6px 12px;font-size:13px}
-.ps .search{flex:1;max-width:340px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:7px 12px;color:var(--mute)}
-.ps .lang{margin-left:auto;font-size:13px;color:var(--mute)}
-.ps .user{display:flex;gap:10px;align-items:center;font-size:12px;line-height:1.2}.ps .user b{font-size:13px;display:block}
-.ps .av{width:36px;height:36px;border-radius:50%;background:var(--accent)}
-.ps main{padding:20px 24px 40px;max-width:1180px}
-.ps .tag{font-size:11px;font-weight:600;background:var(--chip);color:var(--chip-ink);border-radius:12px;padding:2px 9px;display:inline-block}
-.ps .tag.amber{background:#fde8d2;color:var(--brown)}
-.ps h1{font-size:28px;margin:6px 0 2px}
-.ps .top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-start}
-.ps .flex{display:flex;gap:10px}.ps .muted{color:var(--mute)}.ps .sm12{font-size:12px}.ps .block{display:block}.ps .center{text-align:center;margin-top:12px}
-.ps .link{color:var(--rust);font-size:13px}
-.ps .btn{border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:8px;padding:9px 16px;font:600 13px Inter,system-ui,sans-serif;cursor:pointer}
-.ps .btn.rust{background:var(--rust);color:#fff;border-color:var(--rust)}.ps .btn.sm{padding:6px 12px}
-.ps .btn:focus-visible,.ps a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.ps .bar{background:var(--soft);border-radius:10px;padding:12px 16px;margin:14px 0 22px;font-size:13px;display:flex;gap:20px;flex-wrap:wrap}
-.ps .card{background:var(--card);border:1px solid var(--line);border-radius:10px;margin-bottom:22px;overflow:hidden}
-.ps .ch{padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--line);font-weight:600}
-.ps .ch small{font-weight:400;color:var(--mute)}
-.ps .dir{display:grid;grid-template-columns:repeat(3,1fr)}
-.ps .dir a{padding:16px;display:flex;gap:12px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
-.ps .dir a:nth-child(3n){border-right:0}.ps .dir a:nth-last-child(-n+3){border-bottom:0}
-.ps .dir b{display:block;font-size:13px}.ps .dir span{font-size:12px;color:var(--mute)}
-.ps .ico{flex:none;width:38px;height:38px;border-radius:8px;background:var(--chip);display:grid;place-items:center}
-.ps .scroll{overflow-x:auto}.ps table{width:100%;border-collapse:collapse;min-width:820px}
-.ps th{text-align:left;font-size:11px;letter-spacing:.04em;background:var(--soft);padding:12px 14px;color:var(--mute);text-transform:uppercase}
-.ps td{padding:16px 14px;border-top:1px solid var(--line);font-size:13px}
-.ps td small,.ps .row small{display:block;color:var(--mute);font-size:12px}
-.ps td small.ok{color:var(--green)}
-.ps .id{font:12px ui-monospace,monospace;background:var(--soft);padding:3px 6px;border-radius:4px}
-.ps .st{border-radius:6px;padding:5px 10px;font-weight:600;font-size:12px;white-space:nowrap}
-.ps .st.a{background:var(--chip);color:var(--chip-ink)}.ps .st.b{background:var(--ok);color:var(--green)}
-.ps .cols{display:grid;grid-template-columns:1.55fr 1fr;gap:22px;align-items:start}
-.ps .tl{padding:8px 16px 16px}.ps .step{display:flex;gap:12px;padding:10px 0}
-.ps .dot{flex:none;width:18px;height:18px;border-radius:50%;background:var(--green);color:#fff;font-size:11px;display:grid;place-items:center;margin-top:2px}
-.ps .step.cur{background:var(--soft);border-radius:8px;padding:10px}.ps .step.cur .dot{background:var(--rust)}.ps .step.cur b{color:var(--rust)}
-.ps .step p{margin:2px 0 0;color:var(--mute);font-size:12.5px}.ps .step b{font-size:13px}
-.ps .step time{margin-left:auto;font:11px ui-monospace,monospace;color:var(--mute);white-space:nowrap}
-.ps .cap{display:flex;gap:12px;background:var(--soft);border-radius:8px;padding:12px;margin:8px 16px 16px;font-size:12.5px}
-.ps .cap code{font-size:11px;color:var(--mute)}
-.ps .ph{flex:none;width:84px;height:68px;border-radius:6px;background:linear-gradient(135deg,#6a8f6a,#c9a66b)}
-.ps .bul .hd{background:var(--brown);color:#fff;padding:18px}.ps .bul .hd small{opacity:.8;font-size:11px}
-.ps .bul h3{margin:12px 0 0;font-size:15px}.ps .bul .bd{padding:16px}.ps .bul h4{margin:10px 0 4px;font-size:15px}
-.ps .bul ol{margin:12px 0;padding-left:20px;font-size:13px}.ps .bul li{margin-bottom:10px}
-.ps .bul li span{display:block;color:var(--mute);font-size:12px}
-.ps .fac{display:grid;grid-template-columns:1fr 1fr;gap:22px}
-.ps .row{padding:14px 16px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;font-size:12.5px}
-.ps .row b{font-size:13.5px}.ps .acts{display:flex;gap:6px;align-items:center;flex:none}
-.ps .km{background:var(--ok);color:var(--green);font-size:10.5px;padding:1px 6px;border-radius:4px;font-weight:600}
-.ps .ok{color:var(--green);font-weight:600}
-@media(max-width:980px){.ps .app{grid-template-columns:minmax(0,1fr)}.ps aside{display:none}.ps .cols,.ps .fac{grid-template-columns:1fr}.ps .dir{grid-template-columns:1fr 1fr}.ps .dir a{border-right:0!important;border-bottom:1px solid var(--line)!important}.ps .search,.ps .lang{display:none}}
-@media(max-width:560px){.ps .dir{grid-template-columns:1fr}.ps main{padding:16px}.ps header{padding:10px 14px}}
-`;
+// Scoped legacy fallback css if needed
+const CSS_PS = ``;
 
 // =========================================================================
 // MOBILE DASHBOARD (from Mobile.jsx) — rendered on small/touch viewports
